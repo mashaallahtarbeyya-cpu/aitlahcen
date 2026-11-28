@@ -24,6 +24,9 @@ textarea{min-height:80px}
 #codeBox{display:none;background:#e8f8f0;border:1px solid #27ae60;padding:14px;border-radius:14px;text-align:center;margin-top:14px}
 #code{font-size:26px;font-weight:800}
 #msgTop,#resLib{display:none;background:#e8f8f0;padding:12px;border-radius:12px;text-align:center;margin-top:10px}
+/* ===== الزر العائم - الجديد ===== */
+.floatBtn{position:fixed;bottom:20px;left:20px;background:#27ae60;color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 4px 15px rgba(0,0,0,0.25);z-index:9999;border:2px solid #fff}
+.floatBtn:active{transform:scale(0.95)}
 </style>
 </head>
 <body>
@@ -109,6 +112,9 @@ textarea{min-height:80px}
 <button class="btnGreen" onclick="confirmDelivery()">✅ أكد التسليم - نقص من الرصيد</button>
 <div id="resLib"></div>
 </div>
+
+<!-- ===== الزر العائم - الجديد ===== -->
+<a href="#" class="floatBtn" onclick="showTab(1);window.scrollTo({top:0,behavior:'smooth'});return false;">🤲 صندوق الصدقة</a>
 
 <script>
 // الأرقام مشفرة - ما كتبانش للزائر
