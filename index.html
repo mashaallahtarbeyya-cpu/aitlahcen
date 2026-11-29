@@ -159,13 +159,10 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 <a class="a2" href="https://archive.org/download/maktaba-waqfia/" target="_blank" rel="noopener"><b>📥 تحميل المكتبة كاملة PDF</b><span>زر واحد يحمّل لك كل المكتبة</span></a>
 </div>
 </div>
-</section> 
-<!-- ===== موقع الأستاذ الحسن أيت لحسن - شريط صغير + ينبثق ===== -->
+</section>
+  <!-- ===== موقع الأستاذ الحسن أيت لحسن - مصلح ===== -->
 <div id="dhikr-bar" style="max-width:520px;margin:10px auto;background:#111;color:#fff;border-radius:14px;padding:12px;text-align:center;font-family:Tahoma,sans-serif;direction:rtl;position:relative;overflow:hidden">
-
   <div style="font-size:15px;font-weight:bold">موقع الأستاذ الحسن أيت لحسن 🤲</div>
-
-  <!-- عدادات صغار -->
   <div style="display:flex;gap:8px;margin:10px 0">
     <div style="flex:1;background:#1e1e1e;border-radius:10px;padding:8px">
       <div style="font-size:11px;color:#aaa">👥 الزوار</div>
@@ -180,48 +177,20 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
       <div id="my-istighfar" style="font-size:18px;font-weight:900">0</div>
     </div>
   </div>
-
   <button onclick="doIstighfar(event)" style="width:100%;padding:12px;border:0;border-radius:999px;background:#fff;color:#111;font-size:17px;font-weight:900;cursor:pointer">أستغفر الله 🤲</button>
   <div id="last-text" style="font-size:12px;color:#7ee2a8;margin-top:6px;min-height:16px">اضغط وابدأ</div>
 </div>
 
 <style>
-  .pop-dhikr{
-    position:absolute; left:50%; top:60%;
-    transform:translateX(-50%);
-    font-size:22px; font-weight:900; color:#7ee2a8;
-    pointer-events:none; z-index:10;
-    animation: flyUp 1.2s ease-out forwards;
-    text-shadow:0 2px 10px rgba(0,0,0,.6);
-    white-space:nowrap;
-  }
-  @keyframes flyUp{
-    0%{opacity:0; transform:translateX(-50%) translateY(10px) scale(.8)}
-    20%{opacity:1; transform:translateX(-50%) translateY(0) scale(1.1)}
-    100%{opacity:0; transform:translateX(-50%) translateY(-70px) scale(1)}
-  }
+  .pop-dhikr{position:absolute;left:50%;top:60%;transform:translateX(-50%);font-size:22px;font-weight:900;color:#7ee2a8;pointer-events:none;z-index:10;animation:flyUp 1.2s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:nowrap}
+  @keyframes flyUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}20%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 </style>
 
 <script>
   const SITE = "ostad-alhassan-ait-lahcen";
-
-  // العداد ديالك - كيبقى محفوظ في تليفونك
   let myCount = parseInt(localStorage.getItem('my-istighfar') || '0');
   document.getElementById('my-istighfar').innerText = myCount;
 
-  // دالة كتجيب العدد بلا ما تزيد
-  function getCount(key, elId){
-    fetch(`https://abacus.jasoncameron.dev/info/${SITE}/${key}`)
-      .then(r=>r.json()).then(d=>{
-        document.getElementById(elId).innerText = d.value || 0;
-      }).catch(()=>{
-        // إلا ما كانش الأنترنيت، حسب من التليفون
-        let v = parseInt(localStorage.getItem('global-'+key) || '0');
-        document.getElementById(elId).innerText = v;
-      });
-  }
-
-  // دالة كتزيد 1
   function hitCount(key, elId){
     fetch(`https://abacus.jasoncameron.dev/hit/${SITE}/${key}`)
       .then(r=>r.json()).then(d=>{
@@ -234,9 +203,20 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
       });
   }
 
-  // 1 - زيد زائر واحد ملي يدخل
+  function getCount(key, elId){
+    fetch(`https://abacus.jasoncameron.dev/info/${SITE}/${key}`)
+      .then(r=>r.json()).then(d=>{
+        if(d.value === undefined || d.value === null){
+          document.getElementById(elId).innerText = 0;
+        } else {
+          document.getElementById(elId).innerText = d.value;
+        }
+      }).catch(()=>{
+        document.getElementById(elId).innerText = parseInt(localStorage.getItem('global-'+key) || '0');
+      });
+  }
+
   hitCount('visitors', 'visitors-count');
-  // 2 - جيب العدد الكلي ديال الاستغفار بلا ما تزيد
   getCount('istighfar', 'total-istighfar');
 
   function doIstighfar(e){
@@ -244,21 +224,14 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
     localStorage.setItem('my-istighfar', myCount);
     document.getElementById('my-istighfar').innerText = myCount;
     document.getElementById('last-text').innerText = 'أستغفر الله .. ' + myCount;
-
-    // زيد في العداد العام
     hitCount('istighfar', 'total-istighfar');
-
-    // === الانبثاق ===
     let bar = document.getElementById('dhikr-bar');
     let pop = document.createElement('div');
     pop.className = 'pop-dhikr';
-    // كل مرة يبان في بلاصة مختلفة شوية
-    let randomLeft = 30 + Math.random()*40;
-    pop.style.left = randomLeft + '%';
+    pop.style.left = (30 + Math.random()*40) + '%';
     pop.innerText = 'أستغفر الله ✨';
     bar.appendChild(pop);
     setTimeout(()=> pop.remove(), 1200);
-
     if(navigator.vibrate) navigator.vibrate(15);
   }
 </script>
