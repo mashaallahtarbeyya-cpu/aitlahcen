@@ -1,82 +1,131 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المفاجأة اليومية - موقع الأستاذ الحسن أيت لحسن</title>
-  <link rel="icon" type="image/png" href="logo.png.jpg">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    html { font-size: 19px !important; }
-    body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; }
-    .quran { font-family: 'Amiri', serif; font-size: 22px; line-height: 2; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المفاجأة اليومية - موقع الأستاذ الحسن أيت لحسن</title>
+<meta name="description" content="مفاجأة جديدة كل يوم من موقع الأستاذ الحسن أيت لحسن: آية، دعاء، حكمة وبشرى">
+<meta name="theme-color" content="#1a5c3a">
+<link rel="icon" type="image/png" href="logo.png.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.9}
+.bar{background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.bar b{font-size:13px}
+.bar div{display:flex;gap:6px;flex-wrap:wrap}
+.bar a{background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.bar a.gold{background:#f59e0b;color:#111}
+header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:22px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
+header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
+header::before{right:5%} header::after{left:5%}
+header h1{margin:0;color:var(--g);font-size:26px}
+header p{color:#555;margin:4px 0;font-size:14px}
+#dateToday{font-size:13px;color:#8a5a00}
+nav{background:var(--g);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+nav a{color:#fff;text-decoration:none;background:var(--g2);padding:7px 14px;border-radius:20px;font-size:14px}
+nav a:hover{background:var(--gold)}
+.wrap{max-width:700px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0001;border-top:5px solid var(--g);margin-bottom:16px;text-align:center}
+.card.gold{border-top-color:var(--gold)}
+.top{padding:14px;background:var(--g3);border-bottom:2px dashed #cfe3d6}
+.badge{display:inline-block;padding:5px 14px;border-radius:20px;font-weight:bold;font-size:13px;background:#fff;color:var(--g);border:1px solid #cfe3d6}
+.content{padding:20px}
+#surprise-title{margin:0 0 10px;color:var(--g);font-size:21px;line-height:1.8}
+#surprise-content{font-size:18px;line-height:2.1;color:#374151;margin-bottom:14px}
+#surprise-content.quran{font-family:'Amiri',serif;font-size:24px;line-height:2.2;color:#065f46}
+#surprise-foot{background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-weight:bold;font-size:15px;padding:10px 14px;border-radius:12px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;padding:9px 16px;border-radius:20px;font:bold 14px Tahoma,Arial,sans-serif;border:2px solid var(--g);cursor:pointer}
+.btn:hover{background:var(--g2);border-color:var(--g2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
+.btn.fb{background:#1877f2;border-color:#1877f2}
+.btn.light{background:var(--g3);color:var(--g);border-color:#cfe3d6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #e5efe8;font-size:12px}
+.stats div{background:var(--g3);border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.stats span{color:var(--g);font-weight:bold}
+.stats b{font-size:17px;color:#065f46}
+.stats img{height:20px}
+.days{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 14px 16px}
+.days button{width:36px;height:36px;border-radius:50%;border:1px solid #cfe3d6;background:var(--g3);color:var(--g);font:bold 13px Tahoma,Arial,sans-serif;cursor:pointer}
+.days button:hover{background:#d1e7dd}
+.days button.today{border:2px solid var(--gold)}
+.days button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.card h3{margin:0;padding:10px;background:var(--g);color:#fff;font-size:16px}
+.back-row{text-align:center;margin:6px 0 10px}
+footer{background:var(--g3);padding:12px;text-align:center;font-size:12px;color:#555}
+.up{position:fixed;bottom:16px;left:16px;z-index:20;width:44px;height:44px;border-radius:50%;border:none;background:var(--g);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+@media(max-width:600px){header::before,header::after{display:none}}
+</style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col justify-between p-4">
+<body>
 
-  <header class="max-w-2xl mx-auto text-center py-6 px-4 bg-gradient-to-r from-emerald-800 to-teal-700 text-white rounded-2xl shadow-md my-4 w-full">
-    <h1 class="text-2xl font-extrabold text-amber-300 mb-2">🎁 مفاجأة اليوم 🎁</h1>
-    <p class="text-sm font-medium">كل يوم مفاجأة جديدة من القلب... آية، دعاء، بشرى</p>
-    <p id="dateToday" class="text-xs mt-2 opacity-80"></p>
-  </header>
+<div class="bar">
+  <b>🎁 مفاجأة اليوم</b>
+  <div>
+    <a href="javascript:goBack()">↩ العودة</a>
+    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">🏠 الأصلي</a>
+    <a class="gold" href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/">🌿 البنك</a>
+    <a href="khizana.html">🗄️ الخزانة</a>
+  </div>
+</div>
 
-  <main class="max-w-2xl mx-auto w-full my-auto">
-    <div id="daily-surprise-container" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 text-center">
-      <div id="surprise-header" class="text-xs font-bold text-emerald-800 bg-emerald-50 py-1.5 px-3 rounded-full inline-block mb-3"></div>
-      <h2 id="surprise-title" class="text-xl font-extrabold text-slate-800 mb-3"></h2>
-      <div id="surprise-content" class="text-slate-600 text-base leading-relaxed mb-4"></div>
-      <div id="surprise-foot" class="text-sm text-emerald-700 font-bold bg-amber-50 py-3 px-4 rounded-xl"></div>
+<header>
+  <h1>🎁 مفاجأة اليوم 🎁</h1>
+  <p>كل يوم مفاجأة جديدة من القلب... آية، دعاء، بشرى</p>
+  <p id="dateToday"></p>
+</header>
 
-      <!-- أزرار المشاركة وإعادة العرض -->
-      <div class="flex gap-2.5 justify-center mt-6 flex-wrap">
-        <button onclick="shareWhats()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition-all">
-          📤 صيفطها لشي واحد كتبغيه
-        </button>
-        <button onclick="shareFacebook()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition-all">
-          📘 شارك على فيسبوك
-        </button>
-        <button onclick="location.reload()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-4 rounded-xl text-sm transition-all">
-          🔄 عاود شوفها
-        </button>
+<nav>
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="ssira-datya.html">👤 نبذة عن الأستاذ</a>
+  <a href="fadaa-tilmid.html">🎓 فضاء المتعلم</a>
+  <a href="adawatostad.html">🛠️ أدوات الأستاذ</a>
+</nav>
+
+<main class="wrap">
+
+  <div class="card gold">
+    <div class="top"><span class="badge" id="surprise-header"></span></div>
+    <div class="content">
+      <h2 id="surprise-title"></h2>
+      <div id="surprise-content"></div>
+      <div id="surprise-foot"></div>
+
+      <div class="row">
+        <button class="btn" onclick="shareWhats()">📤 أرسلها لمن تحب</button>
+        <button class="btn fb" onclick="shareFacebook()">📘 شارك على فيسبوك</button>
+        <button class="btn light" onclick="randomDay()">🎲 مفاجأة عشوائية</button>
+        <button class="btn light" onclick="copySurprise()">📋 نسخ</button>
       </div>
 
-      <!-- شريط الإحصائيات أسفل الأزرار -->
-      <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2.5 text-xs">
-        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70 flex flex-col items-center justify-center">
-          <span class="text-slate-500 font-semibold mb-1.5">👁️ الزوار</span>
-          <img src="https://visitor-badge.laobi.icu/badge?page_id=mashaallahtarbeyya-cpu.aitlahcen.mofajaa&left_text=&right_color=1e3a5f"
-               alt="عدد الزوار"
-               class="h-5">
+      <div class="stats">
+        <div>
+          <span>👁️ الزوار</span>
+          <img src="https://visitor-badge.laobi.icu/badge?page_id=mashaallahtarbeyya-cpu.aitlahcen.mofajaa&left_text=&right_color=1e3a5f" alt="عدد الزوار">
         </div>
-
-        <div class="bg-emerald-50/70 rounded-xl p-2.5 border border-emerald-200/70 flex flex-col items-center justify-center">
-          <span class="text-emerald-800 font-semibold mb-1">📲 واتساب</span>
-          <span id="waClickCount" class="text-base font-extrabold text-emerald-700">...</span>
-        </div>
-
-        <div class="bg-blue-50/70 rounded-xl p-2.5 border border-blue-200/70 flex flex-col items-center justify-center">
-          <span class="text-blue-800 font-semibold mb-1">📘 فيسبوك</span>
-          <span id="fbClickCount" class="text-base font-extrabold text-blue-700">...</span>
-        </div>
+        <div><span>📲 واتساب</span><b id="waClickCount">...</b></div>
+        <div><span>📘 فيسبوك</span><b id="fbClickCount">...</b></div>
       </div>
     </div>
+  </div>
 
-    <div class="bg-white rounded-2xl shadow p-4 mt-4 text-center">
-      <p class="text-sm font-bold mb-2">📅 شوف مفاجأة نهار آخر:</p>
-      <div class="flex gap-2 justify-center flex-wrap" id="daysBtns"></div>
-    </div>
+  <div class="card">
+    <h3>📅 شاهد مفاجأة يوم آخر</h3>
+    <div class="content" style="padding:14px 8px 0"><div class="days" id="daysBtns"></div></div>
+  </div>
 
-    <div class="text-center mt-6">
-      <a href="index.html" class="inline-block bg-slate-700 hover:bg-slate-800 text-white font-bold py-2.5 px-6 rounded-xl text-sm transition-all shadow">
-        ← العودة إلى الصفحة الرئيسية
-      </a>
-    </div>
-  </main>
+  <div class="back-row">
+    <a class="btn" href="index.html">← العودة إلى الصفحة الرئيسية</a>
+  </div>
 
-  <footer class="text-center py-4 text-xs text-slate-500 mt-8">
-    موقع الأستاذ الحسن أيت لحسن &copy; 2026 - صدقة جارية ❤️
-  </footer>
+</main>
+
+<footer>موقع الأستاذ الحسن أيت لحسن &copy; 2026 - صدقة جارية ❤️</footer>
+
+<button class="up" aria-label="العودة إلى الأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
 const surprises = {
@@ -113,43 +162,59 @@ const surprises = {
 31:{type:"🎁 مفاجأة خاصة", title:"نهار 31 - نهارك أنت", content:"إلا وصلتي لهنا، فأنت من الناس اللي كيقلبو على الخير. ربي يبارك فيك، ويعطيك مفاجأة زوينة في حياتك قريب.", foot:"هاد المفاجأة ليك بوحدك 🎁"}
 };
 
-let activeDay = new Date().getDate();
+const TODAY = new Date().getDate();
+let activeDay = TODAY;
 
-function getSurprise(day){
-  return surprises[day] || surprises[1];
+function goBack(){
+  if(history.length > 1){ history.back(); } else { location.href = 'index.html'; }
 }
+
+function getSurprise(day){ return surprises[day] || surprises[1]; }
 
 function render(day){
   activeDay = day;
   const s = getSurprise(day);
-  document.getElementById('surprise-header').innerText = s.type + " • يوم " + day;
-  document.getElementById('surprise-title').innerText = s.title;
-  let c = document.getElementById('surprise-content');
-  c.innerText = s.content;
-  if(s.type.includes("آية") || (s.type.includes("بشرى") && s.content.includes("﴿"))) c.classList.add("quran");
-  else c.classList.remove("quran");
-  document.getElementById('surprise-foot').innerText = s.foot;
-  document.getElementById('dateToday').innerText = "اليوم: " + new Date().toLocaleDateString('ar-MA', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('surprise-header').textContent = s.type + " • يوم " + day;
+  document.getElementById('surprise-title').textContent = s.title;
+  const c = document.getElementById('surprise-content');
+  c.textContent = s.content;
+  c.classList.toggle("quran", s.type.includes("آية") || (s.type.includes("بشرى") && s.content.includes("﴿")));
+  document.getElementById('surprise-foot').textContent = s.foot;
+  document.getElementById('dateToday').textContent = "اليوم: " + new Date().toLocaleDateString('ar-MA-u-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  document.querySelectorAll('#daysBtns button').forEach(function(b){
+    b.classList.toggle('on', +b.dataset.d === day);
+  });
+}
+
+function randomDay(){
+  let d;
+  do { d = Math.floor(Math.random() * 31) + 1; } while(d === activeDay);
+  render(d);
+}
+
+function shareText(){
+  const s = getSurprise(activeDay);
+  return "🎁 مفاجأة اليوم من موقع الأستاذ الحسن أيت لحسن:\n\n" + s.title + "\n" + s.content + "\n\n" + s.foot + "\n\n" + location.href;
 }
 
 function shareWhats(){
   trackClick('whatsapp');
-  const s = getSurprise(activeDay);
-  const txt = "🎁 مفاجأة اليوم من موقع الأستاذ الحسن أيت لحسن:\n\n" + s.title + "\n" + s.content + "\n\n" + s.foot;
-  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+  window.open("https://wa.me/?text=" + encodeURIComponent(shareText()), "_blank");
 }
 
 function shareFacebook(){
   trackClick('facebook');
-  const pageUrl = encodeURIComponent(window.location.href);
-  window.open("https://www.facebook.com/sharer/sharer.php?u=" + pageUrl, "_blank");
+  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(location.href), "_blank");
+}
+
+function copySurprise(){
+  const t = shareText();
+  if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ alert('تم النسخ ✅'); }); }
+  else { prompt('انسخ النص:', t); }
 }
 
 const ns = "aitlahcen-site";
-const keys = {
-  whatsapp: "mofajaa-wa-clicks",
-  facebook: "mofajaa-fb-clicks"
-};
+const keys = { whatsapp: "mofajaa-wa-clicks", facebook: "mofajaa-fb-clicks" };
 const elements = {
   whatsapp: document.getElementById("waClickCount"),
   facebook: document.getElementById("fbClickCount")
@@ -163,12 +228,12 @@ async function loadCounts() {
       const res = await fetch(`https://api.counterapi.dev/v1/${ns}/${key}`);
       if (res.ok) {
         const data = await res.json();
-        el.innerText = data.count ?? 0;
+        el.textContent = data.count ?? 0;
       } else {
-        el.innerText = localStorage.getItem(key) || "0";
+        el.textContent = localStorage.getItem(key) || "0";
       }
     } catch (e) {
-      el.innerText = localStorage.getItem(key) || "0";
+      el.textContent = localStorage.getItem(key) || "0";
     }
   }
 }
@@ -176,32 +241,28 @@ async function loadCounts() {
 async function trackClick(platform) {
   const key = keys[platform];
   const el = elements[platform];
-  const nextVal = (parseInt(el.innerText) || 0) + 1;
-  el.innerText = nextVal;
-  localStorage.setItem(key, nextVal);
-
+  const nextVal = (parseInt(el.textContent) || 0) + 1;
+  el.textContent = nextVal;
+  try { localStorage.setItem(key, nextVal); } catch(e) {}
   try {
     const res = await fetch(`https://api.counterapi.dev/v1/${ns}/${key}/up`);
     if (res.ok) {
       const data = await res.json();
-      el.innerText = data.count;
+      el.textContent = data.count;
     }
-  } catch (e) {
-    // الاحتفاظ بالقيمة المحلية عند تعذر الاتصال
-  }
+  } catch (e) { /* الاحتفاظ بالقيمة المحلية عند تعذر الاتصال */ }
 }
 
 let btns = "";
 for(let i=1;i<=31;i++){
-  btns += `<button onclick="render(${i})" class="w-9 h-9 rounded-full text-xs font-bold ${i===new Date().getDate()?'bg-emerald-700 text-white':'bg-slate-100 hover:bg-slate-200'}">${i}</button>`;
+  btns += `<button data-d="${i}" onclick="render(${i})" class="${i===TODAY?'today':''}" aria-label="مفاجأة اليوم ${i}">${i}</button>`;
 }
 document.getElementById('daysBtns').innerHTML = btns;
 
 window.addEventListener("DOMContentLoaded", () => {
-  render(new Date().getDate());
+  render(TODAY);
   loadCounts();
 });
 </script>
-
 </body>
 </html>
