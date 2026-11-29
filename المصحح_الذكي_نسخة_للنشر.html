@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المصحح الذكي للفروض - ٣ أقسام</title>
+<meta name="theme-color" content="#0a6444">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f59e0b;--soft:#ecfdf5;--softline:#a7f3d0;--warn:#fffbeb;--warnline:#fde68a}
+*{box-sizing:border-box;font-family:Cairo,Tahoma,Arial,sans-serif}
+body{margin:0;background:#f7f8f7;color:#1c2420;font-size:16px;line-height:1.8;padding:12px 12px 50px}
+.wrap{max-width:1000px;margin:0 auto}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--g);color:#fff;text-align:center;padding:14px;border-radius:6px;font-weight:800;font-size:20px}
+.home{display:block;text-align:center;color:var(--g);font-weight:700;text-decoration:none;font-size:15px;margin-top:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.08);padding:14px 16px;margin-top:12px}
+h2{margin:0 0 8px;color:var(--g);font-size:18px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff}
+.row2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.big input{font-size:26px;font-weight:800;text-align:center;padding:10px}
+.who{margin-top:10px;background:var(--soft);border:1px solid var(--softline);border-radius:6px;padding:10px 12px;font-weight:700;min-height:48px}
+.who.bad{background:var(--warn);border-color:var(--warnline)}
+.btn{display:block;width:100%;padding:12px;border:none;border-radius:6px;background:var(--gold);color:#111;font-weight:800;font-size:17px;margin-top:10px;cursor:pointer}
+.btn2{padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--g2);font-weight:800;font-size:14px;cursor:pointer;width:auto}
+.btn2:hover{background:var(--soft)}
+.flash{min-height:26px;margin-top:6px;font-weight:800;color:var(--g)}
+.flash.bad{color:#b45309}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{flex:1;min-width:110px;background:var(--soft);border:1px solid var(--softline);border-radius:6px;padding:6px 10px;text-align:center;font-size:13px}
+.stat b{display:block;font-size:20px;color:var(--g)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--g);color:#fff;padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:center}
+td.nm{text-align:right}
+tr.miss td{background:var(--warn)}
+tr.abs td{background:#f1f5f9;color:#64748b}
+td input{width:80px;text-align:center;font-weight:800;padding:4px}
+.board{background:#1e293b;color:#f1f5f9;text-align:center;border-radius:6px;padding:4px;font-weight:700;font-size:13px;margin-bottom:8px}
+.rowlab{font-size:12px;font-weight:700;color:#64748b;margin:6px 0 2px}
+.rowgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;min-width:680px}
+.seat{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 2px;font-size:11px;line-height:1.35;text-align:center;cursor:pointer;min-height:70px;color:#1c2420}
+.seat.empty{background:#f1f5f9;color:#94a3b8;cursor:default}
+.seat.done{background:var(--soft);border-color:var(--softline)}
+.seat.sel{outline:3px solid var(--gold)}
+.seat .n{font-weight:800;color:var(--g)}
+.seat .m{font-weight:800;font-size:14px;display:block}
+.note{font-size:13px;color:#4b5563}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:6px;padding:8px 12px;font-size:13px;margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){.row2,.row3{grid-template-columns:1fr}.big input{font-size:22px}}
+@media print{.no-print{display:none!important}}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tab{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--g2);font-weight:800;font-size:16px;cursor:pointer}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tab small{display:block;font-weight:600;font-size:11px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">📝 تصحيح الفرض المسموع - القسم <span id="clsLabel"></span></div>
+<div class="tabs no-print" id="tabs" role="tablist"></div>
+
+<section class="card no-print">
+<div class="row2">
+<div><label for="title">اسم الفرض</label><input id="title" onchange="setTitle(this.value)"></div>
+<div><label for="max">النقطة القصوى</label><input id="max" inputmode="decimal" onchange="setMax(this.value)"></div>
+<div><label for="firstBy">أبدأ الإدخال بـ</label>
+<select id="firstBy" onchange="setFirst(this.value)"><option value="seat">رقم المقعد</option><option value="list">رقم اللائحة</option></select></div>
+</div>
+</section>
+
+<section class="card no-print">
+<h2>إدخال نقطة</h2>
+<div class="row3 big">
+<div><label for="seatIn">رقم المقعد</label><input id="seatIn" inputmode="numeric" autocomplete="off"></div>
+<div><label for="listIn">رقم اللائحة</label><input id="listIn" inputmode="numeric" autocomplete="off"></div>
+<div><label for="markIn">النقطة</label><input id="markIn" inputmode="decimal" autocomplete="off" placeholder="5 أو 7.5 أو غ"></div>
+</div>
+<div class="who" id="who">اكتب رقم المقعد أو رقم اللائحة، ثم Enter، ثم النقطة، ثم Enter.</div>
+<button class="btn" onclick="saveMark()">💾 سجّل النقطة</button>
+<div class="flash" id="flash" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>الإحصاء</h2>
+<div class="stats" id="stats"></div>
+</section>
+
+<section class="card">
+<h2>لائحة النقط (مرتبة برقم اللائحة)</h2>
+<div class="scroll"><table>
+<thead><tr><th>رقم اللائحة</th><th>الاسم</th><th>المقعد</th><th>النقطة</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+<p class="note">الأسطر الصفراء لم تُسجَّل نقطتها بعد. يمكنك تعديل أي نقطة مباشرة في الجدول. اكتب «غ» للغائب.</p>
+</section>
+
+<section class="card">
+<h2>خريطة المقاعد</h2>
+<p class="note no-print">اضغط أي مقعد لاختياره. الرقم الصغير هو رقم المقعد، والرقم بعده رقم اللائحة.</p>
+<div id="seatNote"></div>
+<div class="scroll"><div id="seatMap" style="min-width:680px"></div></div>
+
+</section>
+
+<section class="card no-print">
+<h2>نقل النقط وحفظها</h2>
+<div class="actions">
+<button class="btn2" onclick="copyMarks()">📋 نسخ النقط (عمود واحد حسب اللائحة)</button>
+<button class="btn2" onclick="exportCsv()">📥 تصدير Excel</button>
+<button class="btn2" onclick="backup()">💾 نسخة احتياطية</button>
+<button class="btn2" onclick="$('restoreFile').click()">📂 استرجاع نسخة</button>
+<button class="btn2" onclick="window.print()">🖨️ طباعة</button>
+<button class="btn2" onclick="resetMarks()">🧹 مسح نقط هذا الفرض</button>
+</div>
+<input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restore(this)">
+<h2 style="margin-top:16px">لصق جماعي</h2>
+<p class="note">كل سطر: رقم اللائحة ثم النقطة. مثال: <b>5 7.5</b></p>
+<textarea id="bulk" rows="4" placeholder="1 8&#10;2 6.5&#10;3 غ"></textarea>
+<button class="btn2" style="margin-top:6px" onclick="bulkImport()">استيراد</button>
+<div class="flash" id="bulkMsg"></div>
+</section>
+
+</div>
+
+<script>
+/* ====== إعدادات الأقسام (معرّف القسم = رقمه في الخريطة) ====== */
+// false: المقعد 1 هو الصف 1 كما في الخريطة (يظهر في الأسفل). true: يبدأ الترقيم من الصف الأقرب إلى السبورة.
+const FRONT_FIRST = false;
+const NUM_ROWS = 6, NUM_COLS = 4;
+// رقم اللائحة = موضع الاسم + 1 (حسب ورقة التنقيط الرسمية). «aliases»: تهجئة الخريطة ← رقم اللائحة
+const CLASSES = {
+ "1": {
+  "label": "القسم 1",
+  "students": [
+   "تلميذ 1",
+   "تلميذ 2",
+   "تلميذ 3",
+   "تلميذ 4",
+   "تلميذ 5",
+   "تلميذ 6",
+   "تلميذ 7",
+   "تلميذ 8",
+   "تلميذ 9",
+   "تلميذ 10",
+   "تلميذ 11",
+   "تلميذ 12",
+   "تلميذ 13",
+   "تلميذ 14",
+   "تلميذ 15",
+   "تلميذ 16",
+   "تلميذ 17",
+   "تلميذ 18",
+   "تلميذ 19",
+   "تلميذ 20",
+   "تلميذ 21",
+   "تلميذ 22",
+   "تلميذ 23",
+   "تلميذ 24",
+   "تلميذ 25",
+   "تلميذ 26",
+   "تلميذ 27",
+   "تلميذ 28",
+   "تلميذ 29",
+   "تلميذ 30",
+   "تلميذ 31",
+   "تلميذ 32"
+  ],
+  "aliases": {}
+ },
+ "2": {
+  "label": "القسم 2",
+  "students": [
+   "تلميذ 1",
+   "تلميذ 2",
+   "تلميذ 3",
+   "تلميذ 4",
+   "تلميذ 5",
+   "تلميذ 6",
+   "تلميذ 7",
+   "تلميذ 8",
+   "تلميذ 9",
+   "تلميذ 10",
+   "تلميذ 11",
+   "تلميذ 12",
+   "تلميذ 13",
+   "تلميذ 14",
+   "تلميذ 15",
+   "تلميذ 16",
+   "تلميذ 17",
+   "تلميذ 18",
+   "تلميذ 19",
+   "تلميذ 20",
+   "تلميذ 21",
+   "تلميذ 22",
+   "تلميذ 23",
+   "تلميذ 24",
+   "تلميذ 25",
+   "تلميذ 26",
+   "تلميذ 27",
+   "تلميذ 28",
+   "تلميذ 29",
+   "تلميذ 30",
+   "تلميذ 31",
+   "تلميذ 32",
+   "تلميذ 33",
+   "تلميذ 34"
+  ],
+  "aliases": {}
+ },
+ "3": {
+  "label": "القسم 3",
+  "students": [
+   "تلميذ 1",
+   "تلميذ 2",
+   "تلميذ 3",
+   "تلميذ 4",
+   "تلميذ 5",
+   "تلميذ 6",
+   "تلميذ 7",
+   "تلميذ 8",
+   "تلميذ 9",
+   "تلميذ 10",
+   "تلميذ 11",
+   "تلميذ 12",
+   "تلميذ 13",
+   "تلميذ 14",
+   "تلميذ 15",
+   "تلميذ 16",
+   "تلميذ 17",
+   "تلميذ 18",
+   "تلميذ 19",
+   "تلميذ 20",
+   "تلميذ 21",
+   "تلميذ 22",
+   "تلميذ 23",
+   "تلميذ 24",
+   "تلميذ 25",
+   "تلميذ 26",
+   "تلميذ 27",
+   "تلميذ 28",
+   "تلميذ 29",
+   "تلميذ 30",
+   "تلميذ 31",
+   "تلميذ 32",
+   "تلميذ 33",
+   "تلميذ 34"
+  ],
+  "aliases": {}
+ }
+};
+let CLASS_ID = "1", CLASS_LABEL = "", STUDENTS = [], ALIAS_NORM = {};
+/* ================================ */
+
+const $ = id => document.getElementById(id);
+let N = 0, KEY = "";
+let state = { title: "الفرض المسموع 1", max: 10, first: "seat", marks: {} };
+
+const POSITIONS = [];
+for (let r = 1; r <= NUM_ROWS; r++) for (let c = 1; c <= NUM_COLS; c++) ["right", "left"].forEach(side => {
+  const k = (c - 1) * 2 + (side === "right" ? 1 : 2);
+  const rr = FRONT_FIRST ? NUM_ROWS - r + 1 : r;
+  POSITIONS.push({ r, c, side, key: "seat_" + r + "_" + c, def: (r - 1) * 8 + k, no: (rr - 1) * 8 + k });
+});
+const POS_BY_NO = {};
+POSITIONS.forEach(p => POS_BY_NO[p.no] = p);
+
+let seatToList = {}, listToSeat = {}, seatSource = "", approxNotes = [], unmatched = [];
+
+function digits(s) {
+  return String(s == null ? "" : s)
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٫،,]/g, ".").trim();
+}
+function norm(s) {
+  return String(s || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي")
+    .replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/\s+/g, " ").trim();
+}
+let NORM = [];
+function bigrams(s) { const t = s.replace(/ /g, ""), a = []; for (let i = 0; i < t.length - 1; i++) a.push(t.slice(i, i + 2)); return a; }
+function dice(a, b) {
+  const A = bigrams(a), B = bigrams(b); if (!A.length || !B.length) return 0;
+  const m = {}; A.forEach(x => m[x] = (m[x] || 0) + 1);
+  let hit = 0; B.forEach(x => { if (m[x] > 0) { hit++; m[x]--; } });
+  return 2 * hit / (A.length + B.length);
+}
+function matchName(name) {
+  const n = norm(name), i = NORM.indexOf(n);
+  if (i >= 0) return { no: i + 1, approx: false };
+  if (ALIAS_NORM[n]) return { no: ALIAS_NORM[n], approx: false };
+  let best = 0, bi = -1;
+  NORM.forEach((x, k) => { const d = dice(n, x); if (d > best) { best = d; bi = k; } });
+  return best >= 0.75 ? { no: bi + 1, approx: true } : { no: 0 };
+}
+
+function buildSeating() {
+  seatToList = {}; listToSeat = {}; approxNotes = []; unmatched = [];
+  let saved = null;
+  try {
+    const raw = null;
+    if (raw) { const p = JSON.parse(raw); if (p && p[CLASS_ID]) saved = p[CLASS_ID]; }
+  } catch (e) {}
+  if (saved) {
+    seatSource = "map";
+    POSITIONS.forEach(p => {
+      const s = saved[p.key]; if (!s) return;
+      const name = (p.side === "right" ? s.right : s.left) || "";
+      if (!name.trim()) return;
+      const m = matchName(name);
+      if (!m.no) { unmatched.push(name); return; }
+      if (listToSeat[m.no]) { approxNotes.push("«" + name + "» يطابق لائحة " + m.no + " المسجلة في مقعد آخر"); return; }
+      seatToList[p.no] = m.no; listToSeat[m.no] = p.no;
+      if (m.approx) approxNotes.push("«" + name + "» ← لائحة " + m.no + " «" + STUDENTS[m.no - 1] + "» (مطابقة تقريبية)");
+    });
+  } else {
+    seatSource = "default";
+    POSITIONS.forEach(p => { if (p.def <= N) { seatToList[p.no] = p.def; listToSeat[p.def] = p.no; } });
+  }
+}
+
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) { const s = JSON.parse(r); state = Object.assign(state, s); if (!state.marks) state.marks = {}; } } catch (e) {}
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { flash("تعذّر الحفظ في هذا المتصفح. حمّل نسخة احتياطية الآن.", true); }
+}
+
+function parseMark(raw) {
+  raw = digits(raw);
+  if (raw === "") return { empty: true };
+  if (/^(غ|غائب|g|a)$/i.test(raw)) return { val: "غ" };
+  const n = parseFloat(raw);
+  if (isNaN(n) || n < 0 || n > state.max) return { bad: true };
+  return { val: Math.round(n * 100) / 100 };
+}
+
+let flashTimer;
+function flash(msg, bad) {
+  const f = $("flash"); f.textContent = msg; f.className = "flash" + (bad ? " bad" : "");
+  clearTimeout(flashTimer); flashTimer = setTimeout(() => { f.textContent = ""; }, 5000);
+}
+
+function showWho() {
+  const w = $("who");
+  const l = parseInt(digits($("listIn").value)), s = parseInt(digits($("seatIn").value));
+  if (l >= 1 && l <= N) {
+    const seat = listToSeat[l] ? "المقعد " + listToSeat[l] : "غير موزّع على مقعد";
+    const cur = state.marks[l] !== undefined ? " · النقطة الحالية: " + state.marks[l] : "";
+    w.className = "who"; w.textContent = seat + " · " + STUDENTS[l - 1] + " · لائحة " + l + cur;
+  } else if (!isNaN(s)) {
+    w.className = "who bad"; w.textContent = POS_BY_NO[s] ? "لا يوجد تلميذ في المقعد " + s : "رقم مقعد غير موجود";
+  } else if (!isNaN(l)) {
+    w.className = "who bad"; w.textContent = "رقم اللائحة يجب أن يكون بين 1 و" + N;
+  } else {
+    w.className = "who"; w.textContent = "اكتب رقم المقعد أو رقم اللائحة، ثم Enter، ثم النقطة، ثم Enter.";
+  }
+}
+function onSeat() {
+  const s = parseInt(digits($("seatIn").value));
+  $("listIn").value = seatToList[s] || "";
+  showWho();
+}
+function onList() {
+  const l = parseInt(digits($("listIn").value));
+  $("seatIn").value = listToSeat[l] || "";
+  showWho();
+}
+
+function saveMark() {
+  const l = parseInt(digits($("listIn").value));
+  if (!(l >= 1 && l <= N)) { flash("اختر تلميذًا أولًا برقم المقعد أو رقم اللائحة.", true); return; }
+  const p = parseMark($("markIn").value);
+  if (p.empty) { flash("اكتب النقطة.", true); return; }
+  if (p.bad) { flash("نقطة غير صحيحة. المسموح من 0 إلى " + state.max + " أو «غ».", true); return; }
+  state.marks[l] = p.val; persist();
+  flash("✅ " + STUDENTS[l - 1] + " (لائحة " + l + "): " + p.val + (p.val === "غ" ? "" : "/" + state.max));
+  $("seatIn").value = ""; $("listIn").value = ""; $("markIn").value = "";
+  showWho(); render();
+  $(state.first === "list" ? "listIn" : "seatIn").focus();
+}
+function editMark(l, v) {
+  const p = parseMark(v);
+  if (p.bad) { flash("نقطة غير صحيحة للائحة " + l + ".", true); render(); return; }
+  if (p.empty) delete state.marks[l]; else state.marks[l] = p.val;
+  persist(); render();
+}
+function pick(no) {
+  if (!seatToList[no]) return;
+  $("seatIn").value = no; onSeat(); $("markIn").focus();
+  document.querySelectorAll(".seat").forEach(b => b.classList.toggle("sel", +b.dataset.no === no));
+}
+
+function setTitle(v) { state.title = v.trim() || "الفرض المسموع"; persist(); render(); }
+function setMax(v) { const n = parseFloat(digits(v)); if (n > 0) state.max = n; persist(); $("max").value = state.max; render(); }
+function setFirst(v) { state.first = v; persist(); }
+
+function render() {
+  const nums = [], rows = [];
+  let absent = 0;
+  for (let l = 1; l <= N; l++) {
+    const m = state.marks[l];
+    if (typeof m === "number") nums.push(m); else if (m === "غ") absent++;
+    const cls = m === undefined ? "miss" : (m === "غ" ? "abs" : "");
+    rows.push('<tr class="' + cls + '"><td>' + l + '</td><td class="nm">' + STUDENTS[l - 1] + '</td><td>' + (listToSeat[l] || "—") +
+      '</td><td><input value="' + (m === undefined ? "" : m) + '" onchange="editMark(' + l + ',this.value)" aria-label="نقطة ' + STUDENTS[l - 1] + '"></td></tr>');
+  }
+  $("tbody").innerHTML = rows.join("");
+  const done = nums.length + absent, avg = nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
+  const pass = nums.filter(x => x >= state.max / 2).length;
+  const box = (t, v) => '<div class="stat">' + t + '<b>' + v + '</b></div>';
+  $("stats").innerHTML = box("المصحَّح", done + " / " + N) + box("لم يصحَّح", N - done) + box("الغائبون", absent) +
+    box("المعدل", avg === null ? "—" : avg.toFixed(2) + " / " + state.max) +
+    box("الأعلى", nums.length ? Math.max(...nums) : "—") + box("الأدنى", nums.length ? Math.min(...nums) : "—") +
+    box("نسبة النجاح", nums.length ? Math.round(100 * pass / nums.length) + "%" : "—");
+  renderSeats();
+}
+
+function renderSeats() {
+  let html = '<div class="board">🖥️ السبورة / مكتب الأستاذ (الأمام)</div>';
+  for (let r = NUM_ROWS; r >= 1; r--) {
+    const cells = POSITIONS.filter(p => p.r === r).sort((a, b) => a.no - b.no);
+    html += '<div class="rowlab">الصف ' + r + '</div><div class="rowgrid" dir="rtl">';
+    cells.forEach(p => {
+      const l = seatToList[p.no];
+      if (!l) { html += '<div class="seat empty"><span class="n">' + p.no + '</span><br>—</div>'; return; }
+      const m = state.marks[l];
+      html += '<button class="seat' + (m !== undefined ? " done" : "") + '" data-no="' + p.no + '" onclick="pick(' + p.no + ')">' +
+        '<span class="n">' + p.no + '</span> · ' + l + '<br>' + STUDENTS[l - 1] + '<span class="m">' + (m === undefined ? "" : m) + '</span></button>';
+    });
+    html += '</div>';
+  }
+  $("seatMap").innerHTML = html;
+  let note = '<p class="note">رقم المقعد هنا يساوي رقم اللائحة. الأسماء افتراضية للتجربة والخصوصية.</p>';
+  if (approxNotes.length) note += '<div class="warn">⚠️ تأكد من هذه المطابقات:<br>' + approxNotes.join("<br>") + '</div>';
+  if (unmatched.length) note += '<div class="warn">⚠️ أسماء في الخريطة لا تطابق اللائحة: ' + unmatched.join("، ") + '</div>';
+  $("seatNote").innerHTML = note;
+}
+function refreshSeats() { buildSeating(); render(); showWho(); flash("حُدّثت المقاعد."); }
+
+function listText() {
+  const out = [];
+  for (let l = 1; l <= N; l++) out.push(state.marks[l] === undefined ? "" : state.marks[l]);
+  return out.join("\n");
+}
+function copyMarks() {
+  const t = listText();
+  const ok = () => flash("📋 نُسخ عمود النقط. ألصقه في الخانة الأولى من لائحتك (الأسطر الفارغة للتلاميذ غير المصحَّحين).");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => fallbackCopy(t, ok));
+  else fallbackCopy(t, ok);
+}
+function fallbackCopy(t, cb) {
+  const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); cb(); } catch (e) { flash("تعذّر النسخ. استعمل التصدير إلى Excel.", true); }
+  document.body.removeChild(ta);
+}
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function exportCsv() {
+  let csv = "\uFEFFرقم اللائحة,الاسم,المقعد,النقطة (" + state.title + ")\n";
+  for (let l = 1; l <= N; l++) csv += l + ',"' + STUDENTS[l - 1] + '",' + (listToSeat[l] || "") + "," + (state.marks[l] === undefined ? "" : state.marks[l]) + "\n";
+  download("نقط_" + CLASS_LABEL + ".csv", csv, "text/csv;charset=utf-8");
+  flash("📥 تم التصدير.");
+}
+function backup() { download("نسخة_" + CLASS_LABEL + ".json", JSON.stringify(state), "application/json"); flash("💾 حُفظت نسخة احتياطية في التنزيلات."); }
+function restore(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const s = JSON.parse(rd.result);
+      if (!s || typeof s.marks !== "object") throw 0;
+      state = Object.assign({ title: "الفرض المسموع 1", max: 10, first: "seat", marks: {} }, s);
+      persist(); init(); flash("📂 استُرجعت النسخة.");
+    } catch (e) { flash("ملف غير صالح.", true); }
+    inp.value = "";
+  };
+  rd.readAsText(f);
+}
+function resetMarks() {
+  if (!confirm("مسح كل نقط «" + state.title + "» لهذا القسم؟ (حمّل نسخة احتياطية قبل ذلك)")) return;
+  state.marks = {}; persist(); render(); flash("مُسحت النقط.");
+}
+function bulkImport() {
+  const lines = $("bulk").value.split(/\n/).map(x => x.trim()).filter(Boolean);
+  let ok = 0; const bad = [];
+  lines.forEach(line => {
+    const t = line.split(/[\s;\t]+/), l = parseInt(digits(t[0])), p = parseMark(t[1] || "");
+    if (l >= 1 && l <= N && p.val !== undefined) { state.marks[l] = p.val; ok++; } else bad.push(line);
+  });
+  persist(); render();
+  const m = $("bulkMsg"); m.className = "flash" + (bad.length ? " bad" : "");
+  m.textContent = "استُورد " + ok + " سطر." + (bad.length ? " مرفوض: " + bad.join(" | ") : "");
+}
+
+function init() {
+  $("clsLabel").textContent = CLASS_LABEL;
+  $("title").value = state.title; $("max").value = state.max; $("firstBy").value = state.first;
+  buildSeating(); render(); showWho();
+}
+
+function renderTabs() {
+  $("tabs").innerHTML = Object.keys(CLASSES).map(id => '<button class="tab' + (id === CLASS_ID ? " on" : "") + '" role="tab" aria-selected="' + (id === CLASS_ID) + '" onclick="setClass(\'' + id + '\')">' +
+    CLASSES[id].label + '<small>' + CLASSES[id].students.length + ' تلميذا</small></button>').join("");
+}
+function setClass(id) {
+  const c = CLASSES[id]; if (!c) return;
+  CLASS_ID = id; CLASS_LABEL = c.label; STUDENTS = c.students; N = STUDENTS.length; NORM = STUDENTS.map(norm);
+  KEY = "tasheeh_pub_class" + id;
+  ALIAS_NORM = {}; Object.keys(c.aliases || {}).forEach(k => ALIAS_NORM[norm(k)] = c.aliases[k]);
+  state = { title: "الفرض المسموع 1", max: 10, first: "list", marks: {} };
+  load();
+  try { localStorage.setItem("tasheeh_pub_last", id); } catch (e) {}
+  ["seatIn", "listIn", "markIn"].forEach(x => { const el = $(x); if (el) el.value = ""; });
+  renderTabs(); init();
+}
+let startId = "1"; try { const t = localStorage.getItem("tasheeh_pub_last"); if (CLASSES[t]) startId = t; } catch (e) {}
+setClass(startId);
+$("seatIn").addEventListener("input", onSeat);
+$("listIn").addEventListener("input", onList);
+["seatIn", "listIn"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("markIn").focus(); } }));
+$("markIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); saveMark(); } });
+$(state.first === "list" ? "listIn" : "seatIn").focus();
+</script>
+</body>
+</html>
