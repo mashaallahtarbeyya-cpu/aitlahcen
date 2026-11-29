@@ -9,15 +9,28 @@
 body{margin:0;background:#f6f1e7;color:#222;padding:16px}
 h1{text-align:center;font-size:24px;margin:8px 0}
 .sub{text-align:center;color:#777;margin-bottom:14px}
-.card{background:#fff;border-radius:18px;padding:18px;max-width:700px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,.1);line-height:2.1;font-size:18px}
-.word{color:#d35400;font-weight:800;cursor:pointer;background:#fff3e0;padding:0 6px;border-radius:8px;border-bottom:2px dotted #d35400}
+.card{background:#fff;border-radius:18px;padding:18px;max-width:700px;margin:0 auto 14px;box-shadow:0 4px 20px rgba(0,0,0,.1);line-height:2.1;font-size:18px}
+.card h3{margin:0 0 4px;color:#0a6444;font-size:19px}
+.nav{max-width:700px;margin:0 auto 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav a{flex:1 1 120px;text-align:center;text-decoration:none;background:#0a6444;color:#fff;font-weight:800;font-size:15px;padding:10px 12px;border-radius:999px}
+.nav a.back{background:#222}
+.nav a.off{background:#bbb;color:#fff;pointer-events:none}
+.goals{background:#e8f5e9;border:1px solid #4caf50;border-radius:14px;padding:10px 16px;font-size:16px;line-height:2}
+.goals ul{margin:4px 0 0;padding-right:20px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:14px;color:#555;margin:6px 0 14px}
+.steps span{background:#fff8e1;border:1px solid #ffcc00;border-radius:999px;padding:2px 12px}
+.word{color:#d35400;font-weight:800;cursor:pointer;background:#fff3e0;padding:0 6px;border-radius:8px;border:0;border-bottom:2px dotted #d35400;font:inherit;font-weight:800;width:auto;margin:0;display:inline}
 .word:hover{background:#ffe0b2}
 #box{background:#fff8e1;border:1px solid #ffcc00;border-radius:14px;padding:12px;margin-top:14px;display:none}
 #box b{color:#b77900}
-button{border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:16px;width:100%;margin-top:12px}
+button{border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:16px;width:100%;margin-top:12px;font-family:inherit}
 .btn-idea{background:#ffcc00}
 .btn-hide{background:#222;color:#fff}
+.btn-ans{background:#e8f5e9;color:#0a6444;border:1px solid #4caf50;padding:6px 14px;font-size:14px;width:auto;margin:4px 0 0}
 #idea{background:#e8f5e9;border:1px solid #4caf50;border-radius:14px;padding:12px;margin-top:12px;display:none}
+.q{border-top:1px dashed #ddd;padding:8px 0;font-size:17px}
+.q:first-of-type{border-top:0}
+.ans{display:none;background:#e8f5e9;border-radius:10px;padding:6px 12px;margin-top:6px;font-size:16px}
 .footer{text-align:center;color:#999;font-size:13px;margin-top:12px}
 </style>
 </head>
@@ -26,32 +39,55 @@ button{border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:poi
 <h1>📚 خانة المراجعة</h1>
 <p class="sub">النص: هكذا بدأت المسرح - توفيق الحكيم | اضغط على أي كلمة برتقالية</p>
 
+<div class="nav" id="nav">
+  <a class="back" id="l-back" href="fadaa-tilmid.html">↩ العودة</a>
+  <a id="l-bank" href="#">🏦 البنك</a>
+  <a id="l-orig" href="#">📄 الأصل</a>
+  <a id="l-khz" href="#">🗄️ الخزانة</a>
+</div>
+
+<div class="card">
+  <h3>🎯 أهداف الحصة</h3>
+  <div class="goals">
+    في نهاية هذه المراجعة سأكون قادرًا على أن:
+    <ul>
+      <li>أشرح المفردات الجديدة الواردة في النص.</li>
+      <li>أستخرج الفكرة العامة للنص.</li>
+      <li>أميّز الأفكار الجزئية وأرتبها.</li>
+      <li>أتحقق من فهمي بالإجابة عن أسئلة قصيرة.</li>
+    </ul>
+  </div>
+  <div class="steps">
+    <span>1. أقرأ النص</span><span>2. أشرح المفردات</span><span>3. أستخرج الفكرة</span><span>4. أختبر فهمي</span>
+  </div>
+</div>
+
 <div class="card">
   <h2 style="text-align:center;color:#c0392b;margin:0">هكذا بدأت المسرح</h2>
   <p style="text-align:center;color:#777;font-size:14px;margin:4px 0 14px">توفيق الحكيم - سيرة ذاتية</p>
 
   <p>
     اتفقتُ أنا وبعض زملائي في المدرسة على أن نُقدّم
-    <span class="word" onclick="show('مسرحية','تمثيلية تُعرض على خشبة المسرح أمام الجمهور')">مسرحية</span>
+    <button class="word" onclick="show('مسرحية','عمل أدبي تمثيلي يُعرض على خشبة المسرح أمام الجمهور')">مسرحية</button>
     في حفل المدرسة. وكنا نريد أن تكون
-    <span class="word" onclick="show('ارتجالية','من غير تحضير مسبق، يعني كلام يخرج في الحين')">ارتجالية</span>،
+    <button class="word" onclick="show('ارتجالية','تُقدَّم دون إعداد مسبق، فيقول الممثل ما يخطر له في لحظته')">ارتجالية</button>،
     نؤلفها أمام الجمهور، كل واحد يمثل الدور الذي يريده.
   </p>
 
   <p>
-    وكنتُ أحرص على أن أُمثّل دور البطل،
-    <span class="word" onclick="show('البطل','الشخصية الرئيسية في القصة أو المسرحية')">البطل</span>
+    وكنتُ أحرص على أن أُمثّل دور
+    <button class="word" onclick="show('البطل','الشخصية الرئيسية التي تدور حولها أحداث القصة أو المسرحية')">البطل</button>
     في المسرحية، وكنتُ أترك له المواقف الهامة، وأضع على لسانه العبارات
-    <span class="word" onclick="show('الفصيحة','الكلام الواضح الصحيح، باللغة العربية الفصيحة')">الفصيحة</span>
+    <button class="word" onclick="show('الفصيحة','الكلام الواضح السليم، المنسوب إلى اللغة العربية الفصحى')">الفصيحة</button>
     الضخمة، وعرّفت التلاميذ الآخرين بأمر مسرحنا، فتوافدوا للمشاهدة.
   </p>
 
   <p>
     وحدث ذات يوم أني ألّفتُ مسرحية عن قصة
-    <span class="word" onclick="show('الثعبان','حيوان زاحف، هنا هو عنوان المسرحية')">"الثعبان"</span>،
+    <button class="word" onclick="show('الثعبان','حيوان زاحف طويل، وهو هنا عنوان المسرحية واسم الشخصية البطلة')">"الثعبان"</button>،
     واخترتُ فيها لنفسي طبعاً دور البطل "الثعبان". وفي يوم التمثيل حضر زميلي وأعلن أنه هو الذي سيمثّل دور الثعبان.
     فقلتُ له: هذا الدور لا يصلح لك، لأنه يتطلب
-    <span class="word" onclick="show('العباءة','لباس طويل واسع يُلبس فوق الملابس')">العباءة</span>
+    <button class="word" onclick="show('العباءة','لباس طويل واسع يُلبس فوق الثياب')">العباءة</button>
     ولأنك لا تعرف تمثيل الثعبان.
   </p>
 
@@ -64,7 +100,7 @@ button{border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:poi
 
   <div id="idea">
     <b>الفكرة العامة:</b><br>
-    توفيق الحكيم يحكي كيف بدأ حبه للمسرح وهو صغير في المدرسة،
+    يحكي توفيق الحكيم كيف بدأ حبه للمسرح وهو صغير في المدرسة،
     حيث كان يحب أن يمثل دور البطل، ويؤلف المسرحيات مع زملائه،
     وكيف تعلم التأليف والتمثيل من خلال التجربة واللعب.
     <br><br>
@@ -73,13 +109,53 @@ button{border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:poi
     <br>2. حرص الكاتب على دور البطل.
     <br>3. خلافه مع زميله حول دور "الثعبان".
   </div>
+</div>
+
+<div class="card">
+  <h3>📝 اختبر فهمك</h3>
+  <div class="q">1. ما عنوان المسرحية التي ألّفها الكاتب؟
+    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+    <div class="ans">"الثعبان".</div></div>
+  <div class="q">2. لماذا كان الكاتب يحرص على تمثيل دور البطل؟
+    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+    <div class="ans">لأنه كان يترك له المواقف الهامة ويضع على لسانه العبارات الفصيحة الضخمة.</div></div>
+  <div class="q">3. بماذا برّر الكاتب رفضه أن يمثل زميله دور الثعبان؟
+    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+    <div class="ans">قال إن الدور يتطلب العباءة، وإن زميله لا يعرف تمثيل الثعبان.</div></div>
+  <div class="q">4. ما المقصود بالمسرحية الارتجالية؟
+    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+    <div class="ans">مسرحية تُقدَّم دون إعداد مسبق، يؤلفها الممثلون أمام الجمهور في لحظة العرض.</div></div>
 
   <button class="btn-hide" onclick="hideAll()">🔄 أعد المراجعة من جديد</button>
 </div>
 
-<p class="footer">صايبها رسلان 😎 - خانة المراجعة</p>
+<div class="nav">
+  <a class="back" id="l-back2" href="fadaa-tilmid.html">↩ العودة إلى فضاء المتعلم</a>
+</div>
+
+<p class="footer">موقع الأستاذ الحسن أيت لحسن - خانة المراجعة</p>
 
 <script>
+/* روابط الأزرار: عدّلها هنا فقط. اترك الرابط فارغًا ليظهر الزر رماديًا */
+var LINKS = {
+  back: 'fadaa-tilmid.html',
+  bank: '',
+  original: '',
+  khizana: ''
+};
+(function(){
+  function set(id, url){
+    var a = document.getElementById(id);
+    if(!a) return;
+    if(url){ a.href = url; } else { a.classList.add('off'); a.removeAttribute('href'); }
+  }
+  set('l-back', LINKS.back);
+  set('l-back2', LINKS.back);
+  set('l-bank', LINKS.bank);
+  set('l-orig', LINKS.original);
+  set('l-khz', LINKS.khizana);
+})();
+
 function show(w,m){
   document.getElementById('box').style.display='block';
   document.getElementById('wordText').innerHTML = '<b>'+w+'</b> : '+m;
@@ -88,9 +164,19 @@ function show(w,m){
 function showIdea(){
   document.getElementById('idea').style.display='block';
 }
+function ans(btn){
+  var a = btn.nextElementSibling;
+  var open = a.style.display === 'block';
+  a.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? 'أظهر الجواب' : 'أخفِ الجواب';
+}
 function hideAll(){
   document.getElementById('box').style.display='none';
   document.getElementById('idea').style.display='none';
+  var as = document.querySelectorAll('.ans');
+  for(var i=0;i<as.length;i++){as[i].style.display='none';}
+  var bs = document.querySelectorAll('.btn-ans');
+  for(var j=0;j<bs.length;j++){bs[j].textContent='أظهر الجواب';}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
