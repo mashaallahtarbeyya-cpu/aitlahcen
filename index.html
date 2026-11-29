@@ -160,30 +160,33 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 </div>
 </div>
 </section>
-  <!-- ===== موقع الأستاذ الحسن أيت لحسن - مصلح ===== -->
-<div id="dhikr-bar" style="max-width:520px;margin:10px auto;background:#111;color:#fff;border-radius:14px;padding:12px;text-align:center;font-family:Tahoma,sans-serif;direction:rtl;position:relative;overflow:hidden">
-  <div style="font-size:15px;font-weight:bold">موقع الأستاذ الحسن أيت لحسن 🤲</div>
-  <div style="display:flex;gap:8px;margin:10px 0">
-    <div style="flex:1;background:#1e1e1e;border-radius:10px;padding:8px">
-      <div style="font-size:11px;color:#aaa">👥 الزوار</div>
-      <div id="visitors-count" style="font-size:18px;font-weight:900">0</div>
-    </div>
-    <div style="flex:1;background:#0f5132;border-radius:10px;padding:8px">
-      <div style="font-size:11px;color:#c8e6d0">🕌 الاستغفارات</div>
-      <div id="total-istighfar" style="font-size:18px;font-weight:900">0</div>
-    </div>
-    <div style="flex:1;background:#2a1a00;border-radius:10px;padding:8px">
-      <div style="font-size:11px;color:#ffcc88">✨ ديالك</div>
-      <div id="my-istighfar" style="font-size:18px;font-weight:900">0</div>
-    </div>
+  
+  <!-- ===== موقع الأستاذ الحسن أيت لحسن - عدّاد الاستغفار (نمط رسلان) ===== -->
+<div id="dhikr-bar">
+  <div class="dk-title">🤲 موقع الأستاذ الحسن أيت لحسن</div>
+  <div class="dk-stats">
+    <div class="dk-box"><span>👥 الزوار</span><b id="visitors-count">0</b></div>
+    <div class="dk-box"><span>🕌 الاستغفارات</span><b id="total-istighfar">0</b></div>
+    <div class="dk-box dk-gold"><span>✨ رصيدي</span><b id="my-istighfar">0</b></div>
   </div>
-  <button onclick="doIstighfar(event)" style="width:100%;padding:12px;border:0;border-radius:999px;background:#fff;color:#111;font-size:17px;font-weight:900;cursor:pointer">أستغفر الله 🤲</button>
-  <div id="last-text" style="font-size:12px;color:#7ee2a8;margin-top:6px;min-height:16px">اضغط وابدأ</div>
+  <button class="dk-btn" onclick="doIstighfar(event)">أستغفر الله 🤲</button>
+  <div id="last-text">اضغط للبدء</div>
 </div>
 
 <style>
-  .pop-dhikr{position:absolute;left:50%;top:60%;transform:translateX(-50%);font-size:22px;font-weight:900;color:#7ee2a8;pointer-events:none;z-index:10;animation:flyUp 1.2s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:nowrap}
-  @keyframes flyUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}20%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
+  #dhikr-bar{max-width:340px;margin:10px auto;background:#fff;border:2px solid #1a5c3a;border-top:5px solid #1a5c3a;border-radius:14px;padding:8px 10px;text-align:center;font-family:Tahoma,Arial,sans-serif;direction:rtl;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  #dhikr-bar .dk-title{font-size:13px;font-weight:bold;color:#1a5c3a;padding-bottom:6px;border-bottom:2px dashed #cfe3d6}
+  #dhikr-bar .dk-stats{display:flex;gap:6px;margin:8px 0}
+  #dhikr-bar .dk-box{flex:1;background:#e7f3ec;border-radius:8px;padding:4px 2px}
+  #dhikr-bar .dk-box span{display:block;font-size:10px;color:#2a7a50}
+  #dhikr-bar .dk-box b{font-size:15px;color:#1a5c3a}
+  #dhikr-bar .dk-gold{background:#fef3c7}
+  #dhikr-bar .dk-gold span,#dhikr-bar .dk-gold b{color:#92400e}
+  #dhikr-bar .dk-btn{width:100%;padding:8px;border:2px solid #e8a020;border-radius:999px;background:linear-gradient(#2a7a50,#1a5c3a);color:#fff;font:bold 15px Tahoma,Arial,sans-serif;cursor:pointer;transition:transform .1s}
+  #dhikr-bar .dk-btn:active{transform:scale(.97)}
+  #last-text{font-size:11px;color:#2a7a50;margin-top:5px;min-height:14px}
+  .pop-dhikr{position:absolute;left:50%;top:60%;transform:translateX(-50%);font-size:18px;font-weight:900;color:#1a5c3a;pointer-events:none;z-index:10;animation:flyUp 1.2s ease-out forwards;white-space:nowrap}
+  @keyframes flyUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}20%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}100%{opacity:0;transform:translateX(-50%) translateY(-60px) scale(1)}}
 </style>
 
 <script>
@@ -206,28 +209,21 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
   function getCount(key, elId){
     fetch(`https://abacus.jasoncameron.dev/info/${SITE}/${key}`)
       .then(r=>r.json()).then(d=>{
-        if(d.value === undefined || d.value === null){
-          document.getElementById(elId).innerText = 0;
-        } else {
-          document.getElementById(elId).innerText = d.value;
-        }
+        document.getElementById(elId).innerText = (d.value === undefined || d.value === null) ? 0 : d.value;
       }).catch(()=>{
         document.getElementById(elId).innerText = parseInt(localStorage.getItem('global-'+key) || '0');
       });
   }
 
-  // الزائر يتحسب مرة وحدة في النهار، وخا يعاود يدخل
-let today = new Date().toDateString();
-let lastVisit = localStorage.getItem('last-visit-day');
-
-if(lastVisit !== today){
-  // أول دخلة اليوم -> زيد 1
-  localStorage.setItem('last-visit-day', today);
-  hitCount('visitors', 'visitors-count');
-} else {
-  // راه دخل اليوم، غير جيب العدد بلا ما تزيد
-  getCount('visitors', 'visitors-count');
-}
+  // يُحسب الزائر مرة واحدة في اليوم، ولا يزيد العدد بتحديث الصفحة
+  let today = new Date().toDateString();
+  let lastVisit = localStorage.getItem('last-visit-day');
+  if(lastVisit !== today){
+    localStorage.setItem('last-visit-day', today);
+    hitCount('visitors', 'visitors-count');
+  } else {
+    getCount('visitors', 'visitors-count');
+  }
   getCount('istighfar', 'total-istighfar');
 
   function doIstighfar(e){
