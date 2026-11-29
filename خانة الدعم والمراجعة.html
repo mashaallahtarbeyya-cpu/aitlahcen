@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خانة المراجعة - هكذا بدأت المسرح</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;background:#f6f1e7;color:#222;padding:16px}
+h1{text-align:center;font-size:24px;margin:8px 0}
+.sub{text-align:center;color:#777;margin-bottom:14px}
+.card{background:#fff;border-radius:18px;padding:18px;max-width:700px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,.1);line-height:2.1;font-size:18px}
+.word{color:#d35400;font-weight:800;cursor:pointer;background:#fff3e0;padding:0 6px;border-radius:8px;border-bottom:2px dotted #d35400}
+.word:hover{background:#ffe0b2}
+#box{background:#fff8e1;border:1px solid #ffcc00;border-radius:14px;padding:12px;margin-top:14px;display:none}
+#box b{color:#b77900}
+button{border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:16px;width:100%;margin-top:12px}
+.btn-idea{background:#ffcc00}
+.btn-hide{background:#222;color:#fff}
+#idea{background:#e8f5e9;border:1px solid #4caf50;border-radius:14px;padding:12px;margin-top:12px;display:none}
+.footer{text-align:center;color:#999;font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+
+<h1>📚 خانة المراجعة</h1>
+<p class="sub">النص: هكذا بدأت المسرح - توفيق الحكيم | اضغط على أي كلمة برتقالية</p>
+
+<div class="card">
+  <h2 style="text-align:center;color:#c0392b;margin:0">هكذا بدأت المسرح</h2>
+  <p style="text-align:center;color:#777;font-size:14px;margin:4px 0 14px">توفيق الحكيم - سيرة ذاتية</p>
+
+  <p>
+    اتفقتُ أنا وبعض زملائي في المدرسة على أن نُقدّم
+    <span class="word" onclick="show('مسرحية','تمثيلية تُعرض على خشبة المسرح أمام الجمهور')">مسرحية</span>
+    في حفل المدرسة. وكنا نريد أن تكون
+    <span class="word" onclick="show('ارتجالية','من غير تحضير مسبق، يعني كلام يخرج في الحين')">ارتجالية</span>،
+    نؤلفها أمام الجمهور، كل واحد يمثل الدور الذي يريده.
+  </p>
+
+  <p>
+    وكنتُ أحرص على أن أُمثّل دور البطل،
+    <span class="word" onclick="show('البطل','الشخصية الرئيسية في القصة أو المسرحية')">البطل</span>
+    في المسرحية، وكنتُ أترك له المواقف الهامة، وأضع على لسانه العبارات
+    <span class="word" onclick="show('الفصيحة','الكلام الواضح الصحيح، باللغة العربية الفصيحة')">الفصيحة</span>
+    الضخمة، وعرّفت التلاميذ الآخرين بأمر مسرحنا، فتوافدوا للمشاهدة.
+  </p>
+
+  <p>
+    وحدث ذات يوم أني ألّفتُ مسرحية عن قصة
+    <span class="word" onclick="show('الثعبان','حيوان زاحف، هنا هو عنوان المسرحية')">"الثعبان"</span>،
+    واخترتُ فيها لنفسي طبعاً دور البطل "الثعبان". وفي يوم التمثيل حضر زميلي وأعلن أنه هو الذي سيمثّل دور الثعبان.
+    فقلتُ له: هذا الدور لا يصلح لك، لأنه يتطلب
+    <span class="word" onclick="show('العباءة','لباس طويل واسع يُلبس فوق الملابس')">العباءة</span>
+    ولأنك لا تعرف تمثيل الثعبان.
+  </p>
+
+  <div id="box">
+    <b>💡 شرح الكلمة:</b>
+    <div id="wordText" style="font-size:18px;margin-top:4px"></div>
+  </div>
+
+  <button class="btn-idea" onclick="showIdea()">🎯 استخرج الفكرة العامة</button>
+
+  <div id="idea">
+    <b>الفكرة العامة:</b><br>
+    توفيق الحكيم يحكي كيف بدأ حبه للمسرح وهو صغير في المدرسة،
+    حيث كان يحب أن يمثل دور البطل، ويؤلف المسرحيات مع زملائه،
+    وكيف تعلم التأليف والتمثيل من خلال التجربة واللعب.
+    <br><br>
+    <b>الأفكار الجزئية:</b>
+    <br>1. اتفاق التلاميذ على تقديم مسرحية ارتجالية.
+    <br>2. حرص الكاتب على دور البطل.
+    <br>3. خلافه مع زميله حول دور "الثعبان".
+  </div>
+
+  <button class="btn-hide" onclick="hideAll()">🔄 أعد المراجعة من جديد</button>
+</div>
+
+<p class="footer">صايبها رسلان 😎 - خانة المراجعة</p>
+
+<script>
+function show(w,m){
+  document.getElementById('box').style.display='block';
+  document.getElementById('wordText').innerHTML = '<b>'+w+'</b> : '+m;
+  window.scrollTo({top:document.getElementById('box').offsetTop-20,behavior:'smooth'});
+}
+function showIdea(){
+  document.getElementById('idea').style.display='block';
+}
+function hideAll(){
+  document.getElementById('box').style.display='none';
+  document.getElementById('idea').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
