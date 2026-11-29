@@ -35,6 +35,8 @@ tr.done .note{text-decoration:line-through;opacity:.7}
 .tag{display:inline-block;padding:1px 10px;border-radius:99px;border:1px solid var(--line);font-size:.85rem}
 .del{color:var(--warn);border-color:transparent;background:none}
 .empty{text-align:center;color:var(--mute);padding:20px}
+#other{display:none;margin-top:6px}
+.ex td{color:var(--mute);font-style:italic;opacity:.75}
 #pd:empty{display:none}
 @media screen{#pd{display:none}}
 @media print{:root:root:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#888;--done:#e8e8e8;color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}main{max-width:none;padding:0}section.card:first-of-type,.bar button,.bar select,.bar label,.noprint{display:none!important}.card{border:0;padding:0}.sub{color:#333}table{min-width:0}.wrap{overflow:visible}td button{border:0;background:none;color:#000;padding:0}tr{break-inside:avoid}}
@@ -53,7 +55,8 @@ tr.done .note{text-decoration:line-through;opacity:.7}
 <div><label for="type">نوع الهم</label>
 <select id="type"><option>روحي</option><option>نفسي</option><option>اجتماعي</option><option>صحي</option><option>مادي</option><option>مهني</option><option>أسري</option><option>منزلي</option><option>إداري</option><option>شخصي</option><option>أخرى</option></select></div>
 <div><label for="item">ما هو الشيء؟</label>
-<input type="text" id="item" placeholder="اكتب الشيء"></div>
+<select id="item"><option>مسجد</option><option>سفر</option><option>سوق</option><option>طبيب</option><option>زيارة قريب</option><option>صيدلية</option><option>بنك</option><option>إدارة</option><option>مكالمة هاتفية</option><option>صيانة</option><option>تجارة</option><option>طباعة</option><option value="__other">أخرى…</option></select>
+<input type="text" id="other" placeholder="اكتب الشيء"></div>
 <div><label for="status">الحالة</label>
 <select id="status"><option value="0">لم يتم</option><option value="1">تم</option></select></div>
 </div>
@@ -81,12 +84,13 @@ var KEY="mozakkira-sadaqa-v1",data=[];
 function load(){try{var r=localStorage.getItem(KEY);data=r?JSON.parse(r):[]}catch(e){data=[]}if(!Array.isArray(data))data=[]}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
-var item=$("item");
-function reset(){$("note").value="";item.value="";$("status").value="0"}
+var item=$("item"),other=$("other");
+item.addEventListener("change",function(){other.style.display=item.value==="__other"?"block":"none"});
+function reset(){$("note").value="";other.value="";$("status").value="0"}
 $("clear").onclick=reset;
 $("save").onclick=function(){
-var it=item.value.trim();
-if(!it){item.focus();return}
+var it=item.value==="__other"?other.value.trim():item.value;
+if(!it){other.focus();return}
 data.unshift({id:Date.now(),type:$("type").value,item:it,note:$("note").value.trim(),done:$("status").value==="1"});
 store();reset();render();
 };
@@ -97,7 +101,13 @@ var f=$("filter").value,body=$("rows");body.textContent="";
 var list=data.filter(function(d){return f==="all"||(f==="1")===d.done});
 var n=data.filter(function(d){return d.done}).length;
 $("stats").textContent="المنجز: "+n+" من "+data.length;
-if(!list.length){var r=document.createElement("tr"),c=td(r,"لا توجد عناصر بعد");c.colSpan=5;c.className="empty";body.appendChild(r);return}
+if(!list.length){
+if(!data.length){
+var ex=document.createElement("tr");ex.className="ex";
+var ec=td(ex);var es=document.createElement("span");es.className="tag";es.textContent="روحي";ec.appendChild(es);
+td(ex,"مسجد");td(ex,"قراءة حزب من القرآن");td(ex,"لم يتم");td(ex,"مثال").className="noprint";
+body.appendChild(ex);return}
+var r=document.createElement("tr"),c=td(r,"لا توجد عناصر في هذا العرض");c.colSpan=5;c.className="empty";body.appendChild(r);return}
 list.forEach(function(d){
 var tr=document.createElement("tr");if(d.done)tr.className="done";
 var c=td(tr);var s=document.createElement("span");s.className="tag";s.textContent=d.type;c.appendChild(s);
