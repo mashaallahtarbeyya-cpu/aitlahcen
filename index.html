@@ -39,6 +39,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 #menu a,#menu summary{display:block;color:#fff;text-decoration:none;padding:10px 18px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer}
 #menu a:hover,#menu summary:hover{background:var(--g)}
 #menu details a{padding-right:38px;background:rgba(0,0,0,.18);font-size:16px}
+  #menu details details summary{padding-right:38px;background:rgba(0,0,0,.18);font-size:16px}
+#menu details details a{padding-right:58px;background:rgba(0,0,0,.28)}
+#menu details details details summary{padding-right:58px;background:rgba(0,0,0,.28)}
+#menu details details details a{padding-right:78px;background:rgba(0,0,0,.38)}
 .page{max-width:1100px;margin:auto;padding:16px 12px 90px;display:grid;gap:16px;grid-template-columns:1fr}
 @media (min-width:900px){.page{grid-template-columns:2fr 1fr;align-items:start}.full{grid-column:1/-1}}
 .card{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.08);overflow:hidden;margin-bottom:16px}
