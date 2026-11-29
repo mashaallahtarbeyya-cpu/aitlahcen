@@ -216,7 +216,18 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
       });
   }
 
+  // الزائر يتحسب مرة وحدة في النهار، وخا يعاود يدخل
+let today = new Date().toDateString();
+let lastVisit = localStorage.getItem('last-visit-day');
+
+if(lastVisit !== today){
+  // أول دخلة اليوم -> زيد 1
+  localStorage.setItem('last-visit-day', today);
   hitCount('visitors', 'visitors-count');
+} else {
+  // راه دخل اليوم، غير جيب العدد بلا ما تزيد
+  getCount('visitors', 'visitors-count');
+}
   getCount('istighfar', 'total-istighfar');
 
   function doIstighfar(e){
