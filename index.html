@@ -159,72 +159,110 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 <a class="a2" href="https://archive.org/download/maktaba-waqfia/" target="_blank" rel="noopener"><b>📥 تحميل المكتبة كاملة PDF</b><span>زر واحد يحمّل لك كل المكتبة</span></a>
 </div>
 </div>
-</section>
- <!-- ===== موقع الأستاذ الحسن أيت لحسن - الزوار + الاستغفار ===== -->
-<div id="counter-box" style="max-width:520px;margin:20px auto;background:#111;color:#fff;border-radius:20px;padding:20px;text-align:center;font-family:Tahoma,sans-serif;direction:rtl">
+</section> 
+<!-- ===== موقع الأستاذ الحسن أيت لحسن - شريط صغير + ينبثق ===== -->
+<div id="dhikr-bar" style="max-width:520px;margin:10px auto;background:#111;color:#fff;border-radius:14px;padding:12px;text-align:center;font-family:Tahoma,sans-serif;direction:rtl;position:relative;overflow:hidden">
 
-  <h3 style="margin:0;font-size:22px">موقع الأستاذ الحسن أيت لحسن</h3>
-  <p style="color:#aaa;font-size:14px;margin-top:6px">أستغفر الله .. واذكر الله يرتاح قلبك</p>
+  <div style="font-size:15px;font-weight:bold">موقع الأستاذ الحسن أيت لحسن 🤲</div>
 
-  <!-- عداد الزوار والاستغفار -->
-  <div style="display:flex;gap:10px;margin:16px 0">
-    <div style="flex:1;background:#1c1c22;border-radius:14px;padding:12px">
-      <div style="font-size:13px;color:#aaa">👥 عدد الزوار</div>
-      <div id="visitors-count" style="font-size:28px;font-weight:900">...</div>
+  <!-- عدادات صغار -->
+  <div style="display:flex;gap:8px;margin:10px 0">
+    <div style="flex:1;background:#1e1e1e;border-radius:10px;padding:8px">
+      <div style="font-size:11px;color:#aaa">👥 الزوار</div>
+      <div id="visitors-count" style="font-size:18px;font-weight:900">0</div>
     </div>
-    <div style="flex:1;background:#0f5132;border-radius:14px;padding:12px">
-      <div style="font-size:13px;color:#c8e6d0">🕌 الاستغفارات كاملين</div>
-      <div id="total-istighfar" style="font-size:28px;font-weight:900">...</div>
+    <div style="flex:1;background:#0f5132;border-radius:10px;padding:8px">
+      <div style="font-size:11px;color:#c8e6d0">🕌 الاستغفارات</div>
+      <div id="total-istighfar" style="font-size:18px;font-weight:900">0</div>
+    </div>
+    <div style="flex:1;background:#2a1a00;border-radius:10px;padding:8px">
+      <div style="font-size:11px;color:#ffcc88">✨ ديالك</div>
+      <div id="my-istighfar" style="font-size:18px;font-weight:900">0</div>
     </div>
   </div>
 
-  <div style="font-size:14px;color:#aaa">الاستغفار ديالك انت:</div>
-  <div id="my-istighfar" style="font-size:50px;font-weight:900;line-height:1.1">0</div>
-  <div id="last-text" style="color:#7ee2a8;font-weight:bold;min-height:26px">اضغط وابدأ</div>
-
-  <button onclick="doIstighfar()" style="width:100%;padding:16px;border:0;border-radius:999px;background:#fff;color:#111;font-size:20px;font-weight:900;cursor:pointer;margin-top:12px">أستغفر الله 🤲</button>
-
-  <div id="istighfar-list" style="background:#ffffff10;border-radius:12px;padding:10px;margin-top:12px;max-height:150px;overflow-y:auto;font-size:16px;line-height:2"></div>
+  <button onclick="doIstighfar(event)" style="width:100%;padding:12px;border:0;border-radius:999px;background:#fff;color:#111;font-size:17px;font-weight:900;cursor:pointer">أستغفر الله 🤲</button>
+  <div id="last-text" style="font-size:12px;color:#7ee2a8;margin-top:6px;min-height:16px">اضغط وابدأ</div>
 </div>
 
-<script>
-  // اسم موقعك - لا تبدله، هذا هو اللي كيحسب ليك الزوار
-  const SITE_NAME = "ostad-alhassan-ait-lahcen";
+<style>
+  .pop-dhikr{
+    position:absolute; left:50%; top:60%;
+    transform:translateX(-50%);
+    font-size:22px; font-weight:900; color:#7ee2a8;
+    pointer-events:none; z-index:10;
+    animation: flyUp 1.2s ease-out forwards;
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
+    white-space:nowrap;
+  }
+  @keyframes flyUp{
+    0%{opacity:0; transform:translateX(-50%) translateY(10px) scale(.8)}
+    20%{opacity:1; transform:translateX(-50%) translateY(0) scale(1.1)}
+    100%{opacity:0; transform:translateX(-50%) translateY(-70px) scale(1)}
+  }
+</style>
 
+<script>
+  const SITE = "ostad-alhassan-ait-lahcen";
+
+  // العداد ديالك - كيبقى محفوظ في تليفونك
   let myCount = parseInt(localStorage.getItem('my-istighfar') || '0');
   document.getElementById('my-istighfar').innerText = myCount;
 
-  // 1 - عدد الزوار: كيزيد 1 مع كل دخلة
-  fetch(`https://api.countapi.xyz/hit/${SITE_NAME}/visitors`)
-    .then(r => r.json())
-    .then(d => { document.getElementById('visitors-count').innerText = d.value; })
-    .catch(()=>{ document.getElementById('visitors-count').innerText = '---'; });
+  // دالة كتجيب العدد بلا ما تزيد
+  function getCount(key, elId){
+    fetch(`https://abacus.jasoncameron.dev/info/${SITE}/${key}`)
+      .then(r=>r.json()).then(d=>{
+        document.getElementById(elId).innerText = d.value || 0;
+      }).catch(()=>{
+        // إلا ما كانش الأنترنيت، حسب من التليفون
+        let v = parseInt(localStorage.getItem('global-'+key) || '0');
+        document.getElementById(elId).innerText = v;
+      });
+  }
 
-  // 2 - عدد الاستغفارات الكلي
-  fetch(`https://api.countapi.xyz/get/${SITE_NAME}/istighfar`)
-    .then(r => r.json())
-    .then(d => { document.getElementById('total-istighfar').innerText = d.value || 0; })
-    .catch(()=>{ document.getElementById('total-istighfar').innerText = '0'; });
+  // دالة كتزيد 1
+  function hitCount(key, elId){
+    fetch(`https://abacus.jasoncameron.dev/hit/${SITE}/${key}`)
+      .then(r=>r.json()).then(d=>{
+        document.getElementById(elId).innerText = d.value;
+        localStorage.setItem('global-'+key, d.value);
+      }).catch(()=>{
+        let v = parseInt(localStorage.getItem('global-'+key) || '0') + 1;
+        localStorage.setItem('global-'+key, v);
+        document.getElementById(elId).innerText = v;
+      });
+  }
 
-  function doIstighfar(){
+  // 1 - زيد زائر واحد ملي يدخل
+  hitCount('visitors', 'visitors-count');
+  // 2 - جيب العدد الكلي ديال الاستغفار بلا ما تزيد
+  getCount('istighfar', 'total-istighfar');
+
+  function doIstighfar(e){
     myCount++;
     localStorage.setItem('my-istighfar', myCount);
     document.getElementById('my-istighfar').innerText = myCount;
     document.getElementById('last-text').innerText = 'أستغفر الله .. ' + myCount;
 
-    fetch(`https://api.countapi.xyz/hit/${SITE_NAME}/istighfar`)
-      .then(r => r.json())
-      .then(d => { document.getElementById('total-istighfar').innerText = d.value; });
+    // زيد في العداد العام
+    hitCount('istighfar', 'total-istighfar');
 
-    let list = document.getElementById('istighfar-list');
-    let div = document.createElement('div');
-    div.innerText = myCount + ' - أستغفر الله';
-    list.prepend(div);
-    if(navigator.vibrate) navigator.vibrate(20);
+    // === الانبثاق ===
+    let bar = document.getElementById('dhikr-bar');
+    let pop = document.createElement('div');
+    pop.className = 'pop-dhikr';
+    // كل مرة يبان في بلاصة مختلفة شوية
+    let randomLeft = 30 + Math.random()*40;
+    pop.style.left = randomLeft + '%';
+    pop.innerText = 'أستغفر الله ✨';
+    bar.appendChild(pop);
+    setTimeout(()=> pop.remove(), 1200);
+
+    if(navigator.vibrate) navigator.vibrate(15);
   }
 </script>
 <!-- ===== نهاية الكود ===== -->
-
 <section class="poem">
 <h2>✨ اخترت لك من أروع القصائد ✨</h2>
 <p>قصيدة ستبقى في قلبك... اضغط وشاهدها كاملة</p>
