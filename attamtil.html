@@ -4,143 +4,183 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خانة المراجعة - هكذا بدأت المسرح</title>
+<meta name="theme-color" content="#1a5c3a">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-body{margin:0;background:#f6f1e7;color:#222;padding:16px}
-h1{text-align:center;font-size:24px;margin:8px 0}
-.sub{text-align:center;color:#777;margin-bottom:14px}
-.card{background:#fff;border-radius:18px;padding:18px;max-width:700px;margin:0 auto 14px;box-shadow:0 4px 20px rgba(0,0,0,.1);line-height:2.1;font-size:18px}
-.card h3{margin:0 0 4px;color:#0a6444;font-size:19px}
-.nav{max-width:700px;margin:0 auto 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.nav a{flex:1 1 120px;text-align:center;text-decoration:none;background:#0a6444;color:#fff;font-weight:800;font-size:15px;padding:10px 12px;border-radius:999px}
-.nav a.back{background:#222}
-.nav a.off{background:#bbb;color:#fff;pointer-events:none}
-.goals{background:#e8f5e9;border:1px solid #4caf50;border-radius:14px;padding:10px 16px;font-size:16px;line-height:2}
-.goals ul{margin:4px 0 0;padding-right:20px}
-.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:14px;color:#555;margin:6px 0 14px}
-.steps span{background:#fff8e1;border:1px solid #ffcc00;border-radius:999px;padding:2px 12px}
-.word{color:#d35400;font-weight:800;cursor:pointer;background:#fff3e0;padding:0 6px;border-radius:8px;border:0;border-bottom:2px dotted #d35400;font:inherit;font-weight:800;width:auto;margin:0;display:inline}
-.word:hover{background:#ffe0b2}
-#box{background:#fff8e1;border:1px solid #ffcc00;border-radius:14px;padding:12px;margin-top:14px;display:none}
-#box b{color:#b77900}
-button{border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-size:16px;width:100%;margin-top:12px;font-family:inherit}
-.btn-idea{background:#ffcc00}
-.btn-hide{background:#222;color:#fff}
-.btn-ans{background:#e8f5e9;color:#0a6444;border:1px solid #4caf50;padding:6px 14px;font-size:14px;width:auto;margin:4px 0 0}
-#idea{background:#e8f5e9;border:1px solid #4caf50;border-radius:14px;padding:12px;margin-top:12px;display:none}
-.q{border-top:1px dashed #ddd;padding:8px 0;font-size:17px}
+:root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.9}
+.bar{background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.bar b{font-size:13px}
+.bar div{display:flex;gap:6px;flex-wrap:wrap}
+.bar a{background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.bar a.gold{background:#f59e0b;color:#111}
+.bar a.off{background:#9ca3af;color:#fff;pointer-events:none}
+header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:22px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
+header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
+header::before{right:5%} header::after{left:5%}
+header h1{margin:0;color:var(--g);font-size:24px}
+header p{color:#555;margin:4px 0;font-size:13px}
+nav{background:var(--g);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+nav a{color:#fff;text-decoration:none;background:var(--g2);padding:7px 14px;border-radius:20px;font-size:14px}
+nav a:hover{background:var(--gold)}
+.wrap{max-width:780px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0001;border-top:5px solid var(--g);margin-bottom:16px}
+.card.warn{border-top-color:var(--gold)}
+.top{padding:16px;text-align:center;background:var(--g3);border-bottom:2px dashed #cfe3d6}
+.top p{margin:0 0 4px;font-size:12px;color:#555}
+.top h2{margin:0;font-size:20px;line-height:1.8;color:var(--g)}
+.content{padding:20px;font-size:18px;line-height:2.1}
+.content h3{margin:0 0 6px;color:var(--g);font-size:19px}
+.badge{display:inline-block;padding:5px 14px;border-radius:20px;font-weight:bold;font-size:13px;background:var(--g3);color:var(--g)}
+.box{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px;margin:15px 0;font-size:16px;line-height:2}
+.box ul{margin:4px 0 0;padding-right:20px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:13px;margin:10px 0 0}
+.steps span{background:#fff;border:1px solid var(--g2);color:var(--g);border-radius:20px;padding:2px 12px;font-weight:bold}
+.word{color:#92400e;font-weight:800;cursor:pointer;background:#fef3c7;padding:0 6px;border-radius:8px;border:0;border-bottom:2px dotted var(--gold);font:inherit;font-weight:800;width:auto;margin:0;display:inline}
+.word:hover{background:#fde68a}
+#box{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:14px;display:none}
+#box b{color:#92400e}
+button{border:0;padding:12px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:16px;width:100%;margin-top:12px;font-family:inherit}
+.btn-idea{background:var(--gold);color:#111}
+.btn-hide{background:var(--g);color:#fff}
+.btn-ans{background:var(--g3);color:var(--g);border:1px solid var(--g2);padding:6px 14px;font-size:14px;width:auto;margin:4px 0 0}
+#idea{background:var(--g3);border:1px solid var(--g2);border-radius:12px;padding:12px;margin-top:12px;display:none}
+.q{border-top:1px dashed #cfe3d6;padding:8px 0;font-size:17px}
 .q:first-of-type{border-top:0}
-.ans{display:none;background:#e8f5e9;border-radius:10px;padding:6px 12px;margin-top:6px;font-size:16px}
-.footer{text-align:center;color:#999;font-size:13px;margin-top:12px}
+.ans{display:none;background:var(--g3);border-radius:10px;padding:6px 12px;margin-top:6px;font-size:16px}
+.footer{background:var(--g3);padding:10px;text-align:center;font-size:12px;color:#555}
+.back-row{text-align:center;margin:6px 0 20px}
+.back-row a{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:bold;padding:10px 22px;border-radius:20px}
+@media(max-width:600px){header::before,header::after{display:none}}
 </style>
 </head>
 <body>
 
-<h1>📚 خانة المراجعة</h1>
-<p class="sub">النص: هكذا بدأت المسرح - توفيق الحكيم | اضغط على أي كلمة برتقالية</p>
-
-<div class="nav" id="nav">
-  <a class="back" id="l-back" href="fadaa-tilmid.html">↩ العودة</a>
-  <a id="l-bank" href="#">🏦 البنك</a>
-  <a id="l-orig" href="#">📄 الأصل</a>
-  <a id="l-khz" href="#">🗄️ الخزانة</a>
-</div>
-
-<div class="card">
-  <h3>🎯 أهداف الحصة</h3>
-  <div class="goals">
-    في نهاية هذه المراجعة سأكون قادرًا على أن:
-    <ul>
-      <li>أشرح المفردات الجديدة الواردة في النص.</li>
-      <li>أستخرج الفكرة العامة للنص.</li>
-      <li>أميّز الأفكار الجزئية وأرتبها.</li>
-      <li>أتحقق من فهمي بالإجابة عن أسئلة قصيرة.</li>
-    </ul>
-  </div>
-  <div class="steps">
-    <span>1. أقرأ النص</span><span>2. أشرح المفردات</span><span>3. أستخرج الفكرة</span><span>4. أختبر فهمي</span>
+<div class="bar">
+  <b>📚 خانة المراجعة</b>
+  <div>
+    <a id="l-back" href="fadaa-tilmid.html">↩ العودة</a>
+    <a id="l-orig" href="#">🏠 الأصلي</a>
+    <a class="gold" id="l-bank" href="#">🌿 البنك</a>
+    <a id="l-khz" href="#">🗄️ الخزانة</a>
   </div>
 </div>
 
-<div class="card">
-  <h2 style="text-align:center;color:#c0392b;margin:0">هكذا بدأت المسرح</h2>
-  <p style="text-align:center;color:#777;font-size:14px;margin:4px 0 14px">توفيق الحكيم - سيرة ذاتية</p>
+<header>
+  <h1>📖 خانة المراجعة</h1>
+  <p>النص: هكذا بدأت المسرح - توفيق الحكيم | اضغط على أي كلمة مظلّلة</p>
+</header>
 
-  <p>
-    اتفقتُ أنا وبعض زملائي في المدرسة على أن نُقدّم
-    <button class="word" onclick="show('مسرحية','عمل أدبي تمثيلي يُعرض على خشبة المسرح أمام الجمهور')">مسرحية</button>
-    في حفل المدرسة. وكنا نريد أن تكون
-    <button class="word" onclick="show('ارتجالية','تُقدَّم دون إعداد مسبق، فيقول الممثل ما يخطر له في لحظته')">ارتجالية</button>،
-    نؤلفها أمام الجمهور، كل واحد يمثل الدور الذي يريده.
-  </p>
+<nav>
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="ssira-datya.html">👤 نبذة عن الأستاذ</a>
+  <a href="fadaa-tilmid.html">🎓 فضاء المتعلم</a>
+  <a href="adawatostad.html">🛠️ أدوات الأستاذ</a>
+</nav>
 
-  <p>
-    وكنتُ أحرص على أن أُمثّل دور
-    <button class="word" onclick="show('البطل','الشخصية الرئيسية التي تدور حولها أحداث القصة أو المسرحية')">البطل</button>
-    في المسرحية، وكنتُ أترك له المواقف الهامة، وأضع على لسانه العبارات
-    <button class="word" onclick="show('الفصيحة','الكلام الواضح السليم، المنسوب إلى اللغة العربية الفصحى')">الفصيحة</button>
-    الضخمة، وعرّفت التلاميذ الآخرين بأمر مسرحنا، فتوافدوا للمشاهدة.
-  </p>
+<div class="wrap">
 
-  <p>
-    وحدث ذات يوم أني ألّفتُ مسرحية عن قصة
-    <button class="word" onclick="show('الثعبان','حيوان زاحف طويل، وهو هنا عنوان المسرحية واسم الشخصية البطلة')">"الثعبان"</button>،
-    واخترتُ فيها لنفسي طبعاً دور البطل "الثعبان". وفي يوم التمثيل حضر زميلي وأعلن أنه هو الذي سيمثّل دور الثعبان.
-    فقلتُ له: هذا الدور لا يصلح لك، لأنه يتطلب
-    <button class="word" onclick="show('العباءة','لباس طويل واسع يُلبس فوق الثياب')">العباءة</button>
-    ولأنك لا تعرف تمثيل الثعبان.
-  </p>
-
-  <div id="box">
-    <b>💡 شرح الكلمة:</b>
-    <div id="wordText" style="font-size:18px;margin-top:4px"></div>
+  <div class="card">
+    <div class="content">
+      <span class="badge">🎯 أهداف الحصة</span>
+      <div class="box">
+        في نهاية هذه المراجعة سأكون قادرًا على أن:
+        <ul>
+          <li>أشرح المفردات الجديدة الواردة في النص.</li>
+          <li>أستخرج الفكرة العامة للنص.</li>
+          <li>أميّز الأفكار الجزئية وأرتبها.</li>
+          <li>أتحقق من فهمي بالإجابة عن أسئلة قصيرة.</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <span>1. أقرأ النص</span><span>2. أشرح المفردات</span><span>3. أستخرج الفكرة</span><span>4. أختبر فهمي</span>
+      </div>
+    </div>
   </div>
 
-  <button class="btn-idea" onclick="showIdea()">🎯 استخرج الفكرة العامة</button>
+  <div class="card">
+    <div class="top">
+      <p>توفيق الحكيم - سيرة ذاتية</p>
+      <h2>هكذا بدأت المسرح</h2>
+    </div>
+    <div class="content">
+      <p>
+        اتفقتُ أنا وبعض زملائي في المدرسة على أن نُقدّم
+        <button class="word" onclick="show('مسرحية','عمل أدبي تمثيلي يُعرض على خشبة المسرح أمام الجمهور')">مسرحية</button>
+        في حفل المدرسة. وكنا نريد أن تكون
+        <button class="word" onclick="show('ارتجالية','تُقدَّم دون إعداد مسبق، فيقول الممثل ما يخطر له في لحظته')">ارتجالية</button>،
+        نؤلفها أمام الجمهور، كل واحد يمثل الدور الذي يريده.
+      </p>
 
-  <div id="idea">
-    <b>الفكرة العامة:</b><br>
-    يحكي توفيق الحكيم كيف بدأ حبه للمسرح وهو صغير في المدرسة،
-    حيث كان يحب أن يمثل دور البطل، ويؤلف المسرحيات مع زملائه،
-    وكيف تعلم التأليف والتمثيل من خلال التجربة واللعب.
-    <br><br>
-    <b>الأفكار الجزئية:</b>
-    <br>1. اتفاق التلاميذ على تقديم مسرحية ارتجالية.
-    <br>2. حرص الكاتب على دور البطل.
-    <br>3. خلافه مع زميله حول دور "الثعبان".
+      <p>
+        وكنتُ أحرص على أن أُمثّل دور
+        <button class="word" onclick="show('البطل','الشخصية الرئيسية التي تدور حولها أحداث القصة أو المسرحية')">البطل</button>
+        في المسرحية، وكنتُ أترك له المواقف الهامة، وأضع على لسانه العبارات
+        <button class="word" onclick="show('الفصيحة','الكلام الواضح السليم، المنسوب إلى اللغة العربية الفصحى')">الفصيحة</button>
+        الضخمة، وعرّفت التلاميذ الآخرين بأمر مسرحنا، فتوافدوا للمشاهدة.
+      </p>
+
+      <p>
+        وحدث ذات يوم أني ألّفتُ مسرحية عن قصة
+        <button class="word" onclick="show('الثعبان','حيوان زاحف طويل، وهو هنا عنوان المسرحية واسم الشخصية البطلة')">"الثعبان"</button>،
+        واخترتُ فيها لنفسي طبعاً دور البطل "الثعبان". وفي يوم التمثيل حضر زميلي وأعلن أنه هو الذي سيمثّل دور الثعبان.
+        فقلتُ له: هذا الدور لا يصلح لك، لأنه يتطلب
+        <button class="word" onclick="show('العباءة','لباس طويل واسع يُلبس فوق الثياب')">العباءة</button>
+        ولأنك لا تعرف تمثيل الثعبان.
+      </p>
+
+      <div id="box">
+        <b>💡 شرح الكلمة:</b>
+        <div id="wordText" style="font-size:18px;margin-top:4px"></div>
+      </div>
+
+      <button class="btn-idea" onclick="showIdea()">🎯 استخرج الفكرة العامة</button>
+
+      <div id="idea">
+        <b>الفكرة العامة:</b><br>
+        يحكي توفيق الحكيم كيف بدأ حبه للمسرح وهو صغير في المدرسة،
+        حيث كان يحب أن يمثل دور البطل، ويؤلف المسرحيات مع زملائه،
+        وكيف تعلم التأليف والتمثيل من خلال التجربة واللعب.
+        <br><br>
+        <b>الأفكار الجزئية:</b>
+        <br>1. اتفاق التلاميذ على تقديم مسرحية ارتجالية.
+        <br>2. حرص الكاتب على دور البطل.
+        <br>3. خلافه مع زميله حول دور "الثعبان".
+      </div>
+    </div>
+    <div class="footer">موقع الأستاذ الحسن أيت لحسن</div>
   </div>
+
+  <div class="card warn">
+    <div class="content">
+      <span class="badge" style="background:#fef3c7;color:#92400e">📝 اختبر فهمك</span>
+      <div class="q" style="margin-top:8px">1. ما عنوان المسرحية التي ألّفها الكاتب؟
+        <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+        <div class="ans">"الثعبان".</div></div>
+      <div class="q">2. لماذا كان الكاتب يحرص على تمثيل دور البطل؟
+        <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+        <div class="ans">لأنه كان يترك له المواقف الهامة ويضع على لسانه العبارات الفصيحة الضخمة.</div></div>
+      <div class="q">3. بماذا برّر الكاتب رفضه أن يمثل زميله دور الثعبان؟
+        <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+        <div class="ans">قال إن الدور يتطلب العباءة، وإن زميله لا يعرف تمثيل الثعبان.</div></div>
+      <div class="q">4. ما المقصود بالمسرحية الارتجالية؟
+        <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
+        <div class="ans">مسرحية تُقدَّم دون إعداد مسبق، يؤلفها الممثلون أمام الجمهور في لحظة العرض.</div></div>
+
+      <button class="btn-hide" onclick="hideAll()">🔄 أعد المراجعة من جديد</button>
+    </div>
+  </div>
+
+  <div class="back-row"><a id="l-back2" href="fadaa-tilmid.html">↩ العودة إلى فضاء المتعلم</a></div>
+
 </div>
-
-<div class="card">
-  <h3>📝 اختبر فهمك</h3>
-  <div class="q">1. ما عنوان المسرحية التي ألّفها الكاتب؟
-    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
-    <div class="ans">"الثعبان".</div></div>
-  <div class="q">2. لماذا كان الكاتب يحرص على تمثيل دور البطل؟
-    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
-    <div class="ans">لأنه كان يترك له المواقف الهامة ويضع على لسانه العبارات الفصيحة الضخمة.</div></div>
-  <div class="q">3. بماذا برّر الكاتب رفضه أن يمثل زميله دور الثعبان؟
-    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
-    <div class="ans">قال إن الدور يتطلب العباءة، وإن زميله لا يعرف تمثيل الثعبان.</div></div>
-  <div class="q">4. ما المقصود بالمسرحية الارتجالية؟
-    <br><button class="btn-ans" onclick="ans(this)">أظهر الجواب</button>
-    <div class="ans">مسرحية تُقدَّم دون إعداد مسبق، يؤلفها الممثلون أمام الجمهور في لحظة العرض.</div></div>
-
-  <button class="btn-hide" onclick="hideAll()">🔄 أعد المراجعة من جديد</button>
-</div>
-
-<div class="nav">
-  <a class="back" id="l-back2" href="fadaa-tilmid.html">↩ العودة إلى فضاء المتعلم</a>
-</div>
-
-<p class="footer">موقع الأستاذ الحسن أيت لحسن - خانة المراجعة</p>
 
 <script>
-/* روابط الأزرار: عدّلها هنا فقط. اترك الرابط فارغًا ليظهر الزر رماديًا */
+/* روابط الأزرار: عدّلها هنا فقط. الرابط الفارغ يجعل الزر رماديًا */
 var LINKS = {
   back: 'fadaa-tilmid.html',
-  bank: '',
-  original: '',
+  original: 'https://mashaallahtarbeyya-cpu.github.io/aitlahcen/',
+  bank: 'https://aitlahcenelhassan983-stack.github.io/bank.mashallah/',
   khizana: ''
 };
 (function(){
@@ -151,8 +191,8 @@ var LINKS = {
   }
   set('l-back', LINKS.back);
   set('l-back2', LINKS.back);
-  set('l-bank', LINKS.bank);
   set('l-orig', LINKS.original);
+  set('l-bank', LINKS.bank);
   set('l-khz', LINKS.khizana);
 })();
 
