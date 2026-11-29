@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مذكرة الهموم والأغراض والأهداف - صدقة جارية</title>
+<style>
+:root{--bg:#f4f8f5;--card:#fff;--ink:#222;--mute:#6b6b6b;--line:#cfe3d6;--acc:#1a5c3a;--accink:#fff;--done:#e7f3ec;--warn:#b3402a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a19;--card:#1f2523;--ink:#ecece6;--mute:#9aa39f;--line:#333c39;--acc:#4fb79d;--accink:#0d1a16;--done:#1d3a31;--warn:#e47a63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161a19;--card:#1f2523;--ink:#ecece6;--mute:#9aa39f;--line:#333c39;--acc:#4fb79d;--accink:#0d1a16;--done:#1d3a31;--warn:#e47a63;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#net{margin:-8px 0 12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 4px;color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:2px}
+select,input[type=text],textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button.p{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.sp{flex:1}
+.stats{color:var(--mute);font-size:.9rem}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{font-size:.85rem;color:var(--mute);font-weight:600}
+tr.done td{background:var(--done)}
+tr.done .note{text-decoration:line-through;opacity:.7}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;border:1px solid var(--line);font-size:.85rem}
+.del{color:var(--warn);border-color:transparent;background:none}
+.empty{text-align:center;color:var(--mute);padding:20px}
+#pd:empty{display:none}
+@media screen{#pd{display:none}}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#888;--done:#e8e8e8;color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}main{max-width:none;padding:0}section.card:first-of-type,.bar button,.bar select,.bar label,.noprint{display:none!important}.card{border:0;padding:0}.sub{color:#333}table{min-width:0}.wrap{overflow:visible}td button{border:0;background:none;color:#000;padding:0}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>مذكرة الهموم والأغراض والأهداف</h1>
+<p class="sub">صدقة جارية - سجّل ما يشغلك من خير، واربطه بما تحتاج إليه، ثم تتبّع إنجازه.</p>
+<p class="sub">هذه المذكرة لا تحفظ أسرارا، هي للمهام العامة النافعة فقط. لا تكتب فيها أرقاما بنكية ولا وثائق ولا أمورا خاصة.</p>
+<p class="sub" id="pd"></p>
+<p class="stats" id="net"></p>
+
+<section class="card">
+<div class="grid">
+<div><label for="type">نوع الهم</label>
+<select id="type"><option>روحي</option><option>نفسي</option><option>اجتماعي</option><option>صحي</option><option>مادي</option><option>مهني</option><option>أسري</option><option>منزلي</option><option>إداري</option><option>شخصي</option><option>أخرى</option></select></div>
+<div><label for="item">ما هو الشيء؟</label>
+<input type="text" id="item" placeholder="اكتب الشيء"></div>
+<div><label for="status">الحالة</label>
+<select id="status"><option value="0">لم يتم</option><option value="1">تم</option></select></div>
+</div>
+<div style="margin-top:10px"><label for="note">تفاصيل (اختياري)</label>
+<textarea id="note" rows="2" placeholder="مثال: موعد الأسبوع القادم"></textarea></div>
+<div class="bar"><button class="p" id="save">حفظ</button><button id="clear">تفريغ الحقول</button></div>
+</section>
+
+<section class="card">
+<div class="bar" style="margin-top:0">
+<label for="filter" style="margin:0">عرض:</label>
+<select id="filter" style="width:auto"><option value="all">الكل</option><option value="0">لم يتم</option><option value="1">تم</option></select>
+<span class="stats" id="stats"></span><span class="sp"></span>
+<button id="prt" title="طباعة">🖨️ طباعة</button><button id="exp">تصدير نسخة</button><button id="imp">استيراد نسخة</button><button id="wipe">مسح الكل</button>
+<input type="file" id="file" accept=".json" hidden>
+</div>
+<div class="wrap" style="margin-top:10px">
+<table><thead><tr><th>النوع</th><th>الشيء</th><th>التفاصيل</th><th>الحالة</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var KEY="mozakkira-sadaqa-v1",data=[];
+function load(){try{var r=localStorage.getItem(KEY);data=r?JSON.parse(r):[]}catch(e){data=[]}if(!Array.isArray(data))data=[]}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var item=$("item");
+function reset(){$("note").value="";item.value="";$("status").value="0"}
+$("clear").onclick=reset;
+$("save").onclick=function(){
+var it=item.value.trim();
+if(!it){item.focus();return}
+data.unshift({id:Date.now(),type:$("type").value,item:it,note:$("note").value.trim(),done:$("status").value==="1"});
+store();reset();render();
+};
+$("filter").onchange=render;
+function td(tr,txt){var c=document.createElement("td");if(txt!=null)c.textContent=txt;tr.appendChild(c);return c}
+function render(){
+var f=$("filter").value,body=$("rows");body.textContent="";
+var list=data.filter(function(d){return f==="all"||(f==="1")===d.done});
+var n=data.filter(function(d){return d.done}).length;
+$("stats").textContent="المنجز: "+n+" من "+data.length;
+if(!list.length){var r=document.createElement("tr"),c=td(r,"لا توجد عناصر بعد");c.colSpan=5;c.className="empty";body.appendChild(r);return}
+list.forEach(function(d){
+var tr=document.createElement("tr");if(d.done)tr.className="done";
+var c=td(tr);var s=document.createElement("span");s.className="tag";s.textContent=d.type;c.appendChild(s);
+td(tr,d.item);var nc=td(tr,d.note);nc.className="note";
+var sc=td(tr),b=document.createElement("button");b.textContent=d.done?"✓ تم":"لم يتم";if(d.done)b.className="p";
+b.onclick=function(){d.done=!d.done;store();render()};sc.appendChild(b);
+var dc=td(tr);dc.className="noprint";var x=document.createElement("button");x.className="del";x.textContent="حذف";
+x.onclick=function(){if(confirm("حذف هذا العنصر؟")){data=data.filter(function(e){return e.id!==d.id});store();render()}};dc.appendChild(x);
+body.appendChild(tr);
+});
+}
+$("prt").onclick=function(){$("pd").textContent=new Date().toLocaleDateString("ar-MA");try{window.print()}catch(e){}};
+$("exp").onclick=function(){
+var u=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+var a=document.createElement("a");a.href=u;a.download="mozakkira.json";document.body.appendChild(a);a.click();a.remove();
+};
+$("imp").onclick=function(){$("file").click()};
+$("file").onchange=function(e){
+var fl=e.target.files[0];if(!fl)return;var rd=new FileReader();
+rd.onload=function(){try{var j=JSON.parse(rd.result);if(Array.isArray(j)){data=j;store();render()}}catch(x){alert("ملف غير صالح")}};
+rd.readAsText(fl);e.target.value="";
+};
+$("wipe").onclick=function(){
+if(data.length&&confirm("مسح كل العناصر من هذا الجهاز؟ يُنصح بتصدير نسخة قبل ذلك.")){data=[];store();render()}
+};
+function net(){$("net").textContent=navigator.onLine?"● متصل: الصفحة تعمل أيضًا دون إنترنت بعد تحميلها":"● بدون إنترنت: بياناتك محفوظة في جهازك"}
+window.addEventListener("online",net);window.addEventListener("offline",net);net();
+load();render();
+})();
+</script>
+</body>
+</html>
