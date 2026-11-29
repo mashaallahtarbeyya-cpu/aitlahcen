@@ -1,224 +1,138 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; background: #e8f3ee; color: #0d4f3c; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; margin-bottom: 20px; border: 1px solid rgba(13,79,60,0.2);">
-    ← العودة إلى الصفحة الرئيسية
-</a>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نبذة عن الأستاذ | موقع الأستاذ الحسن أيت لحسن</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1b4332; /* أخضر زمردي وقور */
-            --accent: #d4a373;  /* ذهبي هادئ */
-            --bg: #fdfbf7;      /* لون الورق الدافئ المريح للقراءة */
-            --text: #2b2d42;
-            --card-bg: #ffffff;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.8;
-        }
-
-        /* شريط علوي بسيط وعنوان الموقع */
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 20px 5%;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        header h1 {
-            font-family: 'Amiri', serif;
-            font-size: 1.8rem;
-            color: var(--accent);
-        }
-
-        /* حاوية النبذة تأخذ عرض الصفحة بشكل أنيق */
-        .bio-container {
-            max-width: 1100px;
-            margin: 40px auto;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            border-top: 6px solid var(--primary);
-        }
-
-        .bio-header {
-            text-align: center;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-
-        .bio-header h2 {
-            font-family: 'Amiri', serif;
-            font-size: 2.2rem;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .bio-badge {
-            display: inline-block;
-            background: #e9f5db;
-            color: var(--primary);
-            padding: 6px 18px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 1rem;
-        }
-
-        .intro-text {
-            font-size: 1.15rem;
-            text-align: justify;
-            margin-bottom: 30px;
-            line-height: 2;
-        }
-
-        .bio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-            margin-bottom: 25px;
-        }
-
-        .bio-box {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 8px;
-            border-right: 4px solid var(--accent);
-        }
-
-        .bio-box h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            font-size: 1.25rem;
-            border-bottom: 1px dashed #ccc;
-            padding-bottom: 8px;
-            font-family: 'Amiri', serif;
-        }
-
-        .bio-box ul {
-            padding-right: 20px;
-        }
-
-        .bio-box li {
-            margin-bottom: 8px;
-        }
-
-        .quote-box {
-            background: #fdf8f0;
-            border-right: 5px solid var(--primary);
-            padding: 22px;
-            margin: 25px 0;
-            font-family: 'Amiri', serif;
-            font-size: 1.2rem;
-            color: #333;
-            border-radius: 4px;
-            line-height: 1.9;
-        }
-
-        @media (max-width: 768px) {
-            .bio-container { padding: 20px; margin: 15px; }
-            .bio-header h2 { font-size: 1.7rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبذة عن الأستاذ | موقع الأستاذ الحسن أيت لحسن</title>
+<meta name="theme-color" content="#1a5c3a">
+<style>
+:root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.9}
+.bar{background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.bar b{font-size:13px}
+.bar div{display:flex;gap:6px;flex-wrap:wrap}
+.bar a{background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.bar a.gold{background:#f59e0b;color:#111}
+header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:22px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
+header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
+header::before{right:5%} header::after{left:5%}
+header h1{margin:0;color:var(--g);font-size:26px}
+nav{background:var(--g);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+nav a{color:#fff;text-decoration:none;background:var(--g2);padding:7px 14px;border-radius:20px;font-size:14px}
+nav a:hover{background:var(--gold)}
+nav a.on{background:var(--gold);font-weight:bold}
+.wrap{max-width:1000px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:15px;box-shadow:0 2px 8px #0001;border-top:4px solid var(--g)}
+.card h2{color:var(--g);margin:0 0 10px;padding-bottom:8px;border-bottom:2px dashed #cfe3d6;font-size:21px}
+.card ul{padding-right:20px;margin:0}
+.card li{margin-bottom:8px}
+.center{text-align:center}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:5px 16px;border-radius:20px;font-weight:bold;font-size:14px}
+.intro{font-size:17px;text-align:justify;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:15px}
+.grid2 .card{margin-bottom:0}
+.gap{height:15px}
+.quote{background:var(--g3);border-right:5px solid var(--g);border-radius:12px;padding:20px;margin-bottom:15px;font-size:17px;line-height:2}
+.quote strong{color:var(--g)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--g3);color:var(--g);border:2px solid var(--g);text-decoration:none;padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold}
+.links a:hover{background:var(--g);color:#fff}
+@media(max-width:600px){header::before,header::after{display:none}header h1{font-size:21px}}
+</style>
 </head>
 <body>
-<div style="position:fixed;top:0;right:0;left:0;z-index:100;background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.2)">
-  <b style="font-size:13px">🤲 حصن المسلم</b>
-  <div style="display:flex;gap:6px">
-    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/" style="background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🏠 الأصلي</a>
-    <a href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/" style="background:#f59e0b;color:#111;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🌿 البنك</a>
+
+<div class="bar">
+  <b>🤲 حصن المسلم</b>
+  <div>
+    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">🏠 الأصلي</a>
+    <a class="gold" href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/">🌿 البنك</a>
   </div>
 </div>
+
 <header>
-    <h1>موقع الأستاذ الحسن أيت لحسن (ابن ربيعة)</h1>
+  <h1>موقع الأستاذ الحسن أيت لحسن (ابن ربيعة)</h1>
 </header>
 
-<main class="bio-container">
-    
-    <div class="bio-header">
-        <h2>السيرة الذاتية</h2>
-        <span class="bio-badge">أستاذ اللغة العربية للتعليم الثانوي | كاتب وشاعر ومدون</span>
-    </div>
+<nav>
+  <a href="index.html">🏠 الرئيسية</a>
+  <a class="on" href="about-us.html">👤 نبذة عن الأستاذ</a>
+  <a href="hisn.html">🤲 حصن المسلم</a>
+  <a href="fadaa-tilmid.html">🎓 فضاء التلميذ</a>
+  <a href="adawatostad.html">🛠️ أدوات الأستاذ</a>
+</nav>
 
-    <p class="intro-text">
-        أستاذ اللغة العربية للتعليم الثانوي، وُلد بقلب الأطلس الكبير (دوار إِرْثْمْ) عام 1992. مربٍّ لُقب بين طلابه بـ <strong>"أستاذ ما شاء الله"</strong>؛ جمع بين أصالة النشأة القروية ورصانة التكوين الأكاديمي، ليصنع من محنه منارات لطلابه.
+<div class="wrap">
+
+  <div class="card center">
+    <h2>السيرة الذاتية</h2>
+    <span class="badge">أستاذ اللغة العربية للتعليم الثانوي | كاتب وشاعر ومدون</span>
+    <p class="intro" style="margin-top:14px">
+      أستاذ اللغة العربية للتعليم الثانوي، وُلد بقلب الأطلس الكبير (دوار إِرْثْمْ) عام 1992. مربٍّ لُقب بين طلابه بـ <strong>«أستاذ ما شاء الله»</strong>؛ جمع بين أصالة النشأة القروية ورصانة التكوين الأكاديمي، ليصنع من محنه منارات لطلابه.
     </p>
+  </div>
 
-    <div class="bio-grid">
-        <div class="bio-box">
-            <h3>🎓 المسار الدراسي والتميز</h3>
-            <ul>
-                <li><strong>البدايات:</strong> انطلقت رحلته من "إرثم"، ثم "ثكموث" حيث عاش طفولةً ملؤها النجابة والارتباط بالأرض، مع حضور لافت في الكتاتيب القرآنية.</li>
-                <li><strong>البكالوريا:</strong> ثانوية سيدي وسيدي التأهيلية بتارودانت (2012).</li>
-                <li><strong>التعليم العالي:</strong> الإجازة في الدراسات العربية من جامعة ابن زهر بأكادير (2016).</li>
-                <li><strong>التكوين المهني:</strong> تخرج أستاذاً للتعليم الثانوي بشقيه سنة 2017 بعد تدريب بمدرسة الترجي الخصوصية.</li>
-            </ul>
-        </div>
-
-        <div class="bio-box">
-            <h3>🏫 المحطات المهنية (رسالة الوفاء)</h3>
-            <ul>
-                <li><strong>ثانوية إسكاون:</strong> (2017 - 2019).</li>
-                <li><strong>ثانوية أوزيوة:</strong> (2019 - 2020).</li>
-                <li><strong>ثانوية العرفان التأهيلية:</strong> (2020 - 2021).</li>
-                <li><strong>ثانوية تازمورت:</strong> (منذ 2021 إلى الآن)، عائداً بجذوره ليغرس العلم في محيطه الأول.</li>
-            </ul>
-        </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>🎓 المسار الدراسي والتميز</h2>
+      <ul>
+        <li><strong>البدايات:</strong> انطلقت رحلته من «إرثم»، ثم «ثكموث» حيث عاش طفولةً ملؤها النجابة والارتباط بالأرض، مع حضور لافت في الكتاتيب القرآنية.</li>
+        <li><strong>البكالوريا:</strong> ثانوية سيدي وسيدي التأهيلية بتارودانت (2012).</li>
+        <li><strong>التعليم العالي:</strong> الإجازة في الدراسات العربية من جامعة ابن زهر بأكادير (2016).</li>
+        <li><strong>التكوين المهني:</strong> تخرج أستاذاً للتعليم الثانوي بشقيه سنة 2017 بعد تدريب بمدرسة الترجي الخصوصية.</li>
+      </ul>
     </div>
 
-    <div class="quote-box">
-        <strong>ملامح الشخصية (بين اللين والشدة):</strong><br>
-        "تعامله مع الخلق يفيضُ رقةً وعطفاً، سيما مع البراعمِ والناشئة، يرى فيهم أمانة الغدِ وبشائر المستقبل. وتكتسي شخصيتُه صبغةً روحانيةً واجفة، تجدُ أنسها في ذكر الله ومكاشفة النفس، ورغم هذا اللين، فهو أستاذٌ ذو حزمٍ ومهابة، لا يرضى في حرف الضادِ عوجاً، ولا في مقامِ العلمِ لغواً، يوازنُ بين دقةِ 'قنّاص الأغلاط' ورحمةِ المربي المشفق."
+    <div class="card">
+      <h2>🏫 المحطات المهنية</h2>
+      <ul>
+        <li><strong>ثانوية إسكاون:</strong> (2017 - 2019).</li>
+        <li><strong>ثانوية أوزيوة:</strong> (2019 - 2020).</li>
+        <li><strong>ثانوية العرفان التأهيلية:</strong> (2020 - 2021).</li>
+        <li><strong>ثانوية تازمورت:</strong> (منذ 2021 إلى الآن)، عائداً بجذوره ليغرس العلم في محيطه الأول.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="quote">
+    <strong>ملامح الشخصية (بين اللين والشدة):</strong><br>
+    «تعامله مع الخلق يفيضُ رقةً وعطفاً، سيما مع البراعمِ والناشئة، يرى فيهم أمانة الغدِ وبشائر المستقبل. وتكتسي شخصيتُه صبغةً روحانيةً واجفة، تجدُ أنسها في ذكر الله ومكاشفة النفس، ورغم هذا اللين، فهو أستاذٌ ذو حزمٍ ومهابة، لا يرضى في حرف الضادِ عوجاً، ولا في مقامِ العلمِ لغواً، يوازنُ بين دقةِ "قنّاص الأغلاط" ورحمةِ المربي المشفق.»
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>🌱 الجانب الروحي والتربوي</h2>
+      <ul>
+        <li><strong>الابتلاء والانتصار:</strong> مرَّ بمحطةٍ من الاختبار النفسي الشديد، لكنه بفضل الله ثم بقوة الإيمان والصبر، جعل من تلك المعاناة جسراً للعبور نحو نضجٍ روحيٍ أعمق.</li>
+        <li><strong>لقب «ما شاء الله»:</strong> عُرف بأسلوبه التحفيزي الذي يرتكز على كلمة «ما شاء الله»، حتى صار البراعم ينادونه بها.</li>
+      </ul>
     </div>
 
-    <div class="bio-grid">
-        <div class="bio-box">
-            <h3>🌱 الجانب الروحي والتربوي</h3>
-            <ul>
-                <li><strong>الابتلاء والانتصار:</strong> مرَّ بمحطةٍ من الاختبار النفسي الشديد، لكنه بفضل الله ثم بقوة الإيمان والصبر، جعل من تلك المعاناة جسراً للعبور نحو نضجٍ روحيٍ أعمق.</li>
-                <li><strong>لقب "ما شاء الله":</strong> عُرف بأسلوبه التحفيزي الذي يرتكز على كلمة "ما شاء الله"، حتى صار البراعم ينادونه بها.</li>
-            </ul>
-        </div>
-
-        <div class="bio-box">
-            <h3>📚 المنهج العلمي والمشرب العقدي</h3>
-            <p>سنيٌّ أثري، ينهلُ من معينِ الكتاب والسنة بفهمِ سلفِ الأمة. عكف على القرآن الكريم، والأصول الثلاثة، والعقيدة الواسطية، ولامية ابن تيمية، وكتب الإمام ابن القيم (كـ "المدارج" والداء والدواء)، وفاعل في تنظيم مسابقات التجويد.</p>
-        </div>
+    <div class="card">
+      <h2>📚 المنهج العلمي والمشرب العقدي</h2>
+      <p style="margin:0">سنيٌّ أثري، ينهلُ من معينِ الكتاب والسنة بفهمِ سلفِ الأمة. عكف على القرآن الكريم، والأصول الثلاثة، والعقيدة الواسطية، ولامية ابن تيمية، وكتب الإمام ابن القيم (كـ «المدارج» و«الداء والدواء»)، وفاعل في تنظيم مسابقات التجويد.</p>
     </div>
+  </div>
 
-    <div class="quote-box" style="background: #f0f4f8; border-color: var(--primary);">
-        <strong>أغلى التكريمات (شهادات البراعم):</strong><br>
-        "ليست الشهادات ما تُعلق على الجدران فحسب، بل هي ما يُحفر في وجدان الناشئة؛ ومن أعز ما أعتز به في مسيرتي، كلمات صادقة وشهادات مودة خطّتها أنامل تلاميذي، لتكون لي زاداً في طريق التربية."
-    </div>
+  <div class="gap"></div>
 
-</main>
-    <!-- مواضيع ذات صلة (قبل زر العودة) -->
-    <div style="margin: 35px 0 25px 0; padding: 20px; background: #f8f9fa; border-radius: 8px; border-right: 4px solid var(--accent); text-align: right; font-family: 'Sakkal Majalla', serif; font-size: 1.25rem;">
-        <b style="color: var(--primary);">مواضيع ذات صلة:</b>
-        <span style="color: black; font-weight: 400; line-height: 2;">
-            [<a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%A8%D8%DFC%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1" target="_blank" style="color: #1b4332; text-decoration: none;">المبدع الصغير</a>] - 
-            [<a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A" target="_blank" style="color: #1b4332; text-decoration: none;">المستجد التربوي</a>] - 
-            [<a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9?m=1" target="_blank" style="color: #1b4332; text-decoration: none;">بيت الحكمة</a>] - 
-            [<a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D8%AF%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" style="color: #1b4332; text-decoration: none;">الداء والدواء</a>] - 
-            [<a href="https://modawanaelhassan.blogspot.com/search/label/%D9%81%D9%86-%D8%A7%D9%84%D9%88%D9%85%D8%B6%D8%A9?m=1" target="_blank" style="color: #1b4332; text-decoration: none;">فن الومضة</a>] - 
-            [<a href="https://www.youtube.com/channel/UCt2aH3vbqHHzrLDXCJklo1A" target="_blank" style="color: #1b4332; text-decoration: none;">يوتوب</a>] - 
-            [<a href="https://blog.aldiwan.net/" target="_blank" style="color: #1b4332; text-decoration: none;">موقع الديوان للشعر</a>] - 
-            [<a href="https://www.aldiwan.net/lexicon" target="_blank" style="color: #1b4332; text-decoration: none;">معجم الشعر التقني</a>]
-        </span>
+  <div class="card">
+    <h2>🔗 مواضيع ذات صلة</h2>
+    <div class="links">
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%A8%D8%AF%D8%B9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1" target="_blank">المبدع الصغير</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A" target="_blank">المستجد التربوي</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9?m=1" target="_blank">بيت الحكمة</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D8%AF%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1" target="_blank">الداء والدواء</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D9%81%D9%86-%D8%A7%D9%84%D9%88%D9%85%D8%B6%D8%A9?m=1" target="_blank">فن الومضة</a>
+      <a href="https://www.youtube.com/channel/UCt2aH3vbqHHzrLDXCJklo1A" target="_blank">يوتيوب</a>
+      <a href="https://blog.aldiwan.net/" target="_blank">موقع الديوان للشعر</a>
+      <a href="https://www.aldiwan.net/lexicon" target="_blank">معجم الشعر التقني</a>
     </div>
-<a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; background: #e8f3ee; color: #0d4f3c; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; margin-bottom: 20px; border: 1px solid rgba(13,79,60,0.2);">
-    ← العودة إلى الصفحة الرئيسية
-</a>
+  </div>
+
+</div>
 </body>
 </html>
