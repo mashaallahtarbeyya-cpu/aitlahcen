@@ -34,15 +34,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .navwrap{position:sticky;top:0;z-index:50}
 .navbar{background:var(--g);padding:10px 14px}
 .navbar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:5px 16px;font:inherit;font-size:17px;cursor:pointer}
-#menu{display:none;background:var(--g2);max-height:75vh;overflow:auto}
+#menu{display:none;background:var(--g2);max-height:75vh;overflow:auto;font-size:15px}
 #menu.open{display:block}
-#menu a,#menu summary{display:block;color:#fff;text-decoration:none;padding:10px 18px;border-top:1px solid rgba(255,255,255,.12);cursor:pointer}
-#menu a:hover,#menu summary:hover{background:var(--g)}
-#menu details a{padding-right:38px;background:rgba(0,0,0,.18);font-size:16px}
-  #menu details details summary{padding-right:38px;background:rgba(0,0,0,.18);font-size:16px}
-#menu details details a{padding-right:58px;background:rgba(0,0,0,.28)}
-#menu details details details summary{padding-right:58px;background:rgba(0,0,0,.28)}
-#menu details details details a{padding-right:78px;background:rgba(0,0,0,.38)}
+#menu a,#menu summary{display:block;color:#fff;text-decoration:none;padding:7px 14px;line-height:1.6;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}
+#menu summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+#menu summary::-webkit-details-marker{display:none}
+#menu summary::after{content:"▾";font-size:13px;color:#fcd34d;transition:transform .2s}
+#menu details[open]>summary::after{transform:rotate(180deg)}
+#menu a:hover,#menu summary:hover,#menu details[open]>summary{background:var(--g)}
+#menu .dd{background:rgba(0,0,0,.18);padding-right:14px;font-size:14px}
+#menu .dd .dd{background:rgba(0,0,0,.2)}
+@media (min-width:900px){
+.navbar{display:none}
+#menu{display:flex;flex-wrap:wrap;justify-content:center;background:var(--g);max-height:none;overflow:visible}
+#menu a,#menu summary{border-top:0;padding:9px 16px}
+#menu>details{position:relative}
+#menu>details>summary{justify-content:flex-start}
+#menu>details>.dd{position:absolute;top:100%;right:0;min-width:240px;padding-right:0;background:var(--g2);box-shadow:0 8px 18px rgba(0,0,0,.25);border-radius:0 0 8px 8px;z-index:70}
+#menu>details>.dd a,#menu>details>.dd summary{border-top:1px solid rgba(255,255,255,.1)}
+#menu .dd .dd{padding-right:14px}
+}
 .page{max-width:1100px;margin:auto;padding:16px 12px 90px;display:grid;gap:16px;grid-template-columns:1fr}
 @media (min-width:900px){.page{grid-template-columns:2fr 1fr;align-items:start}.full{grid-column:1/-1}}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin-bottom:12px}
@@ -109,46 +120,333 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 <a href="index.html">الرئيسية</a>
 <a href="khabar.html">مستجدات التربية</a>
 <a href="ssira-datya.html">نبذة عن الأستاذ</a>
-
-<details><summary>فضاء المتعلم</summary>
-  <a href="fadaa-tilmid.html">الصفحة الرئيسية لفضاء المتعلم</a>
-
-  <details><summary>الدعم والمراجعة</summary>
-    <a href="attamtil.html">أنشطة دعم المتعلمين</a>
-
-    <details><summary>الدروس</summary>
-      <a href="attamtil.html">هكذا بدأت المسرح</a>
-    </details>
-
-  </details>
-</details>
-
-<details><summary>فضاء التربية</summary>
+<details><summary>فضاء المتعلم</summary><div class="dd">
+<a href="fadaa-tilmid.html">الصفحة الرئيسية لفضاء المتعلم</a>
+<details><summary>الدعم والمراجعة</summary><div class="dd">
+<a href="attamtil.html">أنشطة دعم المتعلمين</a>
+<details><summary>الدروس</summary><div class="dd">
+<a href="attamtil.html">هكذا بدأت المسرح</a>
+</div></details>
+</div></details>
+</div></details>
+<details><summary>فضاء التربية</summary><div class="dd">
 <a href="Alajromya.html">الآجرومية</a>
 <a href="https://mashaallahtarbeyya-cpu.github.io/Maktab-lostad/">مكتب الأستاذ</a>
 <a href="mozzakira.html">المفكرة الآلية التقنية</a>
 <a href="all-amal.html">إلى المريض النفسي</a>
-</details>
-
-<details><summary>مختارات الأستاذ</summary>
+</div></details>
+<details><summary>مختارات الأستاذ</summary><div class="dd">
 <a href="favorites-v2.html">من وحي السكون والرحلة</a>
 <a href="favorites-v2.html">خواطر أدبية</a>
-</details>
-
+</div></details>
 <a href="mofajaa.html">مفاجأة</a>
 <a href="massrahya-alyatima.html">مسرحيات</a>
-
-<details><summary>الدروس والتخطيط</summary>
+<details><summary>الدروس والتخطيط</summary><div class="dd">
 <a href="arryada.html">الدروس</a>
 <a href="attawzi3-assanawi.html">التوزيع السنوي</a>
 <a href="taqyim-riyada.html">مستجدات اللغة العربية ومعايير التنقيط</a>
 <a href="adawatostad.html">خريطة القسم</a>
-</details>
-
+</div></details>
 <a href="Rawabit.html">اتصل بنا</a>
 </nav>
 </div>
 
+<div class="ticker" role="region" aria-label="فكرة اليوم والمستجدات">
+<span class="tk-label">✨ اليوم</span>
+<div class="tk-view"><div class="tk-track" id="tk"></div></div>
+<button class="tk-btn" id="tkp" aria-label="إيقاف الحركة أو تشغيلها" aria-pressed="false">⏸</button>
+</div>
+
+<main class="page">
+
+<div>
+<section class="card">
+<h2>🌙 أذكار ونفحات</h2>
+<div class="in">
+<div class="row">
+<a class="btn light" href="shi3r.html">🌙 نفحات شعرية</a>
+<a class="btn gold" href="hisn.html">📿 حصن المسلم</a>
+<a class="btn" href="alba9yat.html">🤲 الباقيات الصالحات</a>
+</div>
+<a class="btn gold block" href="shi3r.html">🌙 حكمة اليوم: بيت شعري جديد كل يوم، اضغط هنا</a>
+<a class="btn block" href="alba9yat.html">📥 افتح تطبيق الباقيات الصالحات</a>
+</div>
+</section>
+
+<section class="card">
+<h2>📚 المكتبة الدينية - بالعلم نعلو</h2>
+<div class="in">
+<p style="margin-bottom:4px">13 كتابا، اقرأها داخل الموقع أو حمّلها مجانا</p>
+<div class="lib">
+<a class="a1" href="https://archive.org/download/noor-book.com-11_202611/" target="_blank" rel="noopener"><b>📥 تحميل الكتب واحدًا واحدًا</b><span>اختر الكتاب الذي تريد وحمّله</span></a>
+<a class="a2" href="https://archive.org/download/maktaba-waqfia/" target="_blank" rel="noopener"><b>📥 تحميل المكتبة كاملة PDF</b><span>زر واحد يحمّل لك كل المكتبة</span></a>
+</div>
+</div>
+</section>
+  
+  <!-- ===== موقع الأستاذ الحسن أيت لحسن - عدّاد الاستغفار (نمط رسلان) ===== -->
+<div id="dhikr-bar">
+  <div class="dk-title">🤲 موقع الأستاذ الحسن أيت لحسن</div>
+  <div class="dk-stats">
+    <div class="dk-box"><span>👥 الزوار</span><b id="visitors-count">0</b></div>
+    <div class="dk-box"><span>🕌 الاستغفارات</span><b id="total-istighfar">0</b></div>
+    <div class="dk-box dk-gold"><span>✨ رصيدي</span><b id="my-istighfar">0</b></div>
+  </div>
+  <button class="dk-btn" onclick="doIstighfar(event)">أستغفر الله 🤲</button>
+  <div id="last-text">اضغط للبدء</div>
+</div>
+
+<style>
+  #dhikr-bar{max-width:300px;margin:8px auto 12px;background:#fff;border:1px solid #1a5c3a;border-top:4px solid #1a5c3a;border-radius:10px;padding:5px 8px;text-align:center;font-family:Tahoma,Arial,sans-serif;direction:rtl;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  #dhikr-bar .dk-title{font-size:13px;font-weight:bold;color:#1a5c3a;padding-bottom:4px;border-bottom:1px dashed #cfe3d6}
+  #dhikr-bar .dk-stats{display:flex;gap:5px;margin:6px 0}
+  #dhikr-bar .dk-box{flex:1;background:#e7f3ec;border-radius:8px;padding:4px 2px}
+  #dhikr-bar .dk-box span{display:block;font-size:10px;color:#2a7a50}
+  #dhikr-bar .dk-box b{font-size:15px;color:#1a5c3a}
+  #dhikr-bar .dk-gold{background:#fef3c7}
+  #dhikr-bar .dk-gold span,#dhikr-bar .dk-gold b{color:#92400e}
+  #dhikr-bar .dk-btn{width:100%;padding:5px;border:1px solid #e8a020;border-radius:999px;background:linear-gradient(#2a7a50,#1a5c3a);color:#fff;font:bold 14px Tahoma,Arial,sans-serif;cursor:pointer;transition:transform .1s}
+  #dhikr-bar .dk-btn:active{transform:scale(.97)}
+  #last-text{font-size:11px;color:#2a7a50;margin-top:5px;min-height:14px}
+  .pop-dhikr{position:absolute;left:50%;top:60%;transform:translateX(-50%);font-size:18px;font-weight:900;color:#1a5c3a;pointer-events:none;z-index:10;animation:flyUp 1.2s ease-out forwards;white-space:nowrap}
+  @keyframes flyUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}20%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}100%{opacity:0;transform:translateX(-50%) translateY(-60px) scale(1)}}
+</style>
+
+<script>
+  const SITE = "ostad-alhassan-ait-lahcen";
+  let myCount = parseInt(localStorage.getItem('my-istighfar') || '0');
+  document.getElementById('my-istighfar').innerText = myCount;
+
+  function hitCount(key, elId){
+    fetch(`https://abacus.jasoncameron.dev/hit/${SITE}/${key}`)
+      .then(r=>r.json()).then(d=>{
+        document.getElementById(elId).innerText = d.value;
+        localStorage.setItem('global-'+key, d.value);
+      }).catch(()=>{
+        let v = parseInt(localStorage.getItem('global-'+key) || '0') + 1;
+        localStorage.setItem('global-'+key, v);
+        document.getElementById(elId).innerText = v;
+      });
+  }
+
+  function getCount(key, elId){
+    fetch(`https://abacus.jasoncameron.dev/info/${SITE}/${key}`)
+      .then(r=>r.json()).then(d=>{
+        document.getElementById(elId).innerText = (d.value === undefined || d.value === null) ? 0 : d.value;
+      }).catch(()=>{
+        document.getElementById(elId).innerText = parseInt(localStorage.getItem('global-'+key) || '0');
+      });
+  }
+
+  // يُحسب الزائر مرة واحدة في اليوم، ولا يزيد العدد بتحديث الصفحة
+  let today = new Date().toDateString();
+  let lastVisit = localStorage.getItem('last-visit-day');
+  if(lastVisit !== today){
+    localStorage.setItem('last-visit-day', today);
+    hitCount('visitors', 'visitors-count');
+  } else {
+    getCount('visitors', 'visitors-count');
+  }
+  getCount('istighfar', 'total-istighfar');
+
+  function doIstighfar(e){
+    myCount++;
+    localStorage.setItem('my-istighfar', myCount);
+    document.getElementById('my-istighfar').innerText = myCount;
+    document.getElementById('last-text').innerText = 'أستغفر الله .. ' + myCount;
+    hitCount('istighfar', 'total-istighfar');
+    let bar = document.getElementById('dhikr-bar');
+    let pop = document.createElement('div');
+    pop.className = 'pop-dhikr';
+    pop.style.left = (30 + Math.random()*40) + '%';
+    pop.innerText = 'أستغفر الله ✨';
+    bar.appendChild(pop);
+    setTimeout(()=> pop.remove(), 1200);
+    if(navigator.vibrate) navigator.vibrate(15);
+  }
+</script>
+<!-- ===== نهاية الكود ===== -->
+  <script src="istighfar.js?v=1" defer></script>
+<section class="poem">
+<h2>✨ اخترت لك من أروع القصائد ✨</h2>
+<p>قصيدة ستبقى في قلبك... اضغط وشاهدها كاملة</p>
+<a href="https://youtu.be/HEYIcr8ODcI?si=OsgqT3Br7dRkRS9i" target="_blank" rel="noopener">▶ شاهد المقطع كله من هنا</a>
+</section>
+</div>
+
+<aside>
+<section class="card">
+<h2>✨ اخترت لكم اليوم ✨</h2>
+<div class="in"><div id="daily-content"></div><div id="daily-date"></div></div>
+</section>
+
+<section class="card">
+<h2>📻 إذاعة الرقية الشرعية</h2>
+<div class="in">
+<p>استماع مباشر على مدار الساعة</p>
+<audio id="liveRadio" controls preload="none"><source src="https://qurango.net/radio/roqiah" type="audio/mpeg">متصفحك لا يدعم تشغيل الصوت.</audio>
+<span class="badge">🔴 بث حي مباشر</span>
+</div>
+</section>
+
+<section class="card">
+<h2>🎧 الختمة السريعة للقرآن الكريم</h2>
+<div class="in">
+<p>تلاوة مباركة مع حفظ مكان التوقف</p>
+<audio id="resumeAudio" controls preload="none"><source src="https://ahmed-deban.com/Quran1/95/ahmed-deban478892.mp3" type="audio/mpeg">متصفحك لا يدعم تشغيل الصوت.</audio>
+<span class="badge">📖 تلاوة عطرة</span>
+</div>
+</section>
+ <section class="card">
+<h2>🎧  تلاوة مرئية بصوت الشيخ القزابري حفظه الله</h2>
+<div class="in">
+<p>تلاوة مباركة بصوت الشيخ</p>
+<div style="position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden">
+<iframe src="https://drive.google.com/file/d/10dcV2GGIBKp0WBQTJ7PQz-VdxIKYed1L/preview" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="تلاوة القزابري"></iframe>
+</div>
+<a class="btn light block" href="https://drive.google.com/file/d/10dcV2GGIBKp0WBQTJ7PQz-VdxIKYed1L/view" target="_blank" rel="noopener">فتح التلاوة في Drive</a>
+<span class="badge">📖 تلاوة عطرة</span>
+</div>
+</section>
+  <section class="card">
+<h2>🕌 أوقات الصلاة - تارودانت</h2>
+<div class="in">
+<div class="pt">
+<div>الفجر<br><b id="t-Fajr">--:--</b></div><div>الشروق<br><b id="t-Sunrise">--:--</b></div>
+<div>الظهر<br><b id="t-Dhuhr">--:--</b></div><div>العصر<br><b id="t-Asr">--:--</b></div>
+<div>المغرب<br><b id="t-Maghrib">--:--</b></div><div>العشاء<br><b id="t-Isha">--:--</b></div>
+</div>
+<div id="next-prayer" aria-live="polite">جاري التحميل...</div>
+<button class="btn block" id="remind" style="width:100%;border:none;cursor:pointer;font-family:inherit">🔔 فعّل التذكير بالصلاة</button>
+</div>
+</section>
+</aside>
+
+<section class="card full">
+<h2>💬 تعليقات الزوار</h2>
+<div class="in" id="comments"></div>
+</section>
+
+<div class="card full"><div class="in counter">زوار الروضة: <img src="https://komarev.com/ghpvc/?username=baqiyat-rawda&label=visits&color=065f46&style=flat&base=7698" alt="عداد الزوار" loading="lazy"></div></div>
+</main>
+
+<footer>
+<nav>
+<a href="about-us.html">من نحن</a>
+<a href="Privacy-Policy.html">سياسة الخصوصية</a>
+<a href="Terms-of-Use.html">شروط الاستخدام</a>
+<a href="Rawabit.html">اتصل بنا</a>
+</nav>
+<p>موقع الأستاذ الحسن أيت لحسن &copy; 2026 - جميع الحقوق محفوظة للأستاذ</p>
+<p>صُمم وطُوّر خصيصاً لخدمة اللغة العربية</p>
+</footer>
+
+<button class="top" aria-label="العودة إلى الأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* القائمة */
+var m=$('menu'),b=$('mb');
+b.onclick=function(){b.setAttribute('aria-expanded',m.classList.toggle('open'))};
+m.addEventListener('toggle',function(e){var t=e.target;if(t.open&&t.parentNode===m){[].forEach.call(m.children,function(c){if(c!==t&&c.tagName==='DETAILS')c.open=false})}},true);
+document.addEventListener('click',function(e){if(window.innerWidth>=900&&!m.contains(e.target)){[].forEach.call(m.querySelectorAll('details'),function(d){d.open=false})}});
+/* التاريخ */
+try{
+var d=new Date();
+$('dt').textContent=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)+' - '+new Intl.DateTimeFormat('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d);
+}catch(e){}
+/* اخترت لكم اليوم */
+var W=[
+"«اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي.»",
+"من الشعر: «لا تحسبنَّ المجدَ تمراً أنتَ آكلُهُ ... لن تبلغَ المجدَ حتى تلعقَ الصَّبرا.»",
+"آية العزم: «وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ.»",
+"«ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.»",
+"من الحكم: «لسانُكَ حصانُكَ إن صُنتَهُ صانَكَ وإن خُنتَهُ خانَكَ.»",
+"حديث الشرف: «إنما بُعثتُ لأتمم صالح الأخلاق.» (رواه أحمد)",
+"«اللهم آتِ نفسي تقواها وزكّها أنت خير من زكّاها، أنت وليّها ومولاها.»",
+"«لا حول ولا قوة إلا بالله، كنز من كنوز الجنة.»",
+"من الشعر الخالد: «ومن يجعلِ المعروفَ في غيرِ أهلهِ ... يكن حمدُهُ ذماً عليهِ ويندمِ.»",
+"آية النور: «اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ.»",
+"حكمة بليغة: «خير الكلام ما قلّ ودلّ ولم يطل فيُملّ.»",
+"من درر الشعر: «اصبرْ لكلِّ مصيبةٍ وتجلَّدِ ... واعلمْ بأنَّ المرءَ غيرُ مخلَّدِ.»",
+"«اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن.»",
+"آية السكينة: «هُوَ الَّذِي أَنزَلَ السَّكِينَةَ فِي قُلُوبِ الْمُؤْمِنِينَ لِيَزْدَادُوا إِيمَانًا مَّعَ إِيمَانِهِمْ.»",
+"من الحكم: «اللسان عاقلٌ إن وُظِّف في الخير، وسيفٌ إن أُطلق في الشر.»",
+"«ربِّ أوزعني أن أشكر نعمتك التي أنعمت عليَّ وعلى والديَّ وأن أعمل صالحاً ترضاه.»",
+"من الحكم: «بالعلم والأخلاق تُبنى الأوطان ... وتسمو النفوس وتعلو الأزمان.»",
+"حديث عظيم: «من سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة.» (رواه مسلم)",
+"أثر بليغ: «رُبَّ سكوتٍ أبلغُ من كلام، ورُبَّ كلمةٍ جلبت خيراً عظيماً.»",
+"آية التدبر: «أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا.»",
+"«ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً.»",
+"من درر الشعر: «وما نيلُ المطالبِ بالتمنِّي ... ولكنْ تُؤخذُ الدنيا غِلابا.» (أحمد شوقي)",
+"من الحكم: «إذا الإيمانُ ضاعَ فلا أمانَ ... ولا دنيا لمن لم يُحيِ دينا.»",
+"«اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً.»",
+"حكمة الخلود: «من أصلح سريرته أصلح الله علانيته.»",
+"روائع الأدب: «الكلمة الطيبة كالشجرة الطيبة أصلها ثابت وفرعها في السماء.»",
+ "من درر المتنبي: «إذا غامرتَ في شرفٍ مرومِ ... فلا تقنعْ بما دونَ النجومِ.»",
+ "«اللهم اقسم لنا من خشيتك ما يحول بيننا وبين معاصيك.»",
+"«اللهم اقسم لنا من خشيتك ما يحول بيننا وبين معاصيك.»",
+"«اللهم صلِّ وسلم على نبينا محمد وعلى آله وصحبه أجمعين.»",
+"خاتمة الشهر: «دوام الإحسان يوجب المحبة، وحسن الخلق يرفع الدرجات.»"];
+$('daily-content').textContent=W[new Date().getDate()-1];
+$('daily-date').textContent='📅 '+new Intl.DateTimeFormat('ar-MA-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
+/* الشريط المتحرك: فكرة اليوم + مستجدات تكتبها بنفسك */
+var NEWS=[
+{t:'📢 عاجل: مساعدك التقني في مسك النقاط — اضغط لتكتشف المصحح الذكي هنا', u:'almossahih-attiqni.html'}
+];
+var tk=$('tk');
+var d0=document.createElement('span');
+d0.textContent=W[new Date().getDate()-1];
+tk.appendChild(d0);
+NEWS.forEach(function(n){
+if(n.until&&new Date()>new Date(n.until+'T23:59:59'))return;
+var s=document.createElement('span');s.className='sep';s.textContent='✦';tk.appendChild(s);
+var a=document.createElement(n.u?'a':'span');
+if(n.u)a.href=n.u;
+a.textContent=n.t;tk.appendChild(a);
+});
+tk.style.animationDuration=Math.max(30,Math.round(tk.scrollWidth/55))+'s';
+$('tkp').onclick=function(){
+var p=this.parentNode.classList.toggle('paused');
+this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'⏸';
+};
+/* أوقات الصلاة */
+var P=null,on=false,fired='',N={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+function notify(t){try{if('Notification' in window&&Notification.permission==='granted'){new Notification(t);return}}catch(e){}alert(t)}
+function tick(){
+if(!P)return;
+var now=new Date(),nx=null,nt=null,k,p,x;
+for(k in N){p=P[k].slice(0,5).split(':');x=new Date();x.setHours(+p[0],+p[1],0,0);if(x>now){nx=k;nt=x;break}}
+if(!nx){p=P.Fajr.slice(0,5).split(':');nt=new Date();nt.setDate(nt.getDate()+1);nt.setHours(+p[0],+p[1],0,0);nx='Fajr'}
+var df=nt-now,h=Math.floor(df/3600000),mi=Math.floor(df%3600000/60000),s=Math.floor(df%60000/1000);
+$('next-prayer').textContent='القادمة: '+N[nx]+' بعد '+h+' س '+mi+' د '+s+' ث';
+if(on&&df<1500&&fired!==nx+nt.getDate()){fired=nx+nt.getDate();notify('🕌 حان وقت صلاة '+N[nx])}
+}
+fetch('https://api.aladhan.com/v1/timingsByCity?city=Taroudant&country=Morocco&method=21')
+.then(function(r){return r.json()})
+.then(function(j){P=j.data.timings;['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){$('t-'+k).textContent=P[k].slice(0,5)});setInterval(tick,1000);tick()})
+.catch(function(){$('next-prayer').textContent='تعذّر تحميل المواقيت، حدّث الصفحة'});
+$('remind').onclick=function(){on=true;try{if('Notification' in window)Notification.requestPermission()}catch(e){}alert('✅ التذكير مفعّل - تارودانت (أبقِ الصفحة مفتوحة)')};
+/* الختمة: حفظ مكان التوقف */
+var a=$('resumeAudio'),key='quran_audio_position',last=0;
+try{
+a.addEventListener('loadedmetadata',function(){var v=parseFloat(localStorage.getItem(key));if(v>0&&v<a.duration)a.currentTime=v});
+a.addEventListener('timeupdate',function(){var s=Math.floor(a.currentTime);if(s!==last){last=s;localStorage.setItem(key,a.currentTime)}});
+a.addEventListener('ended',function(){localStorage.removeItem(key)});
+}catch(e){}
+/* التعليقات */
+var u=document.createElement('script');
+u.src='https://utteranc.es/client.js';
+u.setAttribute('repo','mashaallahtarbeyya-cpu/aitlahcen');
+u.setAttribute('issue-term','pathname');
+u.setAttribute('theme','github-light');
+u.crossOrigin='anonymous';u.async=true;
+$('comments').appendChild(u);
+})();
+</script>
+</body>
+</html>
 <div class="ticker" role="region" aria-label="فكرة اليوم والمستجدات">
 <span class="tk-label">✨ اليوم</span>
 <div class="tk-view"><div class="tk-track" id="tk"></div></div>
