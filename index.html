@@ -198,9 +198,9 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 </div>
 </section>
   
-  <!-- ===== انضم إلى قافلة المستغفرين- عدّاد الاستغفار (نمط رسلان) ===== -->
+<!-- ===== انضم مع قافلة المستغفرين - عدّاد الاستغفار ===== -->
 <div id="dhikr-bar">
-  <div class="dk-title">🤲انضم إلى قافلة المستغفرين</div>
+  <div class="dk-title">🤲 انضم مع قافلة المستغفرين</div>
   <div class="dk-stats">
     <div class="dk-box"><span>👥 الزوار</span><b id="visitors-count">0</b></div>
     <div class="dk-box"><span>🕌 الاستغفارات</span><b id="total-istighfar">0</b></div>
@@ -252,7 +252,6 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
       });
   }
 
-  // يُحسب الزائر مرة واحدة في اليوم، ولا يزيد العدد بتحديث الصفحة
   let today = new Date().toDateString();
   let lastVisit = localStorage.getItem('last-visit-day');
   if(lastVisit !== today){
