@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفرض الموحد كاملا - الثاني ثانوي إعدادي - عاشق الكتب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f8fafc;color:#1c1917;padding:14px;line-height:2}
+.wrap{max-width:880px;margin:auto}
+.top{text-align:center;background:#0f766e;color:#fff;padding:26px 16px;border-radius:20px}
+.top h1{margin:0;font-size:25px}
+.top p{margin:6px 0 0;opacity:.95}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:130px;padding:12px;border:0;border-radius:14px;font-weight:800;cursor:pointer;font-family:inherit;background:#e2e8f0}
+.tab.active{background:#0f766e;color:#fff}
+.panel{display:none;background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.panel.active{display:block}
+.nass{font-size:18px;text-align:justify;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:20px}
+.nass p{text-indent:26px;margin:0 0 14px}
+.source{text-align:center;font-size:14px;color:#57534e;margin-top:10px}
+.q{border:1px solid #e7e5e4;border-radius:16px;padding:16px;margin:14px 0}
+.q h3{margin:0 0 8px;font-size:18px;color:#0f766e}
+.pts{background:#fef9c3;padding:2px 10px;border-radius:999px;font-size:13px;float:left}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:center}
+th{background:#f1f5f9}
+td:first-child{text-align:right}
+.opt{padding:8px 12px;border:1px solid #e7e5e4;border-radius:12px;margin:6px 0;display:flex;gap:10px;align-items:center}
+.opt.ok{background:#dcfce7;border-color:#86efac;font-weight:700}
+.box{width:20px;height:20px;border:2px solid #94a3b8;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900}
+.ans{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px;margin-top:12px}
+.ans.show{display:block}
+.ans b{color:#166534}
+.btnShow{background:#16a34a;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:999px;background:#111827;color:#fff;font-weight:800;font-family:inherit;margin-top:12px;cursor:pointer}
+.btnGreen{background:#16a34a}
+h2.sec{text-align:center;background:#f1f5f9;padding:12px;border-radius:14px}
+.task{background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:16px}
+.model{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px;text-align:justify}
+@media print{.tabs,.btn,.btnShow{display:none}.panel{display:block!important}.ans{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+<h1>الفرض الموحد - السنة الثانية ثانوي إعدادي</h1>
+<p>نص الانطلاق: عاشق الكتب | القراءة + الدرس اللغوي + التعبير والإنشاء | المدة: ساعة واحدة</p>
+<button class="btnShow" style="background:#fff;color:#0f766e;margin-top:12px" onclick="toggleAll()">✅ إظهار / إخفاء جميع الأجوبة</button>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('qiraa',this)">📖 1 - القراءة (8ن)</button>
+<button class="tab" onclick="showTab('logha',this)">✍️ 2 - الدرس اللغوي (6ن)</button>
+<button class="tab" onclick="showTab('inchaa',this)">📝 3 - التعبير والإنشاء (6ن)</button>
+</div>
+
+<!-- ============ 1 - القراءة ============ -->
+<div id="qiraa" class="panel active">
+
+<div class="nass">
+<h3 style="text-align:center;margin:0 0 10px">عاشق الكتب</h3>
+<p>منذ طفولتي، كنت أختلف عن كثير من أقراني، فقد كنت أجد متعة لا تضاهيها متعة في الاكتشاف الأشياء وفهم ما يدور حولي، كنت كثير الأسئلة، لا أكتفي بالإجابات السريعة بل أبحث دائما عما يمكن وراء الظواهر والأحداث. وقد لاحظ أبي عن ابن هذا الشغف المبكر، فكان يصحبني في رحلات صغيرة إلى عالم المعرفة، بحثا عن الحقيقة والفضاء والاكتشافات العلمية، ويهديني الكتب التي تفتح أمامي نوافذ جديدة على العالم. ومع مرور الأيام، أصبحت القراءة جزءا لا يتجزأ من حياتي، فكل كتاب أقرؤه كان يضيف إلى عقلي فكرة، وإلى شخصيتي تجربة، ويساعدني على فهم الحياة ومواجهة مواقفها.</p>
+<p>أثناء دراستي بالمعهد الثانوي، ازداد تعلقي بالقراءة، وخصوصا بالأدب الروسي، الذي وجدت في صفحاته عوالم إنسانية عميقة وشخصيات تشبه الناس الذين أصادفهم في حياتي وذات يوم، اضطررت إلى مغادرة المعهد والعودة إلى مدينتي لقضاء بضعة أيام مع أسرتي، لكنني اكتشفت أن النقود التي أملكها لا تكفي لشراء تذكرة القطار. شعرت بالقلق، وأخذت أفكر في مخرج من هذا المأزق، فلم أجد أمامي سوى بيع كتاب الأدب الروسي الذي أقرؤه بشغف. حملته بين يدي، وتوجهت إلى متجر الكتب المستعملة الذي اعتدت زيارته، حيث كانت صاحبة المتجر تعرف حبي للقراءة وتدرك مدى تعلقي بالكتاب. وما إن أخبرتها عن رغبتي في بيع الكتاب حتى تأملت وجهي قليلا، ثم قالت مبتسمة: «أعلم أنك لا تريد التخلي عنه، ولكن يبدو أنك مضطر إلى ذلك». وحين شرحت لها ظروفي، اقترحت علي أن تقرضني المبلغ اللازم، على أن أترك الكتاب لديها رهنا إلى حين إرجاع المال.</p>
+<p>غمرتني سعادة لا توصف، فقد وجدت من يقدر قيمة الكتاب في نفسي، ولم أعد مضطرا إلى التفريط في صديقي العزيز. سافرت إلى مدينتي، ثم عدت بعد أيام، وأرجعت المال، فاستعدت كتابي ووضعته إلى مكتبتي الصغيرة، ومن وقتها أدركت أن القراءة لا تصنع الإنسان المعرفة وحده، بل تهذب وجدانه، وتوسع آفاقه، وتجعله أكثر قدرة على فهم الحياة، كما أن حب الكتب قد يجمع بين الناس في علاقات إنسانية نبيلة.</p>
+<div class="source">نعيم بن محمد الفارسي، القراءة صنعة العظماء، دار الخيال، بيروت، الطبعة الأولى 2018، ص 213 (بتصرف)</div>
+</div>
+
+<h2 style="text-align:center">اقرأ النص قراءة متأنية، ثم أجب عن المطلوب:</h2>
+
+<div class="q">
+<h3>CE1 - الفهم المباشر <span class="pts">(2ن)</span></h3>
+<p><b>1- أحدد عناصر الوضعية التواصلية في النص:</b></p>
+<p>- من يتحدث؟ السارد / عاشق الكتب، وهو يتحدث بضمير المتكلم.</p>
+<p>- لمن يتحدث؟ للقارئ / للقارئة.</p>
+<p>- عم يتحدث؟ عن حبه للقراءة وشغفه بالكتب وتجربته مع صاحبة متجر الكتب المستعملة.</p>
+<p>- ما الغرض؟ إبراز قيمة القراءة ودورها في بناء شخصية الإنسان وخلق علاقات إنسانية نبيلة.</p>
+<button class="btnShow" onclick="this.nextElementSibling.classList.toggle('show')">إظهار الجواب</button>
+<div class="ans">✅ <b>الجواب:</b> المتحدث هو السارد (عاشق الكتب) - المخاطب هو القارئ - الموضوع هو حب القراءة وتجربة بيع الكتاب - الغرض هو إبراز فضل القراءة وقيمتها الإنسانية.</div>
+<hr>
+<p><b>2- لماذا اضطر السارد إلى التفكير في بيع كتابه؟</b></p>
+<div class="opt">أ- لأنه لم يعد مهتما بقراءة الأدب الروسي.</div>
+<div class="opt">ب- لأنه احتاج إلى المال لشراء كتب جديدة.</div>
+<div class="opt ok"><span class="box">x</span> ج- لأن النقود التي يملكها غير كافية لشراء تذكرة القطار.</div>
+<div class="opt">د- لأنه أراد التخلص من كتبه القديمة.</div>
+</div>
+
+<div class="q">
+<h3>CE2 - الفهم الاستنتاجي <span class="pts">(4ن)</span></h3>
+<p><b>3- الخطاطة السردية: <span class="pts">1.5ن</span></b></p>
+<table>
+<tr><th>الحدث</th><th>وضعية البداية</th><th>وضعية التحول</th><th>وضعية النهاية</th></tr>
+<tr><td>اقتراح صاحبة المتجر إقراض السارد المال</td><td></td><td><b>x</b></td><td></td></tr>
+<tr><td>استعادة السارد كتابه بعد إرجاع المال</td><td></td><td></td><td><b>x</b></td></tr>
+<tr><td>إهداء الأب الكتب إلى السارد في طفولته</td><td><b>x</b></td><td></td><td></td></tr>
+<tr><td>عجز السارد عن شراء تذكرة القطار</td><td></td><td><b>x</b></td><td></td></tr>
+</table>
+<p><b>4- صفتان تميزان شخصية السارد: <span class="pts">1.5ن</span></b></p>
+<table>
+<tr><th>الصفة</th><th>الدليل من النص</th></tr>
+<tr><td>محب للقراءة وشغوف بها</td><td>«أصبحت القراءة جزءا لا يتجزأ من حياتي» / «ازداد تعلقي بالقراءة»</td></tr>
+<tr><td>فضولي، كثير الأسئلة، لا يكتفي بالإجابات السريعة</td><td>«كنت كثير الأسئلة، لا أكتفي بالإجابات السريعة بل أبحث دائما عما يمكن وراء الظواهر»</td></tr>
+</table>
+<p><b>5- ما الدرس الذي استخلصه السارد؟ <span class="pts">1ن</span></b></p>
+<div class="opt">أ- الإنسان يستطيع الاستغناء عن الكتب عند الحاجة.</div>
+<div class="opt">ب- القراءة تنمي المعرفة فقط، ولا تؤثر في شخصية الإنسان.</div>
+<div class="opt ok"><span class="box">x</span> ج- حب الكتب سبب في بناء علاقات إنسانية نبيلة.</div>
+<div class="opt">د- الكتب لا قيمة لها إلا عند بيعها.</div>
+</div>
+
+<div class="q">
+<h3>CE3 - الفهم النقدي الإبداعي <span class="pts">(2ن)</span></h3>
+<p><b>6- ما رأيك في تصرف صاحبة متجر بيع الكتب المستعملة؟ <span class="pts">1ن</span></b></p>
+<button class="btnShow" onclick="this.nextElementSibling.classList.toggle('show')">إظهار الجواب</button>
+<div class="ans">✅ <b>الجواب النموذجي:</b> أرى أن تصرفها تصرف نبيل وإنساني، لأنها فهمت تعلق السارد بكتابه فلم تستغل حاجته، بل أقرضته المال وتركت له الكتاب رهنا، وهذا يدل على تقديرها للقراءة وللقراء، وعلى قيم التضامن والرحمة.</div>
+<p><b>7- اقترح مبادرة تشجع زملائي على القراءة: <span class="pts">1ن</span></b></p>
+<button class="btnShow" onclick="this.nextElementSibling.classList.toggle('show')">إظهار الجواب</button>
+<div class="ans">✅ <b>مبادرة مقترحة:</b> إنشاء نادي للقراءة في القسم، نختار فيه كل أسبوع كتابا نقرؤه ونلخصه ونناقشه معا، وننظم مسابقة لأحسن تلخيص، ونخصص ركنا في القسم لتبادل الكتب، حتى تصبح القراءة عادة ممتعة وجماعية.</div>
+</div>
+
+</div>
+
+<!-- ============ 2 - الدرس اللغوي ============ -->
+<div id="logha" class="panel">
+<h2 class="sec">VLA - المعجم والظواهر اللغوية - أفعال الكلام (6ن)</h2>
+
+<div class="q">
+<h3>V - المعجم <span class="pts">(2ن)</span></h3>
+<table>
+<tr><th>الكلمة</th><th>مرادفها</th><th>ضدها</th><th>توظيفها في جملة مفيدة</th></tr>
+<tr><td><b>المعرفة</b></td><td>العلم / الإدراك</td><td>الجهل</td><td>القراءة تزيد الإنسان معرفة وتوسع مداركه.</td></tr>
+<tr><td><b>الشغف</b></td><td>الحب الشديد / الولع</td><td>الفتور / النفور</td><td>أقرأ كتب الأدب بشغف كبير.</td></tr>
+</table>
+</div>
+
+<div class="q">
+<h3>L - الظواهر اللغوية <span class="pts">(2ن)</span></h3>
+<p><b>أ- أسلوب التعجب: <span class="pts">1ن</span></b></p>
+<p>- تعلق السارد بالقراءة والكتب: <b>ما أشد تعلق السارد بالقراءة والكتب! / ما أعظم حب السارد للكتب!</b></p>
+<p>- موقف صاحبة متجر الكتب المستعملة: <b>ما أكرم موقف صاحبة متجر الكتب المستعملة! / ما أنبل تصرفها مع السارد!</b></p>
+<hr>
+<p><b>ب- أربع جمل استفهامية بأداتي «هل، كيف»: <span class="pts">1ن</span></b></p>
+<p>1- هل أنت كثير الأسئلة؟</p>
+<p>2- هل تحب القراءة؟</p>
+<p>3- كيف تطور القراءة شخصية الإنسان؟</p>
+<p>4- كيف استطاع السارد استعادة كتابه؟</p>
+</div>
+
+<div class="q">
+<h3>A - أفعال الكلام <span class="pts">(2ن)</span></h3>
+<p><b>أكمل الفراغ:</b></p>
+<p style="text-align:justify;background:#f0fdf4;padding:14px;border-radius:12px"><b>أعتقد أن</b> مطالعة القصص والروايات هي <b>منتجبي</b> تُغني الفكر، و<b>إن</b> تُوسع مداركي. سألت أستاذي: ما أفضل طريقة لتطوير أسلوبي؟ فـ<b>أجابني</b>: اقرأ كثيرا، و<b>أطمع أن</b> تستفيد <b>بالمعرفة</b> لأنها تقدم معلومات قيمة، وتُحقق النجاح والتفوق بفضل اجتهادي.</p>
+<p style="font-size:13px;color:#64748b">الكلمات المستعملة: أعتقد أن - منتجبي - إن - أجابني - أطمع أن - بالمعرفة</p>
+</div>
+</div>
+
+<!-- ============ 3 - التعبير والإنشاء ============ -->
+<div id="inchaa" class="panel">
+<h2 class="sec">PE - الإنتاج الكتابي (6ن)</h2>
+
+<div class="q">
+<h3>PE1 - أنتج فقرة <span class="pts">(2ن)</span></h3>
+<p style="text-align:justify;background:#f0fdf4;padding:14px;border-radius:12px"><b>اضطررت ذات يوم</b> إلى التخلي عن كتابي المفضل لعدم امتلاكي المال الكافي لشراء دواء احتاج إليه. وعندما علم عمي بظروفي، <b>سارع إلى مساعدتي</b> وقدم لي المبلغ اللازم. فشكرته ووعدته بأن لا أنسى فضله. وقد <b>تعلمت من هذه التجربة</b> أن التضامن والتكافل يخففان معاناة الإنسان، وأن مساعدة الآخرين من أسمى القيم الإنسانية.</p>
+</div>
+
+<div class="q">
+<h3>PE2 - أنتج نصا سرديا <span class="pts">(4ن)</span></h3>
+<div class="task">
+<p><b>لم تكن القراءة في البداية من اهتماماتك، لكن أحد أفراد أسرتك أو أساتذتك استطاع، بطريقته الخاصة، أن يحببها إليك.</b></p>
+<p>اكتب نصا سرديا في حدود عشرة أسطر تسرد فيه هذه التجربة...</p>
+<ul><li>كيف كانت علاقتك بالقراءة في البداية؟</li><li>الطريقة التي اتبعها ذلك الشخص ليحببك عليها؛</li><li>ما الذي تغير فيك بعد ذلك.</li></ul>
+</div>
+<button class="btnShow" style="margin-top:12px" onclick="this.nextElementSibling.classList.toggle('show')">إظهار النموذج</button>
+<div class="ans model">
+<b>النموذج:</b><br>
+لم تكن القراءة في البداية من اهتماماتي، بل كنت أراها عملا مملا لا فائدة منه، وكنت أفضل اللعب ومشاهدة التلفاز على فتح كتاب. لاحظ أبي ذلك، فلم يغضب مني، بل بدأ يحدثني كل مساء عن حكايات مشوقة من الكتب التي قرأها، ويتركني متشوقا لمعرفة نهايتها. ثم أهداني قصة قصيرة وقال لي: «أتممها بنفسك لتعرف النهاية». أخذت أقرؤها بشغف، ومنذ ذلك اليوم أحببت القراءة. صرت أقرأ كل يوم، وألخص ما قرأته، وأشعر أن عقلي يتوسع وخيالي يكبر. لقد تعلمت أن القراءة ليست واجبا، بل متعة تفتح لنا عوالم جديدة، وصديق لا يخذل صاحبه أبدا.
+</div>
+</div>
+
+</div>
+
+<button class="btn btnGreen" onclick="toggleAll()">✅ إظهار / إخفاء جميع الأجوبة</button>
+<button class="btn" onclick="window.print()">🖨️ طباعة الفرض كاملا</button>
+
+</div>
+
+<script>
+function showTab(id,btn){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleAll(){
+let all=document.querySelectorAll('.ans');
+let anyHidden=[...all].some(a=>!a.classList.contains('show'));
+all.forEach(a=>{if(anyHidden) a.classList.add('show'); else a.classList.remove('show')});
+}
+</script>
+</body>
+</html>
