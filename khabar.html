@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بلاغات وزارة التربية الوطنية</title>
 <meta name="theme-color" content="#1a5c3a">
+<meta name="description" content="بلاغات وزارة التربية الوطنية 2026: مباراة ولوج سلك التأهيل نونبر 2026 وتأجيل الكفاءة المهنية لدجنبر 2026، مع التوصيف الرسمي و QCM للغة العربية.">
 <style>
 :root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
 *{box-sizing:border-box}
@@ -44,7 +45,32 @@ th{background:var(--g);color:#fff}
 .new{color:var(--g);font-weight:bold;font-size:18px}
 .btn{display:inline-block;background:var(--g);color:#fff;padding:11px 22px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:8px;border:2px solid var(--g)}
 .btn.warn{background:var(--gold);border-color:var(--gold)}
+/* ===== الزرين داخل المقال ===== */
+.btn-inside{display:block;width:100%;padding:14px;border:0;border-radius:14px;font:bold 16px Tahoma,Arial,sans-serif;cursor:pointer;margin:12px 0;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.btn-inside.green{background:linear-gradient(#2a7a50,#1a5c3a);color:#fff}
+.btn-inside.gold{background:linear-gradient(#f59e0b,#d97706);color:#fff}
+.btn-inside small{display:block;font-weight:normal;font-size:12px;opacity:.9}
 .footer{background:var(--g3);padding:10px;text-align:center;font-size:12px;color:#555}
+/* ===== المنبثق ===== */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;align-items:center;justify-content:center;padding:12px}
+.overlay.show{display:flex}
+.popup{background:#fff;width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:20px;position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.popup-head{padding:20px 18px 0;text-align:center}
+.popup-head h3{margin:6px 0;color:var(--g);font-size:21px}
+.close{position:absolute;top:10px;left:12px;background:#111;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+.popup-body{padding:12px 18px 18px}
+.popup-body table th{background:var(--g)}
+.popup-body table.orange th{background:#ea580c}
+.mini-q{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:10px 0}
+.mini-q button{display:block;width:100%;text-align:right;background:#fff;border:1px solid #ddd;padding:9px;border-radius:10px;margin:5px 0;cursor:pointer;font-family:inherit}
+.mini-q button.correct{background:#dcfce7;border-color:#22c55e;font-weight:800}
+.mini-q button.wrong{background:#fee2e2}
+.btn-pop{display:block;width:100%;padding:13px;border-radius:999px;font-weight:800;font-family:inherit;text-align:center;text-decoration:none;margin:8px 0;border:0;cursor:pointer}
+.btn-pop.main{background:var(--g);color:#fff}
+.btn-pop.orange{background:#ea580c;color:#fff}
+.btn-pop.wa{background:#25D366;color:#fff}
+.btn-pop.ghost{background:#f3f4f6;color:#111}
 @media(max-width:600px){header::before,header::after{display:none}.tabs{flex-direction:column}}
 </style>
 </head>
@@ -94,6 +120,10 @@ th{background:var(--g);color:#fff}
       </div>
       <p>للاطلاع على الشروط والتخصصات والآجال والوثائق المطلوبة، يرجى الرجوع إلى البلاغ الكامل في الموقع الرسمي.</p>
       <a class="btn" href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank" rel="noopener">🏛️ البلاغ كاملاً في الموقع الرسمي</a>
+
+      <!-- ===== الزر 1 داخل المقال - المباراة ===== -->
+      <button class="btn-inside green" onclick="openPopup('mihani')">🎯 توصيف مباراة التعليم - اللغة العربية 2026<small>التخصص المعامل 20 + الديداكتيك 12 + QCM - اضغط وشوف الملخص المنبثق 👆</small></button>
+
     </div>
     <div class="footer">المصدر: www.men.gov.ma</div>
   </div>
@@ -115,10 +145,61 @@ th{background:var(--g);color:#fff}
         <b>📌 ملاحظة:</b> سيتم الإعلان لاحقاً عن التدابير التنظيمية لهذه الامتحانات بموجب مذكرة، وسيتم نشرها بالموقع الرسمي للوزارة ومواقع الأكاديميات الجهوية للتربية والتكوين.
       </div>
       <a class="btn warn" href="https://www.men.gov.ma/Ar/Pages/Publication.aspx" target="_blank" rel="noopener">🏛️ البلاغ كاملاً في الموقع الرسمي</a>
+
+      <!-- ===== الزر 2 داخل المقال - الكفاءة ===== -->
+      <button class="btn-inside gold" onclick="openPopup('kafaa')">🏆 توصيف امتحان الكفاءة المهنية - اللغة العربية<small>علوم التربية + ديداكتيك العربية + 10 نصائح للنجاح - اضغط وشوف الملخص المنبثق 👆</small></button>
+
     </div>
     <div class="footer">المصدر: www.men.gov.ma</div>
   </div>
 
+</div>
+
+<!-- ===== المنبثق 1 : المباراة ===== -->
+<div class="overlay" id="popup-mihani" onclick="if(event.target===this) closePopup('mihani')">
+<div class="popup">
+<button class="close" onclick="closePopup('mihani')">✕</button>
+<div class="popup-head"><div style="font-size:40px">🎯</div><h3>الامتحان المهني 2026 - مباراة التعليم</h3><p style="color:#666;margin:0">مادة التخصص + ديداكتيك المادة - CRMEF نونبر 2026</p></div>
+<div class="popup-body">
+<div class="box"><b>شنو فيه؟</b><br><b>التخصص:</b> المعامل 20 - 4 ساعات - QCM<br><b>الديداكتيك:</b> المعامل 12 - ساعتان - QCM</div>
+<table><tr><th>المجال</th><th>الوزن</th></tr>
+<tr><td>علوم اللغة واللسانيات</td><td>50%</td></tr>
+<tr><td>الأدب والنقد</td><td>50%</td></tr>
+<tr><td>المنهاج والموارد الديدكتيكية</td><td>40% من الديداكتيك</td></tr></table>
+<div class="box"><b>🚀 نصيحة:</b> نص الأسئلة من علوم اللغة، ونص من الأدب. اللي ضعيف في النحو والبلاغة غادي يضيع 50%.</div>
+<div class="mini-q"><b>جرب راسك - QCM:</b><br>في "رأيت أسدا في المعركة"، الصورة هي؟
+<button onclick="miniCheck(this,false)">أ - تشبيه بليغ</button>
+<button onclick="miniCheck(this,true)">ب - استعارة تصريحية ✅</button>
+<button onclick="miniCheck(this,false)">ج - كناية</button></div>
+<a class="btn-pop main" href="imtihan-mihani2026.html">📖 دخول للصفحة الكاملة - الامتحان المهني →</a>
+<a class="btn-pop wa" href="https://wa.me/?text=الامتحان المهني / مباراة التعليم العربية 2026 - التوصيف + QCM https://mashaallahtarbeyya-cpu.github.io/aitlahcen/imtihan-mihani2026.html" target="_blank">📲 بارطاجي في واتساب</a>
+<button class="btn-pop ghost" onclick="closePopup('mihani')">إغلاق</button>
+</div>
+</div>
+</div>
+
+<!-- ===== المنبثق 2 : الكفاءة ===== -->
+<div class="overlay" id="popup-kafaa" onclick="if(event.target===this) closePopup('kafaa')">
+<div class="popup">
+<button class="close" onclick="closePopup('kafaa')">✕</button>
+<div class="popup-head"><div style="font-size:40px">🏆</div><h3>امتحان الكفاءة المهنية - اللغة العربية</h3><p style="color:#666;margin:0">علوم التربية + ديداكتيك المادة - دورة دجنبر 2026 - الموعد الجديد 19 دجنبر</p></div>
+<div class="popup-body">
+<div class="box"><b>شنو فيه؟</b><br>هاد الامتحان ماشي على النحو، كيسول على <b>كيفاش كتدرس</b>. اللي كيراجع غير التخصص كيسقط.</div>
+<table class="orange"><tr><th>المكون</th><th>الوزن</th></tr>
+<tr><td>سيكولوجيا التربية</td><td>40%</td></tr>
+<tr><td>سوسيولوجيا التربية</td><td>40%</td></tr>
+<tr><td>التقويم والدعم</td><td>20%</td></tr>
+<tr><td>ديداكتيك المكونات (القراءة، الدرس اللغوي، التعبير، المؤلفات)</td><td>60% من الديداكتيك</td></tr></table>
+<div class="box"><b>🚀 نصيحة:</b> ركز على مراحل المكونات الأربعة. هما اللي كيجيبو النقطة.</div>
+<div class="mini-q"><b>جرب راسك - QCM:</b><br>صاحب نظرية "المنطقة القريبة من النمو" هو؟
+<button onclick="miniCheck(this,false)">أ - بياجي</button>
+<button onclick="miniCheck(this,true)">ب - فيغوتسكي ✅</button>
+<button onclick="miniCheck(this,false)">ج - سكينر</button></div>
+<a class="btn-pop orange" href="imtihan-alkafaa.html">📖 دخول للصفحة الكاملة - الكفاءة المهنية →</a>
+<a class="btn-pop wa" href="https://wa.me/?text=امتحان الكفاءة المهنية العربية - التوصيف + QCM + نصائح https://mashaallahtarbeyya-cpu.github.io/aitlahcen/imtihan-alkafaa.html" target="_blank">📲 بارطاجي في واتساب</a>
+<button class="btn-pop ghost" onclick="closePopup('kafaa')">إغلاق</button>
+</div>
+</div>
 </div>
 
 <script>
@@ -131,6 +212,22 @@ function show(n){
   document.getElementById('btn'+n).classList.add('active');
   window.scrollTo({top:0, behavior:'smooth'});
 }
+function openPopup(id){
+  document.getElementById('popup-'+id).classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closePopup(id){
+  document.getElementById('popup-'+id).classList.remove('show');
+  document.body.style.overflow='';
+}
+function miniCheck(btn,ok){
+  let box=btn.parentElement;
+  if(box.dataset.done) return; box.dataset.done=1;
+  box.querySelectorAll('button').forEach(b=>b.disabled=true);
+  btn.classList.add(ok?'correct':'wrong');
+  if(!ok){box.querySelectorAll('button').forEach(b=>{if(b.getAttribute('onclick').includes('true')) b.classList.add('correct')});}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePopup('kafaa');closePopup('mihani');}});
 </script>
 </body>
 </html>
