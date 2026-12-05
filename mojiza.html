@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حوار: مَعْنَى المَعْجِزَةِ الخَفِيَّة — موقع الأستاذ الحسن أيت لحسن</title>
+<meta name="description" content="حوار تربوي بين الأستاذ علي والتلميذة ملاك عن سر الخلوات وأثر الرحمة.">
+<style>
+:root{
+  --g1:#1a5c3a; --g2:#2a7a50; --g3:#e7f3ec; --gold:#e8a020; --bar:#065f46;
+  --ink:#1f2a24; --muted:#5b6b62; --paper:#ffffff; --bg:#f4f8f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:2;font-size:18px}
+
+/* الشريط العلوي */
+.topbar{background:var(--bar);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 10px}
+.topbar a{color:#fff;text-decoration:none;font-size:15px;padding:4px 16px;border:1px solid rgba(255,255,255,.35);border-radius:20px}
+.topbar a:hover,.topbar a:focus-visible{background:var(--gold);border-color:var(--gold);color:#1f2a24;outline:none}
+
+/* الترويسة */
+header.hero{text-align:center;padding:34px 16px 26px;background:var(--g3);border-bottom:3px solid var(--gold)}
+.orn{color:var(--gold);letter-spacing:14px;font-size:20px}
+header.hero h1{margin:6px 0 4px;color:var(--g1);font-size:clamp(26px,5vw,40px);line-height:1.6}
+header.hero p{margin:0;color:var(--muted);font-size:16px}
+
+/* القائمة */
+.navwrap{background:var(--g1);position:sticky;top:0;z-index:20}
+.navbar{display:none;padding:8px 12px}
+.navbar button{width:100%;font:inherit;font-size:16px;color:#fff;background:var(--g2);border:0;border-radius:22px;padding:8px 14px;cursor:pointer}
+nav#menu{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px}
+nav#menu>a,nav#menu>details>summary{color:#fff;text-decoration:none;font-size:15px;background:var(--g2);padding:5px 16px;border-radius:22px;cursor:pointer;list-style:none;display:block}
+nav#menu summary::-webkit-details-marker{display:none}
+nav#menu>details>summary::after{content:" ▾"}
+nav#menu a:hover,nav#menu summary:hover,nav#menu a:focus-visible,nav#menu summary:focus-visible{background:var(--gold);color:#1f2a24;outline:none}
+nav#menu details{position:relative}
+nav#menu .dd{position:absolute;top:100%;right:0;min-width:220px;background:#fff;border-top:4px solid var(--g1);border-radius:0 0 10px 10px;box-shadow:0 8px 20px rgba(0,0,0,.18);padding:6px;z-index:30}
+nav#menu .dd a{display:block;color:var(--g1);text-decoration:none;font-size:15px;padding:6px 12px;border-radius:8px}
+nav#menu .dd a:hover,nav#menu .dd a:focus-visible{background:var(--g3);outline:none}
+nav#menu .dd details>summary{color:var(--g1);background:transparent;border-radius:8px;padding:6px 12px}
+nav#menu .dd .dd{position:static;box-shadow:none;border-top:0;padding:0 14px 0 0}
+nav#menu .dd a.here{background:var(--g3);font-weight:bold}
+
+/* المحتوى */
+main{max-width:860px;margin:26px auto 40px;padding:0 14px}
+.card{background:var(--paper);border-top:5px solid var(--g1);border-radius:0 0 12px 12px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:22px 24px;margin-bottom:22px}
+.card.gold{border-top-color:var(--gold)}
+.card h2{margin:0 0 10px;color:var(--g1);font-size:22px;line-height:1.7}
+.card h2::before{content:"❖ ";color:var(--gold)}
+
+.stage p{margin:4px 0}
+.stage b{color:var(--g1)}
+
+.line{margin:0 0 16px}
+.who{display:inline-block;font-weight:bold;border-radius:16px;padding:0 14px;margin-left:8px;font-size:16px;line-height:1.9}
+.who.ali{background:var(--g3);color:var(--g1);border:1px solid var(--g2)}
+.who.malak{background:#fdf1d8;color:#8a5a00;border:1px solid var(--gold)}
+.act{color:var(--muted);font-size:16px}
+.cont{margin:-4px 0 16px;padding-right:14px;border-right:3px solid var(--g3)}
+em.dua{color:var(--g1);font-style:normal;font-weight:bold}
+
+.concl p{margin:0 0 12px;text-align:justify}
+.concl strong{color:var(--g1)}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.actions a{background:var(--g1);color:#fff;text-decoration:none;padding:6px 22px;border-radius:22px;font-size:16px}
+.actions a.alt{background:var(--gold);color:#1f2a24}
+.actions a:hover,.actions a:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 12px 30px}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .navbar{display:block}
+  nav#menu{display:none;flex-direction:column;align-items:stretch}
+  nav#menu.open{display:flex}
+  nav#menu>a,nav#menu>details>summary{text-align:center}
+  nav#menu .dd{position:static;box-shadow:none;margin-top:6px}
+  .card{padding:18px 16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="javascript:history.back()">العودة</a>
+  <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الأصلي</a>
+  <a href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/">البنك</a>
+  <a href="khizana.html">الخزانة</a>
+</div>
+
+<header class="hero">
+  <div class="orn" aria-hidden="true">❖ ❖ ❖</div>
+  <h1>حوار: مَعْنَى المَعْجِزَةِ الخَفِيَّة</h1>
+  <p>حوارات تربوية — موقع الأستاذ الحسن أيت لحسن</p>
+</header>
+
+<div class="navwrap">
+<div class="navbar"><button id="mb" aria-expanded="false" aria-controls="menu">☰ القائمة</button></div>
+<nav id="menu" aria-label="القائمة الرئيسية">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/index.html">الرئيسية</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/khabar.html">مستجدات التربية</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/ssira-datya.html">نبذة عن الأستاذ</a>
+<details><summary>فضاء المتعلم</summary><div class="dd">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/fadaa-tilmid.html">الصفحة الرئيسية لفضاء المتعلم</a>
+<details><summary>الدعم والمراجعة</summary><div class="dd">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/attamtil.html">أنشطة دعم المتعلمين</a>
+<details><summary>الدروس</summary><div class="dd">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/attamtil.html">هكذا بدأت المسرح</a>
+</div></details>
+</div></details>
+</div></details>
+<details><summary>فضاء التربية</summary><div class="dd">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/Alajromya.html">الآجرومية</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/Maktab-lostad/">مكتب الأستاذ</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/mozzakira.html">المفكرة الآلية التقنية</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/all-amal.html">إلى المريض النفسي</a>
+<a class="here" href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/mojiza.html" aria-current="page">حوارات تربوية</a>
+</div></details>
+<details><summary>مختارات الأستاذ</summary><div class="dd">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/favorites-v2.html">مختارات الأستاذ</a>
+<a href="https://modawanaelhassan.blogspot.com/" target="_blank" rel="noopener">📖 مدونة الأستاذ</a>
+</div></details>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/mofajaa.html">مفاجأة</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/massrahya-alyatima.html">مسرحيات</a>
+<details><summary>الدروس والتخطيط</summary><div class="dd">
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/arryada.html">الدروس</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/attawzi3-assanawi.html">التوزيع السنوي</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/almaana.html">اعمل بالمعنى</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/taqyim-riyada.html">مستجدات اللغة العربية ومعايير التنقيط</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/adawatostad.html">خريطة القسم</a>
+</div></details>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/Rawabit.html">اتصل بنا</a>
+</nav>
+</div>
+
+<main>
+
+  <section class="card stage" aria-label="المكان والشخصيات">
+    <h2>المشهد</h2>
+    <p><b>المكان:</b> ساحة المؤسسة التعليمية، بعد انتهاء الحصة الأخيرة.</p>
+    <p><b>الشخصيات:</b></p>
+    <p><b>الأستاذ علي:</b> معلم وقور، يحمل في قلبه هموماً وأوجاعاً، لكنه يفيض حكمة وأدباً.</p>
+    <p><b>التلميذة ملاك:</b> تلميذة نبيهة، تترقب بفضول معرفي سر نجاح أستاذها.</p>
+  </section>
+
+  <section class="card" aria-label="الحوار">
+    <h2>الحوار</h2>
+
+    <p class="line"><span class="who malak">ملاك</span><span class="act">(بفضول واحترام):</span> أستاذي علي.. أراقب دائماً كيف تقف أمامنا كل يوم بنفس هذه الطاقة والهدوء، وتلقننا دروس الأدب واللغة، رغماً عن آلاف الخريجين الذين لم يجدوا طريقاً للوظيفة. أخبرني بربك: كيف توظفت؟ ماذا صنعت؟ وما هي المعجزة التي حققت بها هذا؟</p>
+
+    <p class="line"><span class="who ali">الأستاذ علي</span><span class="act">(يبتسم ابتسامة هادئة تنبع من عمق عزلته):</span> يا ملاك، الأمر ليس معجزة صنعتها العضلات أو التكلف، بل هو رزقٌ ساقته الأقدار، وتوفيقٌ محض من الله سبحانه.</p>
+
+    <p class="line"><span class="who malak">ملاك</span><span class="act">(تقاطعه بشغف):</span> لكن يا أستاذي، لا بد أن هناك سراً! الآلاف يملكون الشواهد، فلماذا أنت بالذات؟</p>
+
+    <p class="line"><span class="who ali">الأستاذ علي</span><span class="act">(ينظر إلى الأفق مستحضراً سنوات ما قبل 2017):</span> السر يا ملاك يكمن في "النفس حين تحب خالقها وتثق به". في سنوات دراستي، لم أكن أعتمد على قوتي المادية، بل كنت ملازماً لدعاءٍ واحدٍ بصدق وإلحاح: <em class="dua">"اللهم بارك لي في وظيفتي"</em>.. كنت أدعو به كغريق يطلب طوق النجاة.</p>
+
+    <p class="line"><span class="who malak">ملاك</span><span class="act">(تستمع بإنصات):</span> الدعاء وحده يا أستاذ؟</p>
+
+    <p class="line"><span class="who ali">الأستاذ علي</span><span class="act">(تلمع عيناه بذكرى قديمة):</span> الدعاء، والتوسل إلى الله بالخبايا والصالحات. أذكر في تلك الفترة، كنت أعمل عاملاً بسيطاً في ضيعة فلاحية بأبخس الأثمان. وفي أحد الأيام، كنت كعادتي متكئاً على معول عملي بين الأشجار، أزيل الربيع والنباتات الطفيلية من تحتها، مستغرقاً في كدحي اليومي.</p>
+
+    <p class="cont">وفجأة.. شق سكون الضيعة صوت ضجة مرعبة، جلبة كلاب تتكالب على طريدة وتجرها هنا وهناك. انطلقتُ أجري بكل ما أوتيت من قوة نحو مصدر الصوت، حتى وصلت إلى زاوية من الضيعة، فإذا بي أرى كلباً ضعيفاً يلفظ أنفاسه الأخيرة تحت أنياب كلاب شرسة كادت تفتك به.</p>
+
+    <p class="line"><span class="who malak">ملاك</span><span class="act">(بحبس أنفاس):</span> وماذا فعلت يا أستاذي ومعك معولك؟</p>
+
+    <p class="line"><span class="who ali">الأستاذ علي</span> لم أفكر في نفسي؛ بل رفعت معول العمل—الذي كان رمزاً لشقائي وكدحي—ليصبح في تلك اللحظة طوق نجاة. اندفعتُ أذود به عن ذلك الضعيف، وأضرب به الأرض والكلاب حتى فصلتُ بينهما وجازفت بسلامتي لأنقذه.</p>
+
+    <p class="cont">وبعد أن سكنت العاصفة، ونظرت إلى ذلك المسكين ينبض بالحياة بفضل الله، رفعت يدي في خلوتي بين تلك الأشجار وقلت: <em class="dua">"يا رب، إن كنت تعلم أني أنقذت هذا الكلب رحمة به، لا رياءً ولا سمعة.. فارحمني"</em>.</p>
+
+    <p class="line"><span class="who malak">ملاك</span><span class="act">(تأثرت وعيناها تلمعان):</span> عجيب! رحمتَ بضعفك في الضيعة مخلوقاً يلفظ أنفاسه، ففتح الله لك بمعول الرحمة أبواب الوظيفة والصدارة!</p>
+
+    <p class="line"><span class="who ali">الأستاذ علي</span><span class="act">(مؤكداً):</span> تماماً يا ملاك. ومنذ ذلك الحين تعلمت درساً أواجه به الحياة وأزماتها: كل ما ترجينه في هذه الدنيا—وظيفةً كانت، أو استقراراً، أو ذريةً طيبة تملأ بيتك—لا يُنال بـ"العضلات" ولا بالركض المضني، بل يُنال بنفسٍ مطمئنة تؤمن بالقدر، وتثق بأن المنع المؤقت ما هو إلا تدبير رباني يخبئ في طياته عين العطاء.</p>
+  </section>
+
+  <section class="card gold concl" aria-label="خاتمة تربوية">
+    <h2>خاتمة تربوية: أثر الخبيئة الصالحة</h2>
+    <p>إن القيمة الحقيقية التي نخرج بها من معول الأستاذ علي، هي أن <strong>"سر الخلوات"</strong> هو الحصن الحصين الذي يقيم الضعيف عندما تتكالب عليه ظروف الحياة. قد يصيب الإنسانَ فتورٌ مؤقت، أو يرى خدوشاً في جدار يقينه بسبب الكد والانتظار، لكن المعدن الأصيل المجبول على الرحمة لا يموت.</p>
+    <p>التربية الحقيقية ليست حشواً للأدمغة بالقوالب الجامدة، بل هي ربط القلوب بمسبب الأسباب، وإدراك أن نصر الله وفرجه يختبئان خلف عطفةٍ صغيرة نرحم فيها ضعيفاً، أو خلوةٍ صادقة نخلع فيها عضلاتنا وتكلفنا عند عتبة القدير.</p>
+  </section>
+
+  <div class="actions">
+    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الرئيسية</a>
+    <a class="alt" href="https://modawanaelhassan.blogspot.com/" target="_blank" rel="noopener">مدونة الأستاذ</a>
+  </div>
+
+</main>
+
+<footer>لا تنسونا من دعائكم</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('mb'), m=document.getElementById('menu');
+  if(!b||!m) return;
+  b.addEventListener('click',function(){
+    var o=m.classList.toggle('open');
+    b.setAttribute('aria-expanded',o?'true':'false');
+  });
+})();
+</script>
+</body>
+</html>
