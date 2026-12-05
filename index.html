@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="logo.png.jpg">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a6444">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <script>
 /* وضع المشرف: افتح الموقع بـ ?admin=1 مرة واحدة فلا تُحتسب زياراتك */
 try{
@@ -103,6 +103,29 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 .tk-view:hover .tk-track,.tk-track:focus-within,.ticker.paused .tk-track{animation-play-state:paused}
 .tk-btn{border:none;background:transparent;font-size:16px;cursor:pointer;padding:6px 12px}
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none;white-space:normal;padding:6px 12px}}
+
+/* ===== بطاقة حكاية علي ===== */
+.ali-card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(10,100,68,.10);overflow:hidden;margin-bottom:12px}
+.ali-card .ali-head{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ali-card .ali-title{font:700 20px/1.6 Amiri,serif}
+.ali-card .ali-tag{font-size:13px;letter-spacing:1px;opacity:.9}
+.ali-card .ali-body{padding:16px 20px 4px}
+.ali-card .ali-text{font:400 19px/2.1 Amiri,serif;color:#22302a;text-align:justify;margin:0 0 8px}
+.ali-card .ali-hook{font:700 20px/1.8 Amiri,serif;color:var(--g);background:#ecfdf5;border-right:4px solid var(--g);padding:10px 14px;margin:10px 0 4px}
+.ali-card .ali-foot{padding:10px 20px 18px;text-align:center}
+.ali-card .ali-btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 26px;border-radius:30px;transition:transform .15s,background .15s}
+.ali-card .ali-btn:hover{background:var(--g2);transform:translateY(-2px)}
+.ali-card .ali-meta{font-size:12px;color:#6b7f74;margin-top:6px}
+@media (max-width:500px){.ali-card .ali-text{font-size:17px}.ali-card .ali-title{font-size:17px}}
+
+/* ===== جديد الموقع ===== */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:12px;text-align:right}
+.news-grid a{display:block;background:#f7fbf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:#1c2420;transition:transform .15s,box-shadow .15s}
+.news-grid a:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(10,100,68,.15)}
+.news-grid .nw-tag{display:inline-block;background:var(--gold);color:#111;font-size:12px;font-weight:800;padding:0 10px;border-radius:20px;margin-bottom:4px}
+.news-grid b{display:block;font-size:16px;line-height:1.6;color:var(--g)}
+.news-grid span.nw-d{display:block;font-size:13px;line-height:1.6;color:#4b5563}
+.news-grid .nw-go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--g2)}
 </style>
 </head>
 <body>
@@ -158,6 +181,28 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 </div>
 
 <main class="page">
+
+<!-- ===== بطاقة حكاية علي: مقطع مشوّق يقود إلى الرواية كاملة ===== -->
+<section class="ali-card full" aria-label="حكاية من رواية علي">
+<div class="ali-head">
+<span class="ali-title">علي .. الذي أراد أن تكون الأشياء سهلة</span>
+<span class="ali-tag">حكاية من الرواية</span>
+</div>
+<div class="ali-body">
+<p class="ali-text">في ساحة المدرسة، بينما كان علي يشرب الشاي مع زملائه، سمع صوتاً يناديه: «أستاذ! أستاذ!» التفت، فرأى فتىً أطول مما تذكّر، قد كبر كتفاه، وصار صوته أعمق. كان هو، الصغير الذي رفع يده يوماً في آخر الصف.</p>
+<div class="ali-hook">سأله علي سؤالاً واحداً، فجاءه جوابٌ لم يتوقعه أبداً..</div>
+</div>
+<div class="ali-foot">
+<a class="ali-btn" href="ali-novel-complete.html">اقرأ الحكاية كاملة ←</a>
+<div class="ali-meta">خمسة فصول • مراكش</div>
+</div>
+</section>
+
+<!-- ===== جديد الموقع: تُملأ تلقائيا من قائمة NEWS في الأسفل ===== -->
+<section class="card full" id="news-sec" hidden>
+<h2>🆕 جديد الموقع</h2>
+<div class="news-grid" id="news-grid"></div>
+</section>
 
 <div>
 <section class="card">
@@ -404,16 +449,22 @@ var W=[
 "خاتمة الشهر: «دوام الإحسان يوجب المحبة، وحسن الخلق يرفع الدرجات.»"];
 $('daily-content').textContent=W[new Date().getDate()-1];
 $('daily-date').textContent='📅 '+new Intl.DateTimeFormat('ar-MA-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
-/* الشريط المتحرك: فكرة اليوم + مستجدات تكتبها بنفسك */
+/* ===== مستجدات الموقع =====
+   لإضافة جديد: انسخ سطرا من الأسفل وعدّله، فيظهر في الشريط وفي بطاقات «جديد الموقع» معا.
+   t = نص الشريط   u = الرابط   h = عنوان البطاقة   d = وصف قصير   until = آخر يوم للظهور (اختياري) مثل '2027-01-31'
+   الجديد الأحدث يوضع أولا. */
 var NEWS=[
-{t:'📢 عاجل: مساعدك التقني في مسك النقاط — اضغط لتكتشف المصحح الذكي هنا', u:'almossahih-attiqni.html'}
+{t:'📖 رواية جديدة: «علي .. الذي أراد أن تكون الأشياء سهلة» — اقرأ فصولها الخمسة', u:'ali-novel-complete.html', h:'رواية علي', d:'حكاية معلمٍ وشاعرٍ من مراكش، في خمسة فصول.'},
+{t:'📢 عاجل: مساعدك التقني في مسك النقاط — اضغط لتكتشف المصحح الذكي هنا', u:'almossahih-attiqni.html', h:'المصحح الذكي', d:'مساعدك التقني في مسك النقاط.'}
 ];
+function live(n){return !(n.until&&new Date()>new Date(n.until+'T23:59:59'))}
+/* الشريط المتحرك: فكرة اليوم + مستجدات */
 var tk=$('tk');
 var d0=document.createElement('span');
 d0.textContent=W[new Date().getDate()-1];
 tk.appendChild(d0);
 NEWS.forEach(function(n){
-if(n.until&&new Date()>new Date(n.until+'T23:59:59'))return;
+if(!live(n))return;
 var s=document.createElement('span');s.className='sep';s.textContent='✦';tk.appendChild(s);
 var a=document.createElement(n.u?'a':'span');
 if(n.u)a.href=n.u;
@@ -424,6 +475,19 @@ $('tkp').onclick=function(){
 var p=this.parentNode.classList.toggle('paused');
 this.setAttribute('aria-pressed',p);this.textContent=p?'▶':'⏸';
 };
+/* بطاقات جديد الموقع */
+var ng=$('news-grid'),cnt=0;
+NEWS.forEach(function(n){
+if(!n.h||!live(n))return;
+var a=document.createElement('a');a.href=n.u||'#';
+var g=document.createElement('span');g.className='nw-tag';g.textContent='جديد';
+var h=document.createElement('b');h.textContent=n.h;
+var s=document.createElement('span');s.className='nw-d';s.textContent=n.d||'';
+var o=document.createElement('span');o.className='nw-go';o.textContent='افتح ←';
+a.appendChild(g);a.appendChild(h);a.appendChild(s);a.appendChild(o);
+ng.appendChild(a);cnt++;
+});
+if(cnt)$('news-sec').hidden=false;
 /* أوقات الصلاة */
 var P=null,on=false,fired='',N={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
 function notify(t){try{if('Notification' in window&&Notification.permission==='granted'){new Notification(t);return}}catch(e){}alert(t)}
