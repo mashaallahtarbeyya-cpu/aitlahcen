@@ -42,5 +42,34 @@ h2{color:#1a5c3a;font-size:21px;margin-bottom:8px}
 <p>نُشرت هذه الومضة أولًا في مدونة الأستاذ، ويمكنك قراءتها هناك وترك تعليقك عليها.</p>
 <a class="btn" href="https://modawanaelhassan.blogspot.com/2026/04/-_01665935861.html">اقرأ الومضة في المدونة</a>
 </article>
+<article class="card">
+<p>وأنت، متى رأيت التقليد يلبس ثوب الحداثة؟</p>
+<button class="btn" id="open" style="background:#e8a020;color:#111">💬 أضف تعليقك</button>
+<form id="f" hidden>
+<input id="nick" maxlength="30" placeholder="الاسم المستعار (اختياري)">
+<textarea id="txt" rows="4" maxlength="600" placeholder="اكتب تعليقك هنا"></textarea>
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn" id="send" style="background:#1a5c3a">أرسل التعليق</button>
+<p id="msg" aria-live="polite"></p>
+</form>
+</article>
+<style>#f input,#f textarea{display:block;width:100%;margin:10px 0;padding:8px;border:1px solid #cfe3d6;border-radius:8px;font:16px Tahoma}</style>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbwc9mF2UPRWD6eKKj_sqmvfLS1Rh1dOFJvUwGxq73RBeXZROQQiwQ1JiZU-JDiNnc4/exec';
+var $=function(i){return document.getElementById(i)};
+$('open').onclick=function(){$('f').hidden=!$('f').hidden};
+$('f').onsubmit=function(e){
+e.preventDefault();
+var t=$('txt').value.trim();
+if(t.length<3){$('msg').textContent='اكتب تعليقا أطول قليلا.';return}
+$('send').disabled=true;$('msg').textContent='جاري الإرسال…';
+fetch(API,{method:'POST',mode:'no-cors',body:new URLSearchParams({text:t,nick:$('nick').value.trim(),hp:$('hp').value,page:location.pathname})})
+.then(function(){$('txt').value='';$('msg').textContent='شكرا لك، أُرسل تعليقك وسيظهر بعد المراجعة.'})
+.catch(function(){$('msg').textContent='تعذّر الإرسال. حاول لاحقا.'})
+.then(function(){$('send').disabled=false});
+};
+})();
+</script>
 </body>
 </html>
