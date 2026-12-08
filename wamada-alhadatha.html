@@ -19,6 +19,7 @@ article{max-width:700px;width:calc(100% - 24px);margin:0 auto 18px}
 .card{background:#fff;border-top:5px solid #1a5c3a;border-radius:8px;padding:20px}
 h2{color:#1a5c3a;font-size:21px;margin-bottom:8px}
 #text{white-space:pre-line}
+nav a{color:#fff;text-decoration:none;border-radius:20px;padding:3px 16px}
 </style>
 </head>
 <body>
@@ -69,6 +70,26 @@ fetch(API,{method:'POST',mode:'no-cors',body:new URLSearchParams({text:t,nick:$(
 .catch(function(){$('msg').textContent='تعذّر الإرسال. حاول لاحقا.'})
 .then(function(){$('send').disabled=false});
 };
+})();
+</script>
+<article class="card"><h2>التعليقات على الومضة</h2><div id="list">جاري التحميل…</div></article>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbwc9mF2UPRWD6eKKj_sqmvfLS1Rh1dOFJvUwGxq73RBeXZROQQiwQ1JiZU-JDiNnc4/exec';
+var box=document.getElementById('list');
+fetch(API+'?page='+encodeURIComponent(location.pathname))
+.then(function(r){return r.json()})
+.then(function(j){
+var a=(j.comments||[]).filter(function(c){return c.p===location.pathname});
+box.textContent=a.length?'':'لا تعليقات بعد. كن أول من يعلّق.';
+a.forEach(function(c){
+var h=document.createElement('b'),t=document.createElement('p');
+h.textContent=c.n+' · '+c.d;h.style.color='#1a5c3a';
+t.textContent=c.t;t.style.cssText='white-space:pre-wrap;border-bottom:1px dashed #cfe3d6;margin-bottom:10px';
+box.appendChild(h);box.appendChild(t);
+});
+})
+.catch(function(){box.textContent='تعذّر تحميل التعليقات الآن.'});
 })();
 </script>
 </body>
