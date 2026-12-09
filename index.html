@@ -126,6 +126,11 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 .news-grid b{display:block;font-size:16px;line-height:1.6;color:var(--g)}
 .news-grid span.nw-d{display:block;font-size:13px;line-height:1.6;color:#4b5563}
 .news-grid .nw-go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--g2)}
+  html,body{overflow-x:clip}
+.page{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.page{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.page>*{min-width:0}
+.tk-view{min-width:0}
 </style>
 </head>
 <body>
