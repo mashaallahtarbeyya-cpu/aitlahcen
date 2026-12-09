@@ -390,8 +390,8 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 <input id="cm-nick" maxlength="30" placeholder="مثال: زائر كريم" style="padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px">
 <label for="cm-text" style="font-size:14px;font-weight:700">تعليقك</label>
 <textarea id="cm-text" rows="3" maxlength="600" required placeholder="اكتب تعليقك هنا…" style="padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px"></textarea>
-<input id="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<button class="btn" id="cm-send" type="submit" style="border:none;cursor:pointer;font-family:inherit">أرسل التعليق</button>
+<input id="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">
+  <button class="btn" id="cm-send" type="submit" style="border:none;cursor:pointer;font-family:inherit">أرسل التعليق</button>
 <div id="cm-msg" aria-live="polite" style="font-size:14px;min-height:22px"></div>
 <p style="font-size:12px;color:#6b7f74">لا نطلب اسمك ولا بريدك. يُراجَع كل تعليق قبل نشره.</p>
 </form>
