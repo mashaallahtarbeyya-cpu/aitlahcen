@@ -2,90 +2,120 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>بيتين كل يوم - للحفظ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيتان كل يوم - أبيات حكمة للحفظ</title>
+<meta name="description" content="بيتان من الحكمة كل يوم للحفظ: ثلاثون بيتا تتكرر كل خمسة عشر يوما">
+<meta name="theme-color" content="#0a6444">
+<link rel="icon" type="image/png" href="logo.png.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{font-family:Tahoma,sans-serif;background:#f0f0f0;padding:10px;margin:0}
-.card{background:#fff;max-width:900px;margin:auto;padding:15px;border-radius:15px;text-align:center}
-.date{color:#666;font-size:13px}
-.stage{background:#eef6f1;height:320px;overflow:hidden;position:relative;border-radius:12px;border:1px solid #ddd;margin:12px 0}
-.scroll{position:absolute;left:0;right:0;top:100%;animation:up 18s linear infinite}
+:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.9 Cairo,Tahoma,Arial,sans-serif;color:#1c2420;
+background:#f7f8f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%230a6444' stroke-opacity='.07' stroke-width='1.2'%3E%3Crect x='12' y='12' width='36' height='36'/%3E%3Crect x='12' y='12' width='36' height='36' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.topbar{background:var(--g);padding:8px 14px;text-align:center}
+.topbar a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:4px 16px;display:inline-block}
+.brand{text-align:center;padding:18px 14px 8px}
+.brand h1{font:400 38px/1.5 "Aref Ruqaa",serif;color:var(--g)}
+.brand p{color:#4d6358;font-size:15px}
+.page{max-width:820px;margin:auto;padding:10px 12px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.card h2{background:var(--g);color:#fff;text-align:center;font-size:17px;line-height:1.5;padding:6px 10px}
+.in{padding:12px 14px;text-align:center}
+.date{font-size:13px;color:#8a5a00;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:2px 10px;display:inline-block}
+.stage{background:#ecfdf5;height:320px;overflow:hidden;position:relative;border-radius:10px;border:1px solid #a7f3d0;margin:12px 0}
+.scroll{position:absolute;inset-inline:0;top:0;animation:up 30s linear infinite;will-change:transform}
 .scroll.paused{animation-play-state:paused}
-@keyframes up{from{top:100%}to{top:-100%}}
-.l1{font-size:28px;font-weight:bold;color:#1a6b4a;margin:18px 0 2px}
-.l2{font-size:28px;font-weight:bold;color:#8a5a1a;margin:2px 0 25px}
-.sep{border-top:2px dashed #ccc;margin:15px 40px}
-button{background:#1a5c3a;color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:15px;margin:3px;font-family:Tahoma}
+@keyframes up{from{transform:translateY(320px)}to{transform:translateY(-100%)}}
+.l1,.l2{font:700 27px/1.9 Amiri,serif;padding:0 10px}
+.l1{color:var(--g);margin-top:14px}
+.l2{color:#8a5a1a;margin-bottom:6px}
+.sep{border-top:2px dashed #b7d3c4;margin:12px 40px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{background:var(--g);color:#fff;border:0;padding:6px 16px;border-radius:6px;cursor:pointer;font:700 15px Cairo,Tahoma,sans-serif}
+button:hover{background:var(--g2)}
+button.gold{background:var(--gold);color:#111}
 .hide .l1,.hide .l2{color:transparent;text-shadow:0 0 12px #333}
-.hint{font-size:13px;color:#888;line-height:1.8}
+.hint{font-size:14px;color:#4b5563;line-height:1.8;margin-top:12px}
+footer{background:var(--g2);color:#d1e7dd;text-align:center;font-size:14px;padding:16px 14px}
+@media (max-width:600px){.brand h1{font-size:30px}.l1,.l2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.scroll{animation:none;position:static}.stage{height:auto;max-height:340px;overflow:auto}}
 </style>
 </head>
 <body>
-<div class="card">
-<h2>بيتين كل يوم - للحفظ</h2>
-<div class="date" id="date"></div>
-<div class="stage" id="stage"><div class="scroll" id="scroll"></div></div>
-<p>
-<button onclick="togglePlay()" id="playBtn">⏸ إيقاف</button>
-<button onclick="toggleHide()" id="hideBtn">👁️ اختبر حفظك - إخفاء</button>
-<button onclick="prev()">◀ النهار السابق</button>
-<button onclick="next()">النهار الموالي ▶</button>
-</p>
-<div class="hint">ردد البيت الأول 3 مرات، من بعد الثاني 3 مرات، من بعد خفيهم وجرب تقولهم بجوج بوحدك.<br>كل 15 يوم كيعاودو نفس 30 بيت، باش اللي ما حفظش يعاود يحفظ.</div>
+<div class="topbar"><a href="index.html">← الرئيسية</a></div>
+<div class="brand">
+<h1>بيتان كل يوم</h1>
+<p>أبيات حكمة للحفظ · موقع الأستاذ الحسن أيت لحسن</p>
 </div>
+<main class="page">
+<section class="card">
+<h2>🌙 حكمة اليوم</h2>
+<div class="in">
+<span class="date" id="date"></span>
+<div class="stage" id="stage"><div class="scroll" id="scroll"></div></div>
+<div class="row">
+<button onclick="togglePlay()" id="playBtn" class="gold">⏸ إيقاف</button>
+<button onclick="toggleHide()" id="hideBtn">👁️ اختبر حفظك - إخفاء</button>
+<button onclick="prev()">◀ اليوم السابق</button>
+<button onclick="next()">اليوم الموالي ▶</button>
+</div>
+<div class="hint">ردد البيت الأول 3 مرات، ثم الثاني 3 مرات، ثم أخفِهما وجرب أن تقولهما وحدك.<br>كل 15 يوما تتكرر نفس الأبيات الثلاثين، ليعيد من لم يحفظ.</div>
+</div>
+</section>
+</main>
+<footer>موقع الأستاذ الحسن أيت لحسن &copy; 2026</footer>
 <script>
-const abyat = [
-["وما استعصى على قومٍ منالُ","إذا الإقدامُ كان لهم ركابا"],
-["إذا غامرتَ في شرفٍ مرومٍ","فلا تقنعْ بما دونَ النجومِ"],
+var abyat=[
 ["على قدرِ أهلِ العزمِ تأتي العزائمُ","وتأتي على قدرِ الكرامِ المكارمُ"],
+["ما كلُّ ما يتمنى المرءُ يدركُهُ","تجري الرياحُ بما لا تشتهي السفنُ"],
+["إذا غامرتَ في شرفٍ مرومِ","فلا تقنعْ بما دونَ النجومِ"],
+["ومن يهنْ يسهلِ الهوانُ عليهِ","ما لجرحٍ بميتٍ إيلامُ"],
+["وإذا كانتِ النفوسُ كبارا","تعبتْ في مرادِها الأجسامُ"],
 ["وما نيلُ المطالبِ بالتمني","ولكنْ تُؤخذُ الدنيا غِلابا"],
 ["دعِ الأيامَ تفعلُ ما تشاءُ","وطِبْ نفساً إذا حكمَ القضاءُ"],
-["وإنْ ضاقتْ بكَ الأحوالُ يوماً","فثِقْ بالواحدِ الفردِ العليِّ"],
-["العلمُ نورٌ يستضاءُ بهِ","والجهلُ ليلٌ حالكُ الظلامِ"],
-["اصبرْ على مرِّ الجفا من معلمٍ","فإنَّ رسوبَ العلمِ في نفراتهِ"],
-["ومنْ يتهيبْ صعودَ الجبالِ","يعشْ أبدَ الدهرِ بينَ الحفرْ"],
-["لا تحسبِ المجدَ تمراً أنتَ آكلهُ","لنْ تبلغَ المجدَ حتى تلعقَ الصبرا"],
-["قم للمعلمِ وفِّهِ التبجيلا","كادَ المعلمُ أنْ يكونَ رسولا"],
-["سأعيشُ رغمَ الداءِ والأعداءِ","كالنسرِ فوقَ القمةِ الشماءِ"],
-["أنا من بدل بالكتب الصحابا","لم أجد لي وافيا إلا الكتابا"],
-["خيرُ الكلامِ ما قلَّ ودلَّ","ولم يطلْ فيملَّ"],
-["إنَّ الذي يرتجي شيئاً وهمتهُ","يُعنى بهِ ويُصرُّ عليهِ يظفرُ"],
-["بقدرِ الكدِّ تُكتسبُ المعالي","ومن طلبَ العلا سهرَ الليالي"],
-["ومن طلبَ العلومَ بغيرِ كدٍّ","أضاعَ العمرَ في طلبِ المحالِ"],
+["ولا تجزعْ لحادثةِ الليالي","فما لحوادثِ الدنيا بقاءُ"],
 ["تعلمْ فليسَ المرءُ يُولدُ عالماً","وليسَ أخو علمٍ كمن هو جاهلُ"],
-["وإنْ كبيرُ القومِ لا علمَ عندهُ","صغيرٌ إذا التفتْ عليهِ الجحافلُ"],
-["وإنْ صغيرُ القومِ إنْ كانَ عالماً","كبيرٌ إذا ردتْ إليهِ المحافلُ"],
-["إذا أردتَ أنْ تحيا سعيداً","فلا تدعْ الحسودَ يراكَ فرحا"],
+["العلمُ يرفعُ بيتاً لا عمادَ لهُ","والجهلُ يهدمُ بيتَ العزِّ والكرمِ"],
+["اصبرْ لكلِّ مصيبةٍ وتجلَّدِ","واعلمْ بأنَّ المرءَ غيرُ مخلَّدِ"],
+["ومن يجعلِ المعروفَ في غيرِ أهلهِ","يكنْ حمدُهُ ذماً عليهِ ويندمِ"],
+["ومهما تكنْ عندَ امرئٍ من خليقةٍ","وإنْ خالَها تخفى على الناسِ تُعلمِ"],
+["إذا المرءُ لا يرعاكَ إلا تكلفاً","فدعهُ ولا تكثرْ عليهِ التأسفا"],
+["بقدرِ الكدِّ تُكتسبُ المعالي","ومن طلبَ العلا سهرَ الليالي"],
 ["تواضعْ تكنْ كالنجمِ لاحَ لناظرٍ","على صفحاتِ الماءِ وهو رفيعُ"],
-["ولا تكنْ كالدخانِ يعلو بنفسهِ","على طبقاتِ الجوِّ وهو وضيعُ"],
-["ازرعْ جميلاً ولو في غيرِ موضعهِ","فلا يضيعُ جميلٌ أينما زُرعا"],
-["إنَّ الجميلَ وإنْ طالَ الزمانُ بهِ","فليسَ يحصدهُ إلا الذي زرعا"],
+["ولا تكُ كالدخانِ يعلو بنفسهِ","على طبقاتِ الجوِّ وهو وضيعُ"],
+["وإنْ كبيرُ القومِ لا علمَ عندهُ","صغيرٌ إذا التفتْ عليهِ المحافلُ"],
+["وإنْ صغيرُ القومِ إنْ كانَ عالماً","كبيرٌ إذا ردتْ إليهِ المحافلُ"],
+["لا تحسبِ المجدَ تمراً أنتَ آكلُهُ","لن تبلغَ المجدَ حتى تلعقَ الصبرا"],
+["وإنما الأممُ الأخلاقُ ما بقيتْ","فإنْ همُ ذهبتْ أخلاقُهمْ ذهبوا"],
+["إذا أنتَ أكرمتَ الكريمَ ملكتَهُ","وإنْ أنتَ أكرمتَ اللئيمَ تمرَّدا"],
+["وعينُكَ إنْ أبدتْ إليكَ معايباً","فدعها وقلْ يا عينُ للناسِ أعينُ"],
+["ما بينَ غمضةِ عينٍ وانتباهتِها","يغيرُ اللهُ من حالٍ إلى حالِ"],
+["سافرْ تجدْ عوضاً عمَّن تفارقُهُ","وانصبْ فإنَّ لذيذَ العيشِ في النصبِ"],
+["تفرُّجُ همٍّ واكتسابُ معيشةٍ","وعلمٌ وآدابٌ وصحبةُ ماجدِ"],
+["إذا اشتملتْ على اليأسِ القلوبُ","وضاقَ بما بهِ الصدرُ الرحيبُ"],
 ["وإذا أتتكَ مذمتي من ناقصٍ","فهي الشهادةُ لي بأني كاملُ"],
-["ما حكَّ جلدكَ مثلُ ظفركَ","فتولَّ أنتَ جميعَ أمركَ"],
-["وإذا قصدتَ لحاجةٍ","فاقصدْ لمعترفٍ بقدركَ"],
-["كنْ ابنَ من شئتَ واكتسبْ أدباً","يُغنيكَ محمودهُ عن النسبِ"],
-["إنَّ الفتى من يقولُ ها أنذا","ليسَ الفتى من يقولُ كانَ أبي"]
+["ما حكَّ جلدكَ مثلُ ظفركَ","فتولَّ أنتَ جميعَ أمركَ"],
+["ازرعْ جميلاً ولو في غيرِ موضعهِ","فلا يضيعُ جميلٌ أينما زُرِعا"]
 ];
-
-let day = 0;
-function todayDay(){
-  const d = new Date();
-  const start = new Date(d.getFullYear(),0,0);
-  return Math.floor((d-start)/86400000) % 15; // 0 حتى 14
-}
-day = todayDay();
+var day=0;
+function todayDay(){var d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/86400000)%15}
+day=todayDay();
 function render(){
-  const i1 = day*2, i2 = day*2+1;
-  let html="";
-  for(let k=0;k<2;k++){
-    html += `<div class="l1">${abyat[i1][0]}</div><div class="l2">${abyat[i1][1]}</div><div class="sep"></div><div class="l1">${abyat[i2][0]}</div><div class="l2">${abyat[i2][1]}</div><div class="sep"></div>`;
-  }
-  document.getElementById('scroll').innerHTML = html;
-  document.getElementById('date').textContent = new Date().toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long'}) + " - اليوم " + (day+1) + " من 15 - بيت " + (i1+1) + " و " + (i2+1);
+var i1=day*2,i2=i1+1,h="",k;
+for(k=0;k<2;k++){
+h+='<div class="l1">'+abyat[i1][0]+'</div><div class="l2">'+abyat[i1][1]+'</div><div class="sep"></div><div class="l1">'+abyat[i2][0]+'</div><div class="l2">'+abyat[i2][1]+'</div><div class="sep"></div>';
 }
-function togglePlay(){ const s=document.getElementById('scroll'); s.classList.toggle('paused'); document.getElementById('playBtn').textContent = s.classList.contains('paused')?"▶ تشغيل":"⏸ إيقاف"; }
-function toggleHide(){ const st=document.getElementById('stage'); st.classList.toggle('hide'); document.getElementById('hideBtn').textContent = st.classList.contains('hide')?"👁️ أظهر":"👁️ اختبر حفظك - إخفاء"; }
-function next(){ day=(day+1)%15; render(); }
-function prev(){ day=(day-1+15)%15; render(); }
+document.getElementById('scroll').innerHTML=h;
+var t='';
+try{t=new Date().toLocaleDateString('ar-MA-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+document.getElementById('date').textContent=t+' - اليوم '+(day+1)+' من 15 - بيت '+(i1+1)+' و '+(i2+1);
+}
+function togglePlay(){var s=document.getElementById('scroll');s.classList.toggle('paused');document.getElementById('playBtn').textContent=s.classList.contains('paused')?'▶ تشغيل':'⏸ إيقاف'}
+function toggleHide(){var st=document.getElementById('stage');st.classList.toggle('hide');document.getElementById('hideBtn').textContent=st.classList.contains('hide')?'👁️ أظهر':'👁️ اختبر حفظك - إخفاء'}
+function next(){day=(day+1)%15;render()}
+function prev(){day=(day-1+15)%15;render()}
 render();
 </script>
 </body>
