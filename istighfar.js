@@ -1,4 +1,4 @@
-/* عدّاد الاستغفار - موقع الأستاذ الحسن أيت لحسن (نمط رسلان)
+/* عدّاد الاستغفار - «🤲 مجلس الاستغفار (نمط رسلان)
    يستبدل البطاقة القديمة تلقائياً إن وُجدت، وإلا يظهر مكان <div id="dhikr-slot"></div>،
    وإلا في نهاية الصفحة. للتصفير: غيّر SITE إلى اسم جديد. */
 (function () {
@@ -26,7 +26,7 @@
   var box = document.createElement("div");
   box.className = "dk2";
   box.innerHTML =
-    '<div class="t">🤲 موقع الأستاذ الحسن أيت لحسن</div>' +
+    '<div class="t">🤲 «🤲 مجلس الاستغفار</div>' +
     '<div class="s">' +
     '<div class="b"><span>👥 الزوار</span><b class="v">0</b></div>' +
     '<div class="b"><span>🕌 الاستغفارات</span><b class="tot">0</b></div>' +
