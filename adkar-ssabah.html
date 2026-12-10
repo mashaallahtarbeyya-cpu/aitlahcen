@@ -2,48 +2,54 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أذكار الصباح</title>
+<meta name="theme-color" content="#0a6444">
+<link rel="icon" type="image/png" href="logo.png.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+try{
+if(!localStorage.getItem('i_am_admin')){
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HHNH72P');
+}
+}catch(e){}
+</script>
 <style>
+:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f0e68c}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#12121A;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
-header{background:#1E1E2E;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2A2A3A}
-header h1{font-size:22px;font-weight:700}
-header button{background:none;border:none;font-size:22px;color:#D4A84B;cursor:pointer}
-header .back{color:#D4A84B;font-size:28px}
-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:28px 18px 22px}
-.card{background:#1E1E2E;border-radius:16px;padding:28px 20px;text-align:center;min-height:260px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.card p{font-size:26px;line-height:2.1;font-weight:600}
+body{background:#f7f8f7;color:#1c2420;font-family:Cairo,Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+header h1{font-size:21px;font-weight:800}
+header button,header a{background:none;border:none;font-size:20px;color:var(--gold);cursor:pointer;text-decoration:none;font-family:inherit;min-width:44px}
+header a{font-size:15px;font-weight:700}
+main{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px 14px 14px;max-width:640px;width:100%;margin:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:26px 18px;text-align:center;min-height:240px;display:flex;align-items:center;justify-content:center}
+.card p{font:700 26px/2.1 Amiri,serif;color:#1c2420}
 .card p.small{font-size:22px;line-height:2}
 .controls{display:flex;flex-direction:column;align-items:center;gap:6px}
-.row{display:flex;align-items:center;gap:28px}
-.arrow{background:none;border:none;color:#D4A84B;font-size:42px;cursor:pointer;padding:10px}
-.circle{width:120px;height:120px;border-radius:50%;background:#1E1E2E;border:2px solid #55566A;display:flex;align-items:center;justify-content:center;font-size:38px;cursor:pointer;user-select:none;transition:.15s}
-.circle:active{transform:scale(.94);background:#2A2A3A}
-.circle.done{border-color:#D4A84B}
-.counter-label{font-size:14px;color:#ccc}
-.total{font-size:15px}
-.progress{height:4px;background:#2A2A3A;border-radius:10px;overflow:hidden;margin:0 18px}
-.progress div{height:100%;background:#D4A84B;width:0;transition:.3s}
-.footer{display:flex;justify-content:space-between;padding:10px 18px 14px;color:#aaa;font-size:13px}
-.footer button{background:none;border:none;color:#D4A84B;font-size:13px;cursor:pointer}
-.done-screen{text-align:center;padding:40px 20px}
-.done-screen h2{font-size:28px;margin-bottom:12px;color:#D4A84B}
-.done-screen p{color:#ccc;line-height:1.9}
+.row{display:flex;align-items:center;gap:26px}
+.arrow{background:none;border:none;color:var(--g);font-size:42px;cursor:pointer;padding:10px}
+.circle{width:112px;height:112px;border-radius:50%;background:#fff;border:3px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;cursor:pointer;user-select:none;transition:.15s}
+.circle:active{transform:scale(.94);background:var(--gold)}
+.circle.done{background:var(--g);color:#fff}
+.counter-label{font-size:14px;color:#4b5563}
+.total{font-size:15px;font-weight:700;color:var(--g)}
+.progress{height:5px;background:#e5ece8;overflow:hidden}
+.progress div{height:100%;background:var(--g);width:0;transition:.3s}
+.footer{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 14px;color:#4b5563;font-size:14px;background:#fff;border-top:1px solid var(--line)}
+.footer button{background:var(--g);border:none;color:#fff;font:700 13px Cairo,Tahoma,sans-serif;padding:5px 14px;border-radius:6px;cursor:pointer}
+.done-screen{text-align:center;padding:40px 20px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.done-screen h2{font-size:26px;margin-bottom:12px;color:var(--g)}
+.done-screen p{color:#4b5563;line-height:1.9}
 </style>
 </head>
 <body>
-  <div style="position:fixed;top:0;right:0;left:0;z-index:100;background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.2)">
-  <b style="font-size:13px">🤲 حصن المسلم</b>
-  <div style="display:flex;gap:6px">
-    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/" style="background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🏠 الأصلي</a>
-    <a href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/" style="background:#f59e0b;color:#111;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🌿 البنك</a>
-  </div>
-</div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HHNH72P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header>
-<button onclick="resetAll()">↺</button>
+<button onclick="resetAll()" aria-label="إعادة من الأول">↺</button>
 <h1>أذكار الصباح</h1>
-<button class="back" onclick="prev()">›</button>
+<a href="hisn.html">حصن المسلم ‹</a>
 </header>
 <div class="progress"><div id="bar"></div></div>
 <main id="main">
@@ -51,9 +57,9 @@ main{flex:1;display:flex;flex-direction:column;justify-content:space-between;pad
 <div class="controls">
 <div class="total" id="pos">1/25</div>
 <div class="row">
-<button class="arrow" onclick="prev()">‹</button>
+<button class="arrow" onclick="prev()" aria-label="السابق">‹</button>
 <div class="circle" id="circle" onclick="tap()">0</div>
-<button class="arrow" onclick="next()">›</button>
+<button class="arrow" onclick="next()" aria-label="التالي">›</button>
 </div>
 <div class="counter-label" id="need">مرة واحدة</div>
 </div>
@@ -92,18 +98,20 @@ let counts=JSON.parse(localStorage.getItem('sabah_counts')||'{}');
 let cur=counts[idx]||0;
 function save(){localStorage.setItem('sabah_idx',idx);counts[idx]=cur;localStorage.setItem('sabah_counts',JSON.stringify(counts));}
 function render(){
-if(idx>=adhkar.length){
+const N=adhkar.length;
+if(idx>=N){
 document.getElementById('main').innerHTML='<div class="done-screen"><h2>تقبل الله منا ومنكم 🤲</h2><p>أتممت أذكار الصباح كاملة<br>اللهم اجعل هذا اليوم خيرًا وبركة</p></div>';
 document.getElementById('bar').style.width='100%';return;}
 let a=adhkar[idx];
 document.getElementById('text').textContent='“ '+a.t+' ”';
 document.getElementById('text').className=a.t.length>250?'small':'';
-document.getElementById('pos').textContent=(idx+1)+'/25';
+document.getElementById('pos').textContent=(idx+1)+'/'+N;
 document.getElementById('circle').textContent=cur;
+document.getElementById('circle').classList.toggle('done',cur>=a.n);
 document.getElementById('need').textContent=a.n===1?'مرة واحدة':a.n+' مرات';
-document.getElementById('bar').style.width=((idx)/25*100)+'%';
+document.getElementById('bar').style.width=((idx)/N*100)+'%';
 let done=Object.keys(counts).filter(k=>counts[k]>=adhkar[k].n).length;
-document.getElementById('totalDone').textContent='أنجزت: '+done+' / 25';
+document.getElementById('totalDone').textContent='أنجزت: '+done+' / '+N;
 }
 function tap(){
 let a=adhkar[idx];cur++;
