@@ -4,68 +4,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>درس ما الكلام؟ - موقع الأستاذ الحسن أيت لحسن</title>
-<meta name="theme-color" content="#1a5c3a">
+<meta name="theme-color" content="#0a6444">
+<link rel="icon" type="image/png" href="logo.png.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+/* وضع المشرف: نفس مفتاح الصفحة الرئيسية، فلا تُحتسب زياراتك */
+try{
+if(!localStorage.getItem('i_am_admin')){
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HHNH72P');
+}
+}catch(e){}
+</script>
 <style>
-:root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
+:root{--g:#0a6444;--g2:#084d34;--g3:#ecfdf5;--line:#d8e0db;--gold:#f0e68c}
 *{box-sizing:border-box}
-body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.9}
-.bar{background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.bar b{font-size:13px}
+body{font:400 17px/1.9 Cairo,Tahoma,Arial,sans-serif;background:#f7f8f7;margin:0;color:#1c2420}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{background:var(--g2);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar b{font-size:14px}
 .bar div{display:flex;gap:6px;flex-wrap:wrap}
-.bar a{background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
-.bar a.gold{background:#f59e0b;color:#111}
-header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:22px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
-header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
-header::before{right:5%} header::after{left:5%}
-header h1{margin:0;color:var(--g);font-size:26px}
-header p{color:#555;margin:4px 0;font-size:14px}
-nav{background:var(--g);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
-nav a{color:#fff;text-decoration:none;background:var(--g2);padding:7px 14px;border-radius:20px;font-size:14px}
-nav a:hover{background:var(--gold)}
-.wrap{max-width:820px;margin:auto;padding:15px}
-.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:15px;box-shadow:0 2px 8px #0001;border-top:4px solid var(--g)}
-.card h2{color:var(--g);margin:0;text-align:center;font-size:28px}
-.lead{text-align:center;color:#666;margin:4px 0 16px}
-.formula{background:linear-gradient(#2a7a50,#1a5c3a);color:#fff;border:2px solid var(--gold);border-radius:16px;padding:16px;text-align:center;font-size:21px;font-weight:bold;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.cond{background:var(--g3);border:2px dashed #cfe3d6;border-radius:14px;padding:14px}
-.cond .t{font-size:24px;font-weight:bold;color:var(--g)}
-.ok{color:#047857;font-weight:bold}
+.bar a{background:#fff;color:var(--g2);text-decoration:none;padding:4px 12px;border-radius:6px;font-size:13px;font-weight:700}
+.bar a.gold{background:var(--gold)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 14px 12px;text-align:center}
+header h1{font:400 34px/1.5 "Aref Ruqaa",serif;color:var(--g);margin:0}
+header p{color:#4d6358;margin:0;font-size:15px}
+nav{background:var(--g);display:flex;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:10}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;font-size:15px}
+nav a:hover{background:var(--g2)}
+.wrap{max-width:820px;margin:auto;padding:15px 12px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin-bottom:15px}
+.card>h2{background:var(--g);color:#fff;margin:0;text-align:center;font-size:22px;line-height:1.5;padding:8px 10px}
+.in{padding:16px}
+.lead{text-align:center;color:#4b5563;margin:0 0 16px;font-size:15px}
+.formula{background:var(--g);color:#fff;border:2px solid var(--gold);border-radius:8px;padding:14px;text-align:center;font-size:20px;font-weight:800;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cond{background:var(--g3);border:1px solid #a7f3d0;border-radius:8px;padding:12px 14px}
+.cond .t{font-size:22px;font-weight:800;color:var(--g)}
+.ok{color:#047857;font-weight:700}
 .no{color:#be123c}
-.test{background:#fef3c7;border-radius:14px;padding:16px;margin-top:16px;text-align:center;font-weight:bold}
-.btn{display:inline-block;background:var(--g);color:#fff;border:2px solid var(--gold);padding:10px 24px;border-radius:999px;font:bold 15px Tahoma,Arial,sans-serif;cursor:pointer;text-decoration:none;margin-top:8px}
+.test{background:#fffbeb;border:1px solid var(--gold);border-radius:8px;padding:14px;margin-top:16px;text-align:center;font-weight:700}
+.btn{display:inline-block;background:var(--g);color:#fff;border:0;padding:8px 24px;border-radius:6px;font:700 15px Cairo,Tahoma,Arial,sans-serif;cursor:pointer;text-decoration:none;margin-top:8px}
+.btn:hover{background:var(--g2)}
 .hidden{display:none}
 #answerText{margin:10px 0 0;color:var(--g)}
-.go{display:block;text-align:center;margin-top:16px;border-radius:12px;padding:12px}
-@media(max-width:600px){header::before,header::after{display:none}.formula{font-size:17px}}
+.go{display:block;text-align:center;margin-top:16px;padding:10px}
+@media(max-width:600px){header h1{font-size:28px}.formula{font-size:17px}}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HHNH72P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="bar">
-  <b>🤲 حصن المسلم</b>
+  <b>حصن المسلم</b>
   <div>
-    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">🏠 الأصلي</a>
-    <a class="gold" href="https://aitlahcenelhassan983-stack.github.io/bank.almaarifa/">🌿 البنك</a>
+    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الأصلي</a>
+    <a class="gold" href="https://aitlahcenelhassan983-stack.github.io/bank.almaarifa/">البنك</a>
   </div>
 </div>
 
 <header>
-  <h1>✨ موقع الأستاذ الحسن أيت لحسن ✨</h1>
+  <h1>موقع الأستاذ الحسن أيت لحسن</h1>
   <p>الآجرومية بأسلوب عصري - درس: ما الكلام؟</p>
 </header>
 
 <nav>
-  <a href="index.html">🏠 الرئيسية</a>
-  <a href="about-us.html">👤 نبذة عن الأستاذ</a>
-  <a href="hisn.html">🤲 حصن المسلم</a>
-  <a href="fadaa-tilmid.html">🎓 فضاء التلميذ</a>
-  <a href="adawatostad.html">🛠️ أدوات الأستاذ</a>
+  <a href="index.html">الرئيسية</a>
+  <a href="about-us.html">نبذة عن الأستاذ</a>
+  <a href="hisn.html">حصن المسلم</a>
+  <a href="fadaa-tilmid.html">فضاء التلميذ</a>
+  <a href="adawatostad.html">أدوات الأستاذ</a>
 </nav>
 
 <div class="wrap">
   <div class="card">
     <h2>ما الكلام؟ 🤔</h2>
+    <div class="in">
     <p class="lead">الآجرومية بأسلوب عصري، بلا تعقيد</p>
 
     <div class="formula">الكلام 👄 = اللفظ 🗣️ + المركب 🧩 + المفيد 💡 + بالوضع 📖</div>
@@ -103,7 +116,8 @@ nav a:hover{background:var(--gold)}
       <p id="answerText" class="hidden">لا، لأنه ليس مركباً ولا مفيداً، فلا يتحقق الكلام إلا باجتماع الشروط الأربعة كاملة.</p>
     </div>
 
-    <a href="fadaa-tilmid.html" class="btn go">🔄 تابع التحدي في فضاء التلميذ</a>
+    <a href="fadaa-tilmid.html" class="btn go">تابع التحدي في فضاء التلميذ</a>
+    </div>
   </div>
 </div>
 
