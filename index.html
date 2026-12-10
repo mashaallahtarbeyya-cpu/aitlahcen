@@ -53,7 +53,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 #menu summary::after{content:"▾";font-size:13px;color:#fcd34d;transition:transform .2s}
 #menu details[open]>summary::after{transform:rotate(180deg)}
 #menu a:hover,#menu summary:hover,#menu details[open]>summary{background:var(--g)}
-#menu a.rawda{color:#fcd34d;font-weight:700}
 #menu .dd{background:rgba(0,0,0,.18);padding-right:14px;font-size:14px}
 #menu .dd .dd{background:rgba(0,0,0,.2)}
 @media (min-width:900px){
@@ -80,11 +79,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .btn.block{display:block;text-align:center;margin-top:6px}
 #daily-content{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:2}
 #daily-date{font-size:13px;color:#8a5a00;border-top:1px solid #f3e3b8;padding-top:6px;margin-top:8px}
-.rawda-card{background:linear-gradient(135deg,var(--g2),var(--g));border-radius:12px;color:#fff;text-align:center;padding:16px 14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,100,68,.25)}
-.rawda-card h2{font:400 26px/1.5 "Aref Ruqaa",serif;color:#fcd34d}
-.rawda-card p{font-size:14px;line-height:1.7;margin:2px 0 10px;color:#e6f4ec}
-.rawda-card a{display:inline-block;background:var(--gold);color:#111;font-weight:800;font-size:15px;padding:7px 26px;border-radius:30px;text-decoration:none}
-.rawda-card a:hover{background:#fbbf24}
 .poem{background:var(--g2);color:#fff;text-align:center;padding:12px 14px;border-radius:8px;margin-bottom:12px}
 .poem h2{font:400 22px/1.5 "Aref Ruqaa",serif;color:#fcd34d}
 .poem p{margin:2px 0 8px;font-size:14px;line-height:1.6}
@@ -150,7 +144,7 @@ html,body{overflow-x:clip}
 <div class="navbar"><button id="mb" aria-expanded="false" aria-controls="menu">☰ القائمة</button></div>
 <nav id="menu" aria-label="القائمة الرئيسية">
 <a href="index.html">الرئيسية</a>
-<a href="rawda.html" class="rawda">🕌 الروضة الإيمانية</a>
+<a href="rawda.html">نفحات إيمانية</a>
 <a href="khabar.html">مستجدات التربية</a>
 <a href="ssira-datya.html">نبذة عن الأستاذ</a>
 <details><summary>فضاء المتعلم</summary><div class="dd">
@@ -245,10 +239,12 @@ html,body{overflow-x:clip}
 </div>
 
 <aside>
-<section class="rawda-card">
-<h2>🕌 الروضة الإيمانية</h2>
+<section class="card">
+<h2>نفحات إيمانية</h2>
+<div class="in">
 <p>قرآن وتلاوات وأذكار وأوقات الصلاة والمكتبة الدينية، كلها في صفحة واحدة</p>
-<a href="rawda.html">ادخل الروضة</a>
+<a class="btn block" href="rawda.html">افتح الصفحة</a>
+</div>
 </section>
 
 <section class="card">
@@ -367,7 +363,7 @@ $('daily-date').textContent='📅 '+new Intl.DateTimeFormat('ar-MA-u-nu-latn',{y
    t = نص الشريط   u = الرابط   h = عنوان البطاقة   d = وصف قصير   until = آخر يوم للظهور (اختياري) مثل '2027-01-31'
    الجديد الأحدث يوضع أولا. */
 var NEWS=[
-{t:'🕌 جديد: «الروضة الإيمانية» صفحة خاصة بالقرآن والأذكار وأوقات الصلاة والمكتبة الدينية', u:'rawda.html', h:'الروضة الإيمانية', d:'القرآن والتلاوات والأذكار وأوقات الصلاة في صفحة واحدة.'},
+{t:'جديد: «نفحات إيمانية» صفحة خاصة بالقرآن والأذكار وأوقات الصلاة والمكتبة الدينية', u:'rawda.html', h:'نفحات إيمانية', d:'القرآن والتلاوات والأذكار وأوقات الصلاة في صفحة واحدة.'},
 {t:'🌙 الجمعة 11 دجنبر فاتح رجب 1448.. بلّغنا الله رمضان، وكل عام وأنتم بخير', until:'2026-12-11'},
 {t:'📖 رواية جديدة: «علي .. الذي أراد أن تكون الأشياء سهلة» — اقرأ فصولها الخمسة', u:'ali-novel-complete.html', h:'رواية علي', d:'حكاية معلمٍ وشاعرٍ من مراكش، في خمسة فصول.'},
 {t:'💬 حوار تربوي جديد: «معنى المعجزة الخفية»', u:'mojiza.html', h:'معنى المعجزة الخفية', d:'حوار بين الأستاذ علي وملاك.'},
@@ -406,4 +402,4 @@ if(cnt)$('news-sec').hidden=false;
 })();
 </script>
 </body>
-</html>
+  </html>
