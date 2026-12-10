@@ -261,87 +261,8 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 </section>
   
 <!-- ===== انضم مع قافلة المستغفرين - عدّاد الاستغفار ===== -->
-<div id="dhikr-bar">
-  <div class="dk-title">🤲 انضم مع قافلة المستغفرين</div>
-  <div class="dk-stats">
-    <div class="dk-box"><span>👥 الزوار</span><b id="visitors-count">0</b></div>
-    <div class="dk-box"><span>🕌 الاستغفارات</span><b id="total-istighfar">0</b></div>
-    <div class="dk-box dk-gold"><span>✨ رصيدي</span><b id="my-istighfar">0</b></div>
-  </div>
-  <button class="dk-btn" onclick="doIstighfar(event)">أستغفر الله 🤲</button>
-  <div id="last-text">اضغط للبدء</div>
-</div>
-
-<style>
-  #dhikr-bar{max-width:300px;margin:8px auto 12px;background:#fff;border:1px solid #1a5c3a;border-top:4px solid #1a5c3a;border-radius:10px;padding:5px 8px;text-align:center;font-family:Tahoma,Arial,sans-serif;direction:rtl;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-  #dhikr-bar .dk-title{font-size:13px;font-weight:bold;color:#1a5c3a;padding-bottom:4px;border-bottom:1px dashed #cfe3d6}
-  #dhikr-bar .dk-stats{display:flex;gap:5px;margin:6px 0}
-  #dhikr-bar .dk-box{flex:1;background:#e7f3ec;border-radius:8px;padding:4px 2px}
-  #dhikr-bar .dk-box span{display:block;font-size:10px;color:#2a7a50}
-  #dhikr-bar .dk-box b{font-size:15px;color:#1a5c3a}
-  #dhikr-bar .dk-gold{background:#fef3c7}
-  #dhikr-bar .dk-gold span,#dhikr-bar .dk-gold b{color:#92400e}
-  #dhikr-bar .dk-btn{width:100%;padding:5px;border:1px solid #e8a020;border-radius:999px;background:linear-gradient(#2a7a50,#1a5c3a);color:#fff;font:bold 14px Tahoma,Arial,sans-serif;cursor:pointer;transition:transform .1s}
-  #dhikr-bar .dk-btn:active{transform:scale(.97)}
-  #last-text{font-size:11px;color:#2a7a50;margin-top:5px;min-height:14px}
-  .pop-dhikr{position:absolute;left:50%;top:60%;transform:translateX(-50%);font-size:18px;font-weight:900;color:#1a5c3a;pointer-events:none;z-index:10;animation:flyUp 1.2s ease-out forwards;white-space:nowrap}
-  @keyframes flyUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}20%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}100%{opacity:0;transform:translateX(-50%) translateY(-60px) scale(1)}}
-</style>
-
-<script>
-  const SITE = "ostad-alhassan-ait-lahcen";
-  let myCount = parseInt(localStorage.getItem('my-istighfar') || '0');
-  document.getElementById('my-istighfar').innerText = myCount;
-
-  function hitCount(key, elId){
-    fetch(`https://abacus.jasoncameron.dev/hit/${SITE}/${key}`)
-      .then(r=>r.json()).then(d=>{
-        document.getElementById(elId).innerText = d.value;
-        localStorage.setItem('global-'+key, d.value);
-      }).catch(()=>{
-        let v = parseInt(localStorage.getItem('global-'+key) || '0') + 1;
-        localStorage.setItem('global-'+key, v);
-        document.getElementById(elId).innerText = v;
-      });
-  }
-
-  function getCount(key, elId){
-    fetch(`https://abacus.jasoncameron.dev/info/${SITE}/${key}`)
-      .then(r=>r.json()).then(d=>{
-        document.getElementById(elId).innerText = (d.value === undefined || d.value === null) ? 0 : d.value;
-      }).catch(()=>{
-        document.getElementById(elId).innerText = parseInt(localStorage.getItem('global-'+key) || '0');
-      });
-  }
-
-  let today = new Date().toDateString();
-  let lastVisit = localStorage.getItem('last-visit-day');
-  if(lastVisit !== today){
-    localStorage.setItem('last-visit-day', today);
-    hitCount('visitors', 'visitors-count');
-  } else {
-    getCount('visitors', 'visitors-count');
-  }
-  getCount('istighfar', 'total-istighfar');
-
-  function doIstighfar(e){
-    myCount++;
-    localStorage.setItem('my-istighfar', myCount);
-    document.getElementById('my-istighfar').innerText = myCount;
-    document.getElementById('last-text').innerText = 'أستغفر الله .. ' + myCount;
-    hitCount('istighfar', 'total-istighfar');
-    let bar = document.getElementById('dhikr-bar');
-    let pop = document.createElement('div');
-    pop.className = 'pop-dhikr';
-    pop.style.left = (30 + Math.random()*40) + '%';
-    pop.innerText = 'أستغفر الله ✨';
-    bar.appendChild(pop);
-    setTimeout(()=> pop.remove(), 1200);
-    if(navigator.vibrate) navigator.vibrate(15);
-  }
-</script>
-<!-- ===== نهاية الكود ===== -->
-  <script src="istighfar.js?v=1" defer></script>
+<div id="dhikr-slot"></div>
+  <script src="istighfar.js?v=2" defer></script>
 <section class="poem">
 <h2>✨ اخترت لك من أروع القصائد ✨</h2>
 <p>قصيدة ستبقى في قلبك... اضغط وشاهدها كاملة</p>
@@ -474,7 +395,16 @@ document.addEventListener('click',function(e){if(window.innerWidth>=900&&!m.cont
 /* التاريخ */
 try{
 var d=new Date();
-$('dt').textContent=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)+' - '+new Intl.DateTimeFormat('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d);
+/* أضف سطرا عند إعلان كل شهر هجري جديد: [تاريخ أول يوم، اسم الشهر، السنة] */
+var HM=[['2026-11-11','جمادى الآخرة',1448],['2026-12-11','رجب',1448]];
+var day0=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),hij='';
+for(var i=HM.length-1;i>=0;i--){
+var n=Math.round((day0-Date.parse(HM[i][0]))/86400000)+1;
+if(n<1)continue;
+if(n<=(HM[i+1]?30:29))hij=n+' '+HM[i][1]+' '+HM[i][2]+' هـ - ';
+break;
+}
+$('dt').textContent=new Intl.DateTimeFormat('ar-MA-u-ca-gregory-nu-latn',{weekday:'long'}).format(d)+'، '+hij+new Intl.DateTimeFormat('ar-MA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d);
 }catch(e){}
 /* اخترت لكم اليوم */
 var W=[
@@ -483,7 +413,7 @@ var W=[
 "آية العزم: «وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ.»",
 "«ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.»",
 "من الحكم: «لسانُكَ حصانُكَ إن صُنتَهُ صانَكَ وإن خُنتَهُ خانَكَ.»",
-"لقد أَسمعتَ لو ناديتَ حيًّا  *** ولكن لا حياةَ لمن تُنادي-ولو نارٌ نفحتَ بها أضاءت  -  ولكن أنتَ تنفُخُ في رَمَادِ ",  
+"من الشعر: «لقد أسمعتَ لو ناديتَ حيّاً ... ولكن لا حياةَ لمن تنادي، ولو ناراً نفختَ بها أضاءت ... ولكن أنتَ تنفخُ في رمادِ.»",
 "«اللهم آتِ نفسي تقواها وزكّها أنت خير من زكّاها، أنت وليّها ومولاها.»",
 "«لا حول ولا قوة إلا بالله، كنز من كنوز الجنة.»",
 "من الشعر الخالد: «ومن يجعلِ المعروفَ في غيرِ أهلهِ ... يكن حمدُهُ ذماً عليهِ ويندمِ.»",
@@ -506,7 +436,7 @@ var W=[
 "روائع الأدب: «الكلمة الطيبة كالشجرة الطيبة أصلها ثابت وفرعها في السماء.»",
  "من درر المتنبي: «إذا غامرتَ في شرفٍ مرومِ ... فلا تقنعْ بما دونَ النجومِ.»",
  "«اللهم اقسم لنا من خشيتك ما يحول بيننا وبين معاصيك.»",
-"«اللهم اقسم لنا من خشيتك ما يحول بيننا وبين معاصيك.»",
+"آية العلم: «وَقُل رَّبِّ زِدْنِي عِلْمًا.»",
 "«اللهم صلِّ وسلم على نبينا محمد وعلى آله وصحبه أجمعين.»",
 "خاتمة الشهر: «دوام الإحسان يوجب المحبة، وحسن الخلق يرفع الدرجات.»"];
 $('daily-content').textContent=W[new Date().getDate()-1];
@@ -516,9 +446,10 @@ $('daily-date').textContent='📅 '+new Intl.DateTimeFormat('ar-MA-u-nu-latn',{y
    t = نص الشريط   u = الرابط   h = عنوان البطاقة   d = وصف قصير   until = آخر يوم للظهور (اختياري) مثل '2027-01-31'
    الجديد الأحدث يوضع أولا. */
 var NEWS=[
+{t:'🌙 الجمعة 11 دجنبر فاتح رجب 1448.. بلّغنا الله رمضان، وكل عام وأنتم بخير', until:'2026-12-11'},
 {t:'📖 رواية جديدة: «علي .. الذي أراد أن تكون الأشياء سهلة» — اقرأ فصولها الخمسة', u:'ali-novel-complete.html', h:'رواية علي', d:'حكاية معلمٍ وشاعرٍ من مراكش، في خمسة فصول.'},
 {t:'💬 حوار تربوي جديد: «معنى المعجزة الخفية»', u:'mojiza.html', h:'معنى المعجزة الخفية', d:'حوار بين الأستاذ علي وملاك.'},
-{t:'✨ ومضة: ادعى الحداثة، أصبح في المؤخرة', u:'wamada-alhadatha.html', h:'ومضة اليوم', d:'ادعى الحداثة، أصبح في المؤخرة.'},];
+{t:'✨ ومضة: ادعى الحداثة، أصبح في المؤخرة', u:'wamada-alhadatha.html', h:'ومضة', d:'ادعى الحداثة، أصبح في المؤخرة.'},];
 function live(n){return !(n.until&&new Date()>new Date(n.until+'T23:59:59'))}
 /* الشريط المتحرك: فكرة اليوم + مستجدات */
 var tk=$('tk');
