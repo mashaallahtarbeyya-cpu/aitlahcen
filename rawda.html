@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الروضة الإيمانية - موقع الأستاذ الحسن أيت لحسن</title>
-<meta name="description" content="الروضة الإيمانية: القرآن الكريم، تلاوة الشيخ القزابري، الأذكار، حصن المسلم، أوقات الصلاة، والمكتبة الدينية">
+<title>نفحات إيمانية - موقع الأستاذ الحسن أيت لحسن</title>
+<meta name="description" content="نفحات إيمانية: القرآن الكريم، تلاوة الشيخ القزابري، الأذكار، حصن المسلم، أوقات الصلاة، والمكتبة الدينية">
 <link rel="canonical" href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/rawda.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الروضة الإيمانية">
+<meta property="og:title" content="نفحات إيمانية">
 <meta property="og:description" content="القرآن الكريم والأذكار وأوقات الصلاة والمكتبة الدينية">
 <meta property="og:url" content="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/rawda.html">
 <meta property="og:image" content="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/logo.png.jpg">
@@ -89,7 +89,7 @@ html,body{overflow-x:clip}
 <div class="strip"><span id="dt"></span></div>
 <div class="brand">
 <img src="logo.png.jpg" alt="شعار الموقع">
-<h1>الروضة الإيمانية</h1>
+<h1>نفحات إيمانية</h1>
 <p>قرآن · أذكار · صلاة · مكتبة دينية</p>
 </div>
 <nav class="topnav" aria-label="التنقل">
@@ -184,7 +184,7 @@ html,body{overflow-x:clip}
 </section>
 
 <section class="card" id="salat">
-<h2>🕌 أوقات الصلاة - تارودانت</h2>
+<h2>أوقات الصلاة - تارودانت</h2>
 <div class="in">
 <div class="pt">
 <div>الفجر<br><b id="t-Fajr">--:--</b></div><div>الشروق<br><b id="t-Sunrise">--:--</b></div>
@@ -266,7 +266,7 @@ for(k in N){p=P[k].slice(0,5).split(':');x=new Date();x.setHours(+p[0],+p[1],0,0
 if(!nx){p=P.Fajr.slice(0,5).split(':');nt=new Date();nt.setDate(nt.getDate()+1);nt.setHours(+p[0],+p[1],0,0);nx='Fajr'}
 var df=nt-now,h=Math.floor(df/3600000),mi=Math.floor(df%3600000/60000),s=Math.floor(df%60000/1000);
 $('next-prayer').textContent='القادمة: '+N[nx]+' بعد '+h+' س '+mi+' د '+s+' ث';
-if(on&&df<1500&&fired!==nx+nt.getDate()){fired=nx+nt.getDate();notify('🕌 حان وقت صلاة '+N[nx])}
+if(on&&df<1500&&fired!==nx+nt.getDate()){fired=nx+nt.getDate();notify('حان وقت صلاة '+N[nx])}
 }
 fetch('https://api.aladhan.com/v1/timingsByCity?city=Taroudant&country=Morocco&method=21')
 .then(function(r){return r.json()})
