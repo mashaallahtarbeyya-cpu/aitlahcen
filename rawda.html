@@ -25,7 +25,7 @@ if(!localStorage.getItem('i_am_admin')){
 }catch(e){}
 </script>
 <style>
-:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f59e0b}
+:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f0e68c}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:400 18px/1.9 Cairo,Tahoma,Arial,sans-serif;color:#1c2420;
@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
 .btn{display:inline-block;padding:5px 14px;border-radius:6px;background:var(--g);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--g2)}
-.btn.gold{background:var(--gold);color:#111}
+.btn.gold{background:var(--gold);color:var(--g2)}
 .btn.light{background:#ecfdf5;color:var(--g2);border:1px solid #a7f3d0}
 .btn.block{display:block;text-align:center;margin-top:6px}
 .badge{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--g);background:#ecfdf5;border-radius:6px;padding:2px 12px}
@@ -302,4 +302,4 @@ $('bq-loop').onclick=function(){bq.loop=!bq.loop;this.setAttribute('aria-pressed
 })();
 </script>
 </body>
-</html>
+                                                                                                                                 </html>
