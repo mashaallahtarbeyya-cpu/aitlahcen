@@ -26,7 +26,7 @@
   var box = document.createElement("div");
   box.className = "dk2";
   box.innerHTML =
-    '<div class="t">🤲 «🤲 مجلس الاستغفار</div>' +
+    '<div class="t">🤲 مجلس الاستغفار</div>' +
     '<div class="s">' +
     '<div class="b"><span>👥 الزوار</span><b class="v">0</b></div>' +
     '<div class="b"><span>🕌 الاستغفارات</span><b class="tot">0</b></div>' +
