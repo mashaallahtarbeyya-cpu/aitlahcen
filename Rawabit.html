@@ -1,101 +1,71 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>روابط مفيدة - الأستاذ الحسن أيت لحسن</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      background-color: #f0f4f8;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    .card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 420px;
-      padding: 30px 20px;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-
-    h1 {
-      color: #1e3a5f;
-      font-size: 24px;
-      margin-top: 0;
-      margin-bottom: 25px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 12px;
-    }
-
-    .links-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .btn-link {
-      display: block;
-      text-decoration: none;
-      background-color: #1e3a5f;
-      color: #ffffff;
-      padding: 15px 20px;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: bold;
-      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 6px rgba(30, 58, 95, 0.15);
-    }
-
-    .btn-link:hover {
-      background-color: #0f766e;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(15, 118, 110, 0.25);
-    }
-
-    .btn-link:active {
-      transform: translateY(0);
-    }
-
-    .visitor-counter {
-      margin-top: 30px;
-      padding-top: 15px;
-      border-top: 1px dashed #cbd5e1;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روابط مفيدة - الأستاذ الحسن أيت لحسن</title>
+<meta name="theme-color" content="#0a6444">
+<link rel="icon" type="image/png" href="logo.png.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+/* وضع المشرف: نفس مفتاح الصفحة الرئيسية، فلا تُحتسب زياراتك */
+try{
+if(!localStorage.getItem('i_am_admin')){
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HHNH72P');
+}
+}catch(e){}
+</script>
+<style>
+:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f0e68c}
+*{box-sizing:border-box}
+body{font:400 17px/1.9 Cairo,Tahoma,Arial,sans-serif;background:#f7f8f7;margin:0;color:#1c2420}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{background:var(--g2);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar b{font-size:14px}
+.bar div{display:flex;gap:6px;flex-wrap:wrap}
+.bar a{background:#fff;color:var(--g2);text-decoration:none;padding:4px 12px;border-radius:6px;font-size:13px;font-weight:700}
+.bar a.gold{background:var(--gold)}
+.brand{text-align:center;padding:18px 14px 8px}
+.brand h1{font:400 34px/1.5 "Aref Ruqaa",serif;color:var(--g);margin:0}
+.wrap{max-width:460px;margin:auto;padding:8px 12px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;text-align:center}
+.card>h2{background:var(--g);color:#fff;margin:0;font-size:19px;line-height:1.5;padding:7px 10px}
+.list a{display:block;padding:11px 12px;border-top:1px solid var(--line);color:var(--g);text-decoration:none;font-size:17px;font-weight:600;line-height:1.7}
+.list a:first-child{border-top:0}
+.list a:hover{background:#f3f8f5}
+.counter{padding:12px;border-top:1px solid var(--line)}
+.back{display:block;text-align:center;margin-top:14px;color:var(--g);font-weight:700;text-decoration:none}
+</style>
 </head>
 <body>
-<div style="position:fixed;top:0;right:0;left:0;z-index:100;background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.2)">
-  <b style="font-size:13px">🤲 حصن المسلم</b>
-  <div style="display:flex;gap:6px">
-    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/" style="background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🏠 الأصلي</a>
-    <a href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/" style="background:#f59e0b;color:#111;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🌿 البنك</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HHNH72P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="bar">
+  <b>حصن المسلم</b>
+  <div>
+    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الأصلي</a>
+    <a class="gold" href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/">البنك</a>
   </div>
 </div>
+
+<div class="brand">
+  <h1>روابط مفيدة</h1>
+</div>
+
+<div class="wrap">
   <div class="card">
-    <h1>هنا روابط مفيدة :</h1>
-
-    <div class="links-list">
-      <!-- استبدل علامة # بالرابط الفعلي لكل زر -->
-      <a href="https://modawanaelhassan.blogspot.com/?m=1" class="btn-link" target="_blank">الأول</a>
-      <a href="https://m.youtube.com/channel/UCt2aH3vbqHHzrLDXCJklo1A" class="btn-link" target="_blank">الثاني</a>
-      <a href="https://www.facebook.com/profile.php?id=61593360053928" class="btn-link" target="_blank">الثالث</a>
-      <a href="https://e-commerce-hub2027.blogspot.com/?m=1" class="btn-link" target="_blank">الرابع</a>
+    <h2>هنا روابط مفيدة</h2>
+    <div class="list">
+      <a href="https://modawanaelhassan.blogspot.com/?m=1" target="_blank" rel="noopener">الأول</a>
+      <a href="https://m.youtube.com/channel/UCt2aH3vbqHHzrLDXCJklo1A" target="_blank" rel="noopener">الثاني</a>
+      <a href="https://www.facebook.com/profile.php?id=61593360053928" target="_blank" rel="noopener">الثالث</a>
+      <a href="https://e-commerce-hub2027.blogspot.com/?m=1" target="_blank" rel="noopener">الرابع</a>
     </div>
-
-    <div class="visitor-counter">
-      <img src="https://visitor-badge.laobi.icu/badge?page_id=mashaallahtarbeyya-cpu.aitlahcen.rawabit&left_text=عدد%20الزوار&left_color=1e3a5f&right_color=0f766e" alt="عدد الزوار" />
+    <div class="counter">
+      <img src="https://visitor-badge.laobi.icu/badge?page_id=mashaallahtarbeyya-cpu.aitlahcen.rawabit&left_text=عدد%20الزوار&left_color=084d34&right_color=0a6444" alt="عدد الزوار" loading="lazy">
     </div>
   </div>
-  
+  <a class="back" href="index.html">← العودة إلى الرئيسية</a>
+</div>
 </body>
 </html>
-
-
