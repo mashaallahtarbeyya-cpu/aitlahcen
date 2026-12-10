@@ -31,7 +31,7 @@ if(!localStorage.getItem('i_am_admin')){
 }catch(e){}
 </script>
 <style>
-:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f59e0b}
+:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f0e68c}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:400 18px/1.9 Cairo,Tahoma,Arial,sans-serif;color:#1c2420;
@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .brand p{color:#4d6358;font-size:15px}
 .navwrap{position:sticky;top:0;z-index:50}
 .navbar{background:var(--g);padding:10px 14px}
-.navbar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:5px 16px;font:inherit;font-size:17px;cursor:pointer}
+.navbar button{background:transparent;color:var(--gold);border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:5px 16px;font:inherit;font-size:17px;cursor:pointer}
 #menu{display:none;background:var(--g2);max-height:75vh;overflow:auto;font-size:15px}
 #menu.open{display:block}
 #menu a,#menu summary{display:block;color:#fff;text-decoration:none;padding:7px 14px;line-height:1.6;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}
@@ -74,15 +74,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
 .btn{display:inline-block;padding:5px 14px;border-radius:6px;background:var(--g);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .btn:hover{background:var(--g2)}
-.btn.gold{background:var(--gold);color:#111}
+.btn.gold{background:var(--gold);color:var(--g2)}
 .btn.light{background:#ecfdf5;color:var(--g2);border:1px solid #a7f3d0}
 .btn.block{display:block;text-align:center;margin-top:6px}
 #daily-content{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:2}
 #daily-date{font-size:13px;color:#8a5a00;border-top:1px solid #f3e3b8;padding-top:6px;margin-top:8px}
-.poem{background:var(--g2);color:#fff;text-align:center;padding:12px 14px;border-radius:8px;margin-bottom:12px}
-.poem h2{font:400 22px/1.5 "Aref Ruqaa",serif;color:#fcd34d}
-.poem p{margin:2px 0 8px;font-size:14px;line-height:1.6}
-.poem a{display:inline-block;background:var(--gold);color:#111;padding:6px 20px;border-radius:40px;font-size:14px;font-weight:700;text-decoration:none}
+.poem{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;text-align:center;margin-bottom:12px;padding-bottom:12px}
+.poem h2{background:var(--g);color:#fff;font-size:17px;line-height:1.5;padding:6px 10px}
+.poem p{margin:10px 14px 8px;font-size:14px;line-height:1.7;color:#4b5563}
+.poem a{display:inline-block;background:var(--g);color:#fff;padding:5px 18px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none}
+.poem a:hover{background:var(--g2)}
+.list a{display:block;padding:10px 12px;border-top:1px solid var(--line);color:var(--g);text-decoration:none;text-align:center;font-size:16px;line-height:1.7}
+.list a:first-child{border-top:0}
+.list a:hover{background:#f3f8f5}
 .counter{text-align:center;font-weight:800;font-size:14px}
 .counter.in{padding:6px 14px}
 .counter img{vertical-align:middle;height:24px}
@@ -92,7 +96,7 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 .top{position:fixed;bottom:16px;left:16px;z-index:60;width:46px;height:46px;border-radius:50%;border:none;background:var(--g);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 @media (max-width:600px){body{font-size:17px}.brand h1{font-size:34px}}
 .ticker{display:flex;align-items:center;background:#fffbeb;border-bottom:1px solid #fde68a}
-.tk-label{background:var(--gold);color:#111;font-weight:800;font-size:15px;padding:6px 14px;white-space:nowrap}
+.tk-label{background:var(--gold);color:var(--g2);font-weight:800;font-size:15px;padding:6px 14px;white-space:nowrap}
 .tk-view{flex:1;overflow:hidden}
 .tk-track{display:inline-block;white-space:nowrap;padding-inline-start:100%;font-size:16px;animation:tk linear infinite;animation-duration:60s}
 .tk-track a{color:var(--g);font-weight:700;text-decoration:none}
@@ -104,14 +108,14 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 
 /* ===== بطاقة حكاية علي ===== */
 .ali-card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(10,100,68,.10);overflow:hidden;margin-bottom:12px}
-.ali-card .ali-head{background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ali-card .ali-head{background:var(--g);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ali-card .ali-title{font:700 20px/1.6 Amiri,serif}
 .ali-card .ali-tag{font-size:13px;letter-spacing:1px;opacity:.9}
 .ali-card .ali-body{padding:16px 20px 4px}
 .ali-card .ali-text{font:400 19px/2.1 Amiri,serif;color:#22302a;text-align:justify;margin:0 0 8px}
 .ali-card .ali-hook{font:700 20px/1.8 Amiri,serif;color:var(--g);background:#ecfdf5;border-right:4px solid var(--g);padding:10px 14px;margin:10px 0 4px}
 .ali-card .ali-foot{padding:10px 20px 18px;text-align:center}
-.ali-card .ali-btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 26px;border-radius:30px;transition:transform .15s,background .15s}
+.ali-card .ali-btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 26px;border-radius:6px;transition:transform .15s,background .15s}
 .ali-card .ali-btn:hover{background:var(--g2);transform:translateY(-2px)}
 .ali-card .ali-meta{font-size:12px;color:#6b7f74;margin-top:6px}
 @media (max-width:500px){.ali-card .ali-text{font-size:17px}.ali-card .ali-title{font-size:17px}}
@@ -120,7 +124,7 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:12px;text-align:right}
 .news-grid a{display:block;background:#f7fbf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:#1c2420;transition:transform .15s,box-shadow .15s}
 .news-grid a:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(10,100,68,.15)}
-.news-grid .nw-tag{display:inline-block;background:var(--gold);color:#111;font-size:12px;font-weight:800;padding:0 10px;border-radius:20px;margin-bottom:4px}
+.news-grid .nw-tag{display:inline-block;background:var(--gold);color:var(--g2);font-size:12px;font-weight:800;padding:0 10px;border-radius:20px;margin-bottom:4px}
 .news-grid b{display:block;font-size:16px;line-height:1.6;color:var(--g)}
 .news-grid span.nw-d{display:block;font-size:13px;line-height:1.6;color:#4b5563}
 .news-grid .nw-go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--g2)}
@@ -210,11 +214,11 @@ html,body{overflow-x:clip}
 
 <div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:640px;margin:0 auto 12px;font-family:'Segoe UI',Tahoma,Arial,sans-serif" dir="rtl">
-  <a href="fard-mowahad.html" style="flex:1;min-width:200px;display:block;background:#14532d;color:#fff;padding:12px 10px;border-radius:12px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
+  <a href="fard-mowahad.html" style="flex:1;min-width:200px;display:block;background:#0a6444;color:#fff;padding:12px 10px;border-radius:6px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
     📝 الفرض الموحد - من رائحة الكتب إلى عوالم الكتابة
     <br><span style="font-size:12px;font-weight:400;opacity:.9">1AC - الأولى إعدادي - اضغط هنا لقراءة نص الانطلاق</span>
   </a>
-  <a href="fard-mowahad2.html" style="flex:1;min-width:200px;display:block;background:#0f766e;color:#fff;padding:12px 10px;border-radius:12px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
+  <a href="fard-mowahad2.html" style="flex:1;min-width:200px;display:block;background:#084d34;color:#fff;padding:12px 10px;border-radius:6px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
     📚 الفرض الموحد - عاشق الكتب
     <br><span style="font-size:12px;font-weight:400;opacity:.9">2AC - الثانية إعدادي - اضغط هنا لقراءة نص الانطلاق</span>
   </a>
@@ -222,12 +226,10 @@ html,body{overflow-x:clip}
 
 <section class="card">
 <h2>🪶 الأدب والشعر</h2>
-<div class="in">
-<div class="row">
-<a class="btn light" href="bayt.html">🌙 ملقن الشعر</a>
-<a class="btn light" href="shi3r.html">🌙 نفحات شعرية</a>
-</div>
-<a class="btn gold block" href="shi3r.html">🌙 حكمة اليوم: بيت شعري جديد كل يوم، اضغط هنا</a>
+<div class="list">
+<a href="bayt.html">ملقن الشعر</a>
+<a href="shi3r.html">نفحات شعرية</a>
+<a href="shi3r.html">حكمة اليوم: بيت شعري جديد كل يوم</a>
 </div>
 </section>
 
@@ -402,4 +404,4 @@ if(cnt)$('news-sec').hidden=false;
 })();
 </script>
 </body>
-  </html>
+                                 </html>
