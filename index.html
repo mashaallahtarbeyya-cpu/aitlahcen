@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>موقع الأستاذ الحسن أيت لحسن</title>
-<meta name="description" content="موقع الأستاذ الحسن أيت لحسن: مستجدات التربية، دروس اللغة العربية، الأذكار، القرآن الكريم، الأدب، والمكتبة الدينية">
-  <link rel="canonical" href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">
+<meta name="description" content="موقع الأستاذ الحسن أيت لحسن: مستجدات التربية، دروس اللغة العربية، فضاء المتعلم، الأدب والشعر">
+<link rel="canonical" href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="موقع الأستاذ الحسن أيت لحسن">
-<meta property="og:description" content="دروس اللغة العربية، الأذكار، القرآن الكريم، الأدب والمكتبة الدينية">
+<meta property="og:description" content="دروس اللغة العربية، فضاء المتعلم، الأدب والشعر، وحوارات تربوية">
 <meta property="og:url" content="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">
 <meta property="og:image" content="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/logo.png.jpg">
 <meta name="twitter:card" content="summary">
@@ -53,6 +53,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 #menu summary::after{content:"▾";font-size:13px;color:#fcd34d;transition:transform .2s}
 #menu details[open]>summary::after{transform:rotate(180deg)}
 #menu a:hover,#menu summary:hover,#menu details[open]>summary{background:var(--g)}
+#menu a.rawda{color:#fcd34d;font-weight:700}
 #menu .dd{background:rgba(0,0,0,.18);padding-right:14px;font-size:14px}
 #menu .dd .dd{background:rgba(0,0,0,.2)}
 @media (min-width:900px){
@@ -77,22 +78,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .btn.gold{background:var(--gold);color:#111}
 .btn.light{background:#ecfdf5;color:var(--g2);border:1px solid #a7f3d0}
 .btn.block{display:block;text-align:center;margin-top:6px}
-.badge{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--g);background:#ecfdf5;border-radius:6px;padding:2px 12px}
-audio{width:100%;height:38px;margin:6px 0}
 #daily-content{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:2}
 #daily-date{font-size:13px;color:#8a5a00;border-top:1px solid #f3e3b8;padding-top:6px;margin-top:8px}
-.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:13px;line-height:1.5}
-.pt div{background:#ecfdf5;border-radius:6px;padding:3px}
-.pt b{font-size:15px;color:var(--g)}
-#next-prayer{margin-top:8px;background:#fde68a;font-weight:800;font-size:13px;padding:5px;border-radius:6px}
-.lib{display:block;text-align:right}
-.lib a{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:8px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-decoration:none;color:#1c2420}
-.lib a:last-child{border-bottom:0}
-.lib a:hover{background:#f3f8f5}
-.lib a::after{content:"‹";grid-column:2;grid-row:1/3;color:var(--g);font-size:22px;font-weight:800}
-.lib a b{font-size:15px;line-height:1.6}
-.lib a span{font-size:13px;color:#4b5563;line-height:1.5}
-.poem{background:var(--g2);color:#fff;text-align:center;padding:12px 14px;border-radius:8px}
+.rawda-card{background:linear-gradient(135deg,var(--g2),var(--g));border-radius:12px;color:#fff;text-align:center;padding:16px 14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,100,68,.25)}
+.rawda-card h2{font:400 26px/1.5 "Aref Ruqaa",serif;color:#fcd34d}
+.rawda-card p{font-size:14px;line-height:1.7;margin:2px 0 10px;color:#e6f4ec}
+.rawda-card a{display:inline-block;background:var(--gold);color:#111;font-weight:800;font-size:15px;padding:7px 26px;border-radius:30px;text-decoration:none}
+.rawda-card a:hover{background:#fbbf24}
+.poem{background:var(--g2);color:#fff;text-align:center;padding:12px 14px;border-radius:8px;margin-bottom:12px}
 .poem h2{font:400 22px/1.5 "Aref Ruqaa",serif;color:#fcd34d}
 .poem p{margin:2px 0 8px;font-size:14px;line-height:1.6}
 .poem a{display:inline-block;background:#c00000;color:#fff;padding:6px 20px;border-radius:40px;font-size:14px;font-weight:700;text-decoration:none}
@@ -137,7 +130,7 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 .news-grid b{display:block;font-size:16px;line-height:1.6;color:var(--g)}
 .news-grid span.nw-d{display:block;font-size:13px;line-height:1.6;color:#4b5563}
 .news-grid .nw-go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--g2)}
-  html,body{overflow-x:clip}
+html,body{overflow-x:clip}
 .page{grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.page{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 .page>*{min-width:0}
@@ -151,12 +144,13 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 <div class="brand">
 <img src="logo.png.jpg" alt="شعار الموقع">
 <h1>موقع الأستاذ الحسن أيت لحسن</h1>
-<p>تربية · لغة عربية · أذكار · قرآن · أدب</p>
+<p>تربية · لغة عربية · أدب · فضاء المتعلم</p>
 </div>
 <div class="navwrap">
 <div class="navbar"><button id="mb" aria-expanded="false" aria-controls="menu">☰ القائمة</button></div>
 <nav id="menu" aria-label="القائمة الرئيسية">
 <a href="index.html">الرئيسية</a>
+<a href="rawda.html" class="rawda">🕌 الروضة الإيمانية</a>
 <a href="khabar.html">مستجدات التربية</a>
 <a href="ssira-datya.html">نبذة عن الأستاذ</a>
 <details><summary>فضاء المتعلم</summary><div class="dd">
@@ -198,7 +192,7 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 
 <main class="page">
 
-<!-- ===== بطاقة حكاية علي: مقطع مشوّق يقود إلى الرواية كاملة ===== -->
+<!-- ===== بطاقة حكاية علي ===== -->
 <section class="ali-card full" aria-label="حكاية من رواية علي">
 <div class="ali-head">
 <span class="ali-title">علي .. الذي أراد أن تكون الأشياء سهلة</span>
@@ -221,48 +215,28 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 </section>
 
 <div>
-<section class="card">
-<h2>🌙 أذكار ونفحات</h2>
-<div class="in">
-<div class="row">
-  <a class="btn light" href="bayt.html">🌙 ملقن الشعر</a>
-<a class="btn light" href="shi3r.html">🌙 نفحات شعرية</a>
-<a class="btn gold" href="hisn.html">📿 حصن المسلم</a>
-<a class="btn" href="alba9yat.html">🤲 الباقيات الصالحات</a>
-</div>
-<a class="btn gold block" href="shi3r.html">🌙 حكمة اليوم: بيت شعري جديد كل يوم، اضغط هنا</a>
-<a class="btn block" href="alba9yat.html">📥 افتح تطبيق الباقيات الصالحات</a>
-</div>
-</section>
-<div style="display:flex;gap:8px;flex-wrap:wrap;max-width:640px;margin:auto;font-family:'Segoe UI',Tahoma,Arial,sans-serif" dir="rtl">
-
-  <!-- زر الأولى إعدادي - صغير -->
+<div style="display:flex;gap:8px;flex-wrap:wrap;max-width:640px;margin:0 auto 12px;font-family:'Segoe UI',Tahoma,Arial,sans-serif" dir="rtl">
   <a href="fard-mowahad.html" style="flex:1;min-width:200px;display:block;background:#14532d;color:#fff;padding:12px 10px;border-radius:12px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
     📝 الفرض الموحد - من رائحة الكتب إلى عوالم الكتابة
     <br><span style="font-size:12px;font-weight:400;opacity:.9">1AC - الأولى إعدادي - اضغط هنا لقراءة نص الانطلاق</span>
   </a>
-
-  <!-- زر الثانية إعدادي - صغير -->
   <a href="fard-mowahad2.html" style="flex:1;min-width:200px;display:block;background:#0f766e;color:#fff;padding:12px 10px;border-radius:12px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
     📚 الفرض الموحد - عاشق الكتب
     <br><span style="font-size:12px;font-weight:400;opacity:.9">2AC - الثانية إعدادي - اضغط هنا لقراءة نص الانطلاق</span>
   </a>
+</div>
 
-</div>
 <section class="card">
-<h2>📚 المكتبة الدينية - بالعلم نعلو</h2>
+<h2>🪶 الأدب والشعر</h2>
 <div class="in">
-<p style="margin-bottom:4px">13 كتابا، اقرأها داخل الموقع أو حمّلها مجانا</p>
-<div class="lib">
-<a class="a1" href="https://archive.org/download/noor-book.com-11_202611/" target="_blank" rel="noopener"><b>📥 تحميل الكتب واحدًا واحدًا</b><span>اختر الكتاب الذي تريد وحمّله</span></a>
-<a class="a2" href="https://archive.org/download/maktaba-waqfia/" target="_blank" rel="noopener"><b>📥 تحميل المكتبة كاملة PDF</b><span>زر واحد يحمّل لك كل المكتبة</span></a>
+<div class="row">
+<a class="btn light" href="bayt.html">🌙 ملقن الشعر</a>
+<a class="btn light" href="shi3r.html">🌙 نفحات شعرية</a>
 </div>
+<a class="btn gold block" href="shi3r.html">🌙 حكمة اليوم: بيت شعري جديد كل يوم، اضغط هنا</a>
 </div>
 </section>
-  
-<!-- ===== انضم مع قافلة المستغفرين - عدّاد الاستغفار ===== -->
-<div id="dhikr-slot"></div>
-  <script src="istighfar.js?v=2" defer></script>
+
 <section class="poem">
 <h2>✨ اخترت لك من أروع القصائد ✨</h2>
 <p>قصيدة ستبقى في قلبك... اضغط وشاهدها كاملة</p>
@@ -271,50 +245,15 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 </div>
 
 <aside>
+<section class="rawda-card">
+<h2>🕌 الروضة الإيمانية</h2>
+<p>قرآن وتلاوات وأذكار وأوقات الصلاة والمكتبة الدينية، كلها في صفحة واحدة</p>
+<a href="rawda.html">ادخل الروضة</a>
+</section>
+
 <section class="card">
 <h2>✨ اخترت لكم اليوم ✨</h2>
 <div class="in"><div id="daily-content"></div><div id="daily-date"></div></div>
-</section>
-
-<section class="card">
-<h2>📻 إذاعة الرقية الشرعية</h2>
-<div class="in">
-<p>استماع مباشر على مدار الساعة</p>
-<audio id="liveRadio" controls preload="none"><source src="https://qurango.net/radio/roqiah" type="audio/mpeg">متصفحك لا يدعم تشغيل الصوت.</audio>
-<span class="badge">🔴 بث حي مباشر</span>
-</div>
-</section>
-
-<section class="card">
-<h2>🎧 الختمة السريعة للقرآن الكريم</h2>
-<div class="in">
-<p>تلاوة مباركة مع حفظ مكان التوقف</p>
-<audio id="resumeAudio" controls preload="none"><source src="https://ahmed-deban.com/Quran1/95/ahmed-deban478892.mp3" type="audio/mpeg">متصفحك لا يدعم تشغيل الصوت.</audio>
-<span class="badge">📖 تلاوة عطرة</span>
-</div>
-</section>
- <section class="card">
-<h2>🎧  تلاوة مرئية بصوت الشيخ القزابري حفظه الله</h2>
-<div class="in">
-<p>تلاوة مباركة بصوت الشيخ</p>
-<div style="position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden">
-<iframe src="https://drive.google.com/file/d/10dcV2GGIBKp0WBQTJ7PQz-VdxIKYed1L/preview" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="تلاوة القزابري"></iframe>
-</div>
-<a class="btn light block" href="https://drive.google.com/file/d/10dcV2GGIBKp0WBQTJ7PQz-VdxIKYed1L/view" target="_blank" rel="noopener">فتح التلاوة في Drive</a>
-<span class="badge">📖 تلاوة عطرة</span>
-</div>
-</section>
-  <section class="card">
-<h2>🕌 أوقات الصلاة - تارودانت</h2>
-<div class="in">
-<div class="pt">
-<div>الفجر<br><b id="t-Fajr">--:--</b></div><div>الشروق<br><b id="t-Sunrise">--:--</b></div>
-<div>الظهر<br><b id="t-Dhuhr">--:--</b></div><div>العصر<br><b id="t-Asr">--:--</b></div>
-<div>المغرب<br><b id="t-Maghrib">--:--</b></div><div>العشاء<br><b id="t-Isha">--:--</b></div>
-</div>
-<div id="next-prayer" aria-live="polite">جاري التحميل...</div>
-<button class="btn block" id="remind" style="width:100%;border:none;cursor:pointer;font-family:inherit">🔔 فعّل التذكير بالصلاة</button>
-</div>
 </section>
 </aside>
 
@@ -328,7 +267,7 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 <label for="cm-text" style="font-size:14px;font-weight:700">تعليقك</label>
 <textarea id="cm-text" rows="3" maxlength="600" required placeholder="اكتب تعليقك هنا…" style="padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px"></textarea>
 <input id="cm-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none">
-  <button class="btn" id="cm-send" type="submit" style="border:none;cursor:pointer;font-family:inherit">أرسل التعليق</button>
+<button class="btn" id="cm-send" type="submit" style="border:none;cursor:pointer;font-family:inherit">أرسل التعليق</button>
 <div id="cm-msg" aria-live="polite" style="font-size:14px;min-height:22px"></div>
 <p style="font-size:12px;color:#6b7f74">لا نطلب اسمك ولا بريدك. يُراجَع كل تعليق قبل نشره.</p>
 </form>
@@ -337,7 +276,6 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 </section>
 <script>
 (function(){
-/* ضع هنا رابط تطبيق الويب الذي ينتهي بـ /exec بعد نشر السكريبت */
 var URL_='https://script.google.com/macros/s/AKfycbwc9mF2UPRWD6eKKj_sqmvfLS1Rh1dOFJvUwGxq73RBeXZROQQiwQ1JiZU-JDiNnc4/exec';
 var $=function(i){return document.getElementById(i)},msg=$('cm-msg'),list=$('cm-list'),btn=$('cm-send');
 function say(t,bad){msg.textContent=t;msg.style.color=bad?'#b45309':'#0a6444'}
@@ -367,8 +305,7 @@ $('cm-text').value='';say('شكرا لك ✅ وصل تعليقك وسيظهر ب
 })();
 </script>
 
-
-<div class="card full"><div class="in counter">زوار الروضة: <img src="https://komarev.com/ghpvc/?username=baqiyat-rawda&label=visits&color=065f46&style=flat&base=7698" alt="عداد الزوار" loading="lazy"></div></div>
+<div class="card full"><div class="in counter">زوار الموقع: <img src="https://komarev.com/ghpvc/?username=baqiyat-rawda&label=visits&color=065f46&style=flat&base=7698" alt="عداد الزوار" loading="lazy"></div></div>
 </main>
 
 <footer>
@@ -379,8 +316,8 @@ $('cm-text').value='';say('شكرا لك ✅ وصل تعليقك وسيظهر ب
 <a href="Rawabit.html">اتصل بنا</a>
 </nav>
 <p>موقع الأستاذ الحسن أيت لحسن &copy; 2026 - جميع الحقوق محفوظة للأستاذ</p>
+<p>أُنشئ الموقع بتاريخ 10 فبراير 2026</p>
 <p>صُمم وطُوّر خصيصاً لخدمة اللغة العربية</p>
-  <p>أُنشئ الموقع بتاريخ 10 فبراير 2026</p>
 </footer>
 
 <button class="top" aria-label="العودة إلى الأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -407,55 +344,39 @@ break;
 }
 $('dt').textContent=new Intl.DateTimeFormat('ar-MA-u-ca-gregory-nu-latn',{weekday:'long'}).format(d)+'، '+hij+new Intl.DateTimeFormat('ar-MA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d);
 }catch(e){}
-/* اخترت لكم اليوم */
+/* اخترت لكم اليوم: شعر وحكمة (الأدعية والآيات انتقلت إلى الروضة) */
 var W=[
-"«اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي.»",
 "من الشعر: «لا تحسبنَّ المجدَ تمراً أنتَ آكلُهُ ... لن تبلغَ المجدَ حتى تلعقَ الصَّبرا.»",
-"آية العزم: «وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ.»",
-"«ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.»",
 "من الحكم: «لسانُكَ حصانُكَ إن صُنتَهُ صانَكَ وإن خُنتَهُ خانَكَ.»",
 "من الشعر: «لقد أسمعتَ لو ناديتَ حيّاً ... ولكن لا حياةَ لمن تنادي، ولو ناراً نفختَ بها أضاءت ... ولكن أنتَ تنفخُ في رمادِ.»",
-"«اللهم آتِ نفسي تقواها وزكّها أنت خير من زكّاها، أنت وليّها ومولاها.»",
-"«لا حول ولا قوة إلا بالله، كنز من كنوز الجنة.»",
 "من الشعر الخالد: «ومن يجعلِ المعروفَ في غيرِ أهلهِ ... يكن حمدُهُ ذماً عليهِ ويندمِ.»",
-"آية النور: «اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ.»",
 "حكمة بليغة: «خير الكلام ما قلّ ودلّ ولم يطل فيُملّ.»",
 "من درر الشعر: «اصبرْ لكلِّ مصيبةٍ وتجلَّدِ ... واعلمْ بأنَّ المرءَ غيرُ مخلَّدِ.»",
-"«اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن.»",
-"آية السكينة: «هُوَ الَّذِي أَنزَلَ السَّكِينَةَ فِي قُلُوبِ الْمُؤْمِنِينَ لِيَزْدَادُوا إِيمَانًا مَّعَ إِيمَانِهِمْ.»",
 "من الحكم: «اللسان عاقلٌ إن وُظِّف في الخير، وسيفٌ إن أُطلق في الشر.»",
-"«ربِّ أوزعني أن أشكر نعمتك التي أنعمت عليَّ وعلى والديَّ وأن أعمل صالحاً ترضاه.»",
 "من الحكم: «بالعلم والأخلاق تُبنى الأوطان ... وتسمو النفوس وتعلو الأزمان.»",
-"حديث عظيم: «من سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة.» (رواه مسلم)",
 "أثر بليغ: «رُبَّ سكوتٍ أبلغُ من كلام، ورُبَّ كلمةٍ جلبت خيراً عظيماً.»",
-"آية التدبر: «أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا.»",
-"«ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً.»",
 "من درر الشعر: «وما نيلُ المطالبِ بالتمنِّي ... ولكنْ تُؤخذُ الدنيا غِلابا.» (أحمد شوقي)",
-"من الحكم: «إذا الإيمانُ ضاعَ فلا أمانَ ... ولا دنيا لمن لم يُحيِ دينا.»",
-"«اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً.»",
 "حكمة الخلود: «من أصلح سريرته أصلح الله علانيته.»",
-"روائع الأدب: «الكلمة الطيبة كالشجرة الطيبة أصلها ثابت وفرعها في السماء.»",
- "من درر المتنبي: «إذا غامرتَ في شرفٍ مرومِ ... فلا تقنعْ بما دونَ النجومِ.»",
- "«اللهم اقسم لنا من خشيتك ما يحول بيننا وبين معاصيك.»",
-"آية العلم: «وَقُل رَّبِّ زِدْنِي عِلْمًا.»",
-"«اللهم صلِّ وسلم على نبينا محمد وعلى آله وصحبه أجمعين.»",
+"من درر المتنبي: «إذا غامرتَ في شرفٍ مرومِ ... فلا تقنعْ بما دونَ النجومِ.»",
 "خاتمة الشهر: «دوام الإحسان يوجب المحبة، وحسن الخلق يرفع الدرجات.»"];
-$('daily-content').textContent=W[new Date().getDate()-1];
+var todayW=W[new Date().getDate()%W.length];
+$('daily-content').textContent=todayW;
 $('daily-date').textContent='📅 '+new Intl.DateTimeFormat('ar-MA-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
 /* ===== مستجدات الموقع =====
    لإضافة جديد: انسخ سطرا من الأسفل وعدّله، فيظهر في الشريط وفي بطاقات «جديد الموقع» معا.
    t = نص الشريط   u = الرابط   h = عنوان البطاقة   d = وصف قصير   until = آخر يوم للظهور (اختياري) مثل '2027-01-31'
    الجديد الأحدث يوضع أولا. */
 var NEWS=[
+{t:'🕌 جديد: «الروضة الإيمانية» صفحة خاصة بالقرآن والأذكار وأوقات الصلاة والمكتبة الدينية', u:'rawda.html', h:'الروضة الإيمانية', d:'القرآن والتلاوات والأذكار وأوقات الصلاة في صفحة واحدة.'},
 {t:'🌙 الجمعة 11 دجنبر فاتح رجب 1448.. بلّغنا الله رمضان، وكل عام وأنتم بخير', until:'2026-12-11'},
 {t:'📖 رواية جديدة: «علي .. الذي أراد أن تكون الأشياء سهلة» — اقرأ فصولها الخمسة', u:'ali-novel-complete.html', h:'رواية علي', d:'حكاية معلمٍ وشاعرٍ من مراكش، في خمسة فصول.'},
 {t:'💬 حوار تربوي جديد: «معنى المعجزة الخفية»', u:'mojiza.html', h:'معنى المعجزة الخفية', d:'حوار بين الأستاذ علي وملاك.'},
-{t:'✨ ومضة: ادعى الحداثة، أصبح في المؤخرة', u:'wamada-alhadatha.html', h:'ومضة', d:'ادعى الحداثة، أصبح في المؤخرة.'},];
+{t:'✨ ومضة: ادعى الحداثة، أصبح في المؤخرة', u:'wamada-alhadatha.html', h:'ومضة', d:'ادعى الحداثة، أصبح في المؤخرة.'}];
 function live(n){return !(n.until&&new Date()>new Date(n.until+'T23:59:59'))}
 /* الشريط المتحرك: فكرة اليوم + مستجدات */
 var tk=$('tk');
 var d0=document.createElement('span');
-d0.textContent=W[new Date().getDate()-1];
+d0.textContent=todayW;
 tk.appendChild(d0);
 NEWS.forEach(function(n){
 if(!live(n))return;
@@ -482,30 +403,6 @@ a.appendChild(g);a.appendChild(h);a.appendChild(s);a.appendChild(o);
 ng.appendChild(a);cnt++;
 });
 if(cnt)$('news-sec').hidden=false;
-/* أوقات الصلاة */
-var P=null,on=false,fired='',N={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
-function notify(t){try{if('Notification' in window&&Notification.permission==='granted'){new Notification(t);return}}catch(e){}alert(t)}
-function tick(){
-if(!P)return;
-var now=new Date(),nx=null,nt=null,k,p,x;
-for(k in N){p=P[k].slice(0,5).split(':');x=new Date();x.setHours(+p[0],+p[1],0,0);if(x>now){nx=k;nt=x;break}}
-if(!nx){p=P.Fajr.slice(0,5).split(':');nt=new Date();nt.setDate(nt.getDate()+1);nt.setHours(+p[0],+p[1],0,0);nx='Fajr'}
-var df=nt-now,h=Math.floor(df/3600000),mi=Math.floor(df%3600000/60000),s=Math.floor(df%60000/1000);
-$('next-prayer').textContent='القادمة: '+N[nx]+' بعد '+h+' س '+mi+' د '+s+' ث';
-if(on&&df<1500&&fired!==nx+nt.getDate()){fired=nx+nt.getDate();notify('🕌 حان وقت صلاة '+N[nx])}
-}
-fetch('https://api.aladhan.com/v1/timingsByCity?city=Taroudant&country=Morocco&method=21')
-.then(function(r){return r.json()})
-.then(function(j){P=j.data.timings;['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach(function(k){$('t-'+k).textContent=P[k].slice(0,5)});setInterval(tick,1000);tick()})
-.catch(function(){$('next-prayer').textContent='تعذّر تحميل المواقيت، حدّث الصفحة'});
-$('remind').onclick=function(){on=true;try{if('Notification' in window)Notification.requestPermission()}catch(e){}alert('✅ التذكير مفعّل - تارودانت (أبقِ الصفحة مفتوحة)')};
-/* الختمة: حفظ مكان التوقف */
-var a=$('resumeAudio'),key='quran_audio_position',last=0;
-try{
-a.addEventListener('loadedmetadata',function(){var v=parseFloat(localStorage.getItem(key));if(v>0&&v<a.duration)a.currentTime=v});
-a.addEventListener('timeupdate',function(){var s=Math.floor(a.currentTime);if(s!==last){last=s;localStorage.setItem(key,a.currentTime)}});
-a.addEventListener('ended',function(){localStorage.removeItem(key)});
-}catch(e){}
 })();
 </script>
 </body>
