@@ -6,14 +6,15 @@
 <title>بلاغات وزارة التربية الوطنية</title>
 <meta name="theme-color" content="#1a5c3a">
 <meta name="description" content="بلاغات وزارة التربية الوطنية 2026: مباراة ولوج سلك التأهيل نونبر 2026 وتأجيل الكفاءة المهنية لدجنبر 2026، مع التوصيف الرسمي و QCM للغة العربية.">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
+:root{--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
 *{box-sizing:border-box}
 body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.9}
-.bar{background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.bar{background:var(--g);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .bar b{font-size:13px}
 .bar div{display:flex;gap:6px;flex-wrap:wrap}
-.bar a{background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.bar a{background:#fff;color:var(--g);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
 .bar a.gold{background:#f59e0b;color:#111}
 header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:22px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
 header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
@@ -27,7 +28,7 @@ nav a:hover{background:var(--gold)}
 .tabs{display:flex;gap:10px;margin:5px 0 15px}
 .tab{flex:1;padding:12px 8px;border:2px solid var(--g);border-radius:14px;background:#fff;color:var(--g);font:bold 15px Tahoma,Arial,sans-serif;cursor:pointer;transition:.2s}
 .tab small{display:block;font-weight:normal;font-size:12px}
-.tab.active{background:linear-gradient(#2a7a50,#1a5c3a);color:#fff;border-color:var(--gold);box-shadow:0 4px 12px #0003}
+.tab.active{background:linear-gradient(var(--g2),var(--g));color:#fff;border-color:var(--gold);box-shadow:0 4px 12px #0003}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0001;border-top:5px solid var(--g);display:none}
 .card.warn{border-top-color:var(--gold)}
 .card.show{display:block}
@@ -47,7 +48,7 @@ th{background:var(--g);color:#fff}
 .btn.warn{background:var(--gold);border-color:var(--gold)}
 /* ===== الزرين داخل المقال ===== */
 .btn-inside{display:block;width:100%;padding:14px;border:0;border-radius:14px;font:bold 16px Tahoma,Arial,sans-serif;cursor:pointer;margin:12px 0;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.btn-inside.green{background:linear-gradient(#2a7a50,#1a5c3a);color:#fff}
+.btn-inside.green{background:linear-gradient(var(--g2),var(--g));color:#fff}
 .btn-inside.gold{background:linear-gradient(#f59e0b,#d97706);color:#fff}
 .btn-inside small{display:block;font-weight:normal;font-size:12px;opacity:.9}
 .footer{background:var(--g3);padding:10px;text-align:center;font-size:12px;color:#555}

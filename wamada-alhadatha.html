@@ -29,27 +29,28 @@
   "isPartOf": { "@type": "WebSite", "name": "موقع الأستاذ الحسن أيت لحسن", "url": "https://mashaallahtarbeyya-cpu.github.io/aitlahcen/" }
 }
 </script>
+<link rel="stylesheet" href="theme.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:19px/2.1 Tahoma,Arial,sans-serif;background:#e7f3ec;color:#1c2420;padding-bottom:20px}
-.top{background:#065f46;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.top{background:var(--g);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .top a,.top button,.btn{font:bold 15px Tahoma,Arial,sans-serif;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:3px 16px;text-decoration:none;background:none;cursor:pointer}
-header{background:#1a5c3a;color:#fff;text-align:center;padding:22px 12px;border-bottom:4px solid #e8a020}
+header{background:var(--g);color:#fff;text-align:center;padding:22px 12px;border-bottom:4px solid #e8a020}
 header .orn{color:#e8a020}
 header .sub{font-size:16px;opacity:.9}
 h1{font-size:26px;line-height:1.8}
 nav.sections{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
-nav.sections a{background:#2a7a50;color:#fff;text-decoration:none;border-radius:20px;padding:3px 16px;display:inline-block}
+nav.sections a{background:var(--g2);color:#fff;text-decoration:none;border-radius:20px;padding:3px 16px;display:inline-block}
 article,section.card{max-width:700px;width:calc(100% - 24px);margin:0 auto 18px}
-.card{background:#fff;border-top:5px solid #1a5c3a;border-radius:8px;padding:20px}
-.card .btn{background:#2a7a50;display:inline-block}
-h2{color:#1a5c3a;font-size:21px;margin-bottom:8px}
+.card{background:#fff;border-top:5px solid var(--g);border-radius:8px;padding:20px}
+.card .btn{background:var(--g2);display:inline-block}
+h2{color:var(--g);font-size:21px;margin-bottom:8px}
 #text{white-space:pre-line}
 .byline{color:#4b5f55;font-size:16px}
 #f input,#f textarea{display:block;width:100%;margin:10px 0;padding:8px;border:1px solid #cfe3d6;border-radius:8px;font:16px Tahoma,Arial,sans-serif}
 .note{font-size:14px;color:#5b6b64;line-height:1.8}
 .footer{max-width:700px;width:calc(100% - 24px);margin:0 auto;text-align:center;font-size:15px;color:#4b5f55}
-.footer a{color:#1a5c3a;font-weight:700}
+.footer a{color:var(--g);font-weight:700}
 </style>
 </head>
 <body>
@@ -94,7 +95,7 @@ h2{color:#1a5c3a;font-size:21px;margin-bottom:8px}
 <input id="nick" maxlength="30" placeholder="الاسم المستعار (اختياري)" aria-label="الاسم المستعار">
 <textarea id="txt" rows="4" maxlength="600" placeholder="اكتب تعليقك هنا" aria-label="نص التعليق"></textarea>
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<button type="submit" class="btn" id="send" style="background:#1a5c3a">أرسل التعليق</button>
+<button type="submit" class="btn" id="send" style="background:var(--g)">أرسل التعليق</button>
 <p class="note">لا تكتب بيانات شخصية (رقم هاتف، عنوان...). تظهر التعليقات بعد المراجعة.</p>
 <p id="msg" aria-live="polite"></p>
 </form>

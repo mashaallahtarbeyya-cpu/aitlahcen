@@ -26,44 +26,45 @@
   "description": "ملخص توصيف مباراة ولوج CRMEF تخصص اللغة العربية، مع الأوزان وخطة مراجعة وQCM تجريبي."
 }
 </script>
+<link rel="stylesheet" href="theme.css">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f8f5ef;color:#111;padding:14px;line-height:1.9}
 .wrap{max-width:900px;margin:auto}
-.top{text-align:center;background:linear-gradient(135deg,#14532d,#0f766e);color:#fff;padding:30px 16px;border-radius:22px}
+.top{text-align:center;background:linear-gradient(135deg,var(--g2),#0f766e);color:#fff;padding:30px 16px;border-radius:22px}
 .top h1{margin:0;font-size:26px;line-height:1.5}
 .top p{margin:10px 0 0;opacity:.95}
 .badge{display:inline-block;background:#facc15;color:#111;padding:7px 16px;border-radius:999px;font-weight:800;margin:6px 4px}
 .alert{background:#fff7ed;border:2px solid #fb923c;border-radius:14px;padding:12px;text-align:center;font-weight:800;margin:14px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0;position:sticky;top:0;z-index:10;padding:8px 0;background:linear-gradient(#f8f5ef 80%,rgba(248,245,239,0))}
-.tabs button{border:1px solid #14532d;background:#fff;color:#14532d;padding:11px 14px;border-radius:999px;cursor:pointer;font-weight:800;font-size:14px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.tabs button.active{background:#14532d;color:#fff}
+.tabs button{border:1px solid var(--g2);background:#fff;color:var(--g2);padding:11px 14px;border-radius:999px;cursor:pointer;font-weight:800;font-size:14px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tabs button.active{background:var(--g2);color:#fff}
 .card{display:none;background:#fff;border-radius:20px;padding:22px;box-shadow:0 5px 20px rgba(0,0,0,.07)}
 .card.active{display:block}
-h2{color:#14532d;margin:0 0 12px;font-size:21px;text-align:center;background:#f0fdf4;padding:12px;border-radius:14px}
+h2{color:var(--g2);margin:0 0 12px;font-size:21px;text-align:center;background:#f0fdf4;padding:12px;border-radius:14px}
 h3{color:#0f766e;margin:18px 0 6px}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin:10px 0}
 td,th{border:1px solid #ddd;padding:10px;vertical-align:top}
-th{background:#14532d;color:#fff;text-align:center}
+th{background:var(--g2);color:#fff;text-align:center}
 .note{background:#fefce8;border:1px solid #fde68a;border-radius:12px;padding:12px;margin:10px 0}
 .green{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:14px;margin:10px 0}
 .blue{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px;margin:10px 0}
 .pill{display:inline-block;background:#f0fdf4;border:1px solid #a7f3d0;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;margin:3px}
 .q{border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin:12px 0}
-.q b{color:#14532d}
+.q b{color:var(--g2)}
 .q button{display:block;width:100%;text-align:right;background:#f8fafc;border:1px solid #ddd;padding:10px 12px;border-radius:10px;margin:6px 0;cursor:pointer;font-family:inherit;font-size:15px}
 .q button.correct{background:#dcfce7;border-color:#22c55e;font-weight:800}
 .q button.wrong{background:#fee2e2;border-color:#ef4444}
 .q .exp{display:none;background:#fefce8;padding:10px;border-radius:10px;margin-top:8px}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:999px;background:#14532d;color:#fff;font-weight:800;font-family:inherit;cursor:pointer;margin-top:10px;font-size:15px}
-.btn.light{background:#fff;color:#14532d;border:1px solid #14532d}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:999px;background:var(--g2);color:#fff;font-weight:800;font-family:inherit;cursor:pointer;margin-top:10px;font-size:15px}
+.btn.light{background:#fff;color:var(--g2);border:1px solid var(--g2)}
 .share{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
 .share a,.share button{text-decoration:none;background:#fff;border:1px solid #ddd;padding:10px 16px;border-radius:999px;font-weight:800;color:#111;font-family:inherit;font-size:14px;cursor:pointer}
 .faq{border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0}
 .footer{text-align:center;color:#777;font-size:13px;margin-top:14px}
-.footer a{color:#14532d;font-weight:700}
+.footer a{color:var(--g2);font-weight:700}
 @media print{.tabs,.btn,.share{display:none!important}.card{display:block!important;box-shadow:none;page-break-inside:avoid}}
 </style>
 </head>

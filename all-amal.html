@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مُؤنِس - مساعدك في رحلة الشفاء</title>
 <meta name="theme-color" content="#1a5c3a">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--g:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
+:root{--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
 *{box-sizing:border-box}
 body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.9}
-.bar{background:#065f46;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.bar{background:var(--g);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .bar b{font-size:13px}
 .bar div{display:flex;gap:6px;flex-wrap:wrap}
-.bar a{background:#fff;color:#065f46;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.bar a{background:#fff;color:var(--g);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
 .bar a.gold{background:#f59e0b;color:#111}
 header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:20px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
 header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
@@ -38,8 +39,8 @@ main{max-width:820px;margin:auto;padding:15px 15px 60px}
 .quote.y{border-right-color:var(--gold)}
 .verse{background:var(--g3);border-radius:14px;padding:16px;text-align:center;font-size:24px;font-weight:bold;margin-top:10px;font-family:'Amiri',Tahoma,serif}
 .verse small{display:block;font-size:13px;font-weight:normal;margin-top:4px;color:#555}
-.banner{background:linear-gradient(#2a7a50,#1a5c3a);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:14px;text-align:center;font-weight:bold;margin-top:14px}
-.btn{display:block;width:100%;background:linear-gradient(#2a7a50,#1a5c3a);color:#fff;border:2px solid var(--gold);padding:11px;border-radius:12px;font:bold 15px Tahoma,Arial,sans-serif;cursor:pointer;margin-top:12px}
+.banner{background:linear-gradient(var(--g2),var(--g));color:#fff;border:2px solid var(--gold);border-radius:14px;padding:14px;text-align:center;font-weight:bold;margin-top:14px}
+.btn{display:block;width:100%;background:linear-gradient(var(--g2),var(--g));color:#fff;border:2px solid var(--gold);padding:11px;border-radius:12px;font:bold 15px Tahoma,Arial,sans-serif;cursor:pointer;margin-top:12px}
 .btn.inline{display:inline-block;width:auto;padding:10px 24px}
 .btn.gold{background:var(--gold);border-color:var(--gold)}
 .btn.red{background:#be123c;border-color:#be123c}
@@ -357,11 +358,11 @@ renderAsks();
 header{background:#fff}.bar,.card{box-shadow:none}
 .card{border-radius:6px;border-inline:1px solid #cfe3d6;border-bottom:1px solid #cfe3d6}
 .bar a,.navBtn,.btn,.dhikr button,.warn{border-radius:4px}
-.bar a.gold,.navBtn:hover,.navBtn.active,.btn.gold{background:#f3e3a0;color:#0f3d2e}
+.bar a.gold,.navBtn:hover,.navBtn.active,.btn.gold{background:#f3e3a0;color:var(--g2)}
 .grid{display:block}
 .box,.box.y,.box.b,.box.r,.box.v,.box.s,.dhikr,.entry,.checks label{background:#fff;border:0;border-bottom:1px solid #cfe3d6;border-radius:0}
-.quote,.quote.y{background:#fff;border-right-color:#1a5c3a;border-radius:0}
-.verse{border-radius:6px}.banner,.btn{background:#1a5c3a;border:0}.btn.gold{background:#f3e3a0}
+.quote,.quote.y{background:#fff;border-right-color:var(--g);border-radius:0}
+.verse{border-radius:6px}.banner,.btn{background:var(--g);border:0}.btn.gold{background:#f3e3a0}
 </style>
 </body>
 </html>
