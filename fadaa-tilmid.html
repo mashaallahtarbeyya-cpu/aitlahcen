@@ -76,35 +76,45 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
  .wrap{max-width:100%;padding:0}
  .cert{box-shadow:none}
 }
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:6px 4px 4px}
+.hub a{display:block;background:var(--g3);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:#1c2420;transition:transform .15s,box-shadow .15s}
+.hub a:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(10,100,68,.15)}
+.hub b{display:block;color:var(--g);font-size:16px;line-height:1.6}
+.hub span{display:block;font-size:13px;color:#4b5563;line-height:1.6}
 </style>
 </head>
 <body>
 
-<div class="bar no-print">
-  <b>🤲 حصن المسلم</b>
-  <div>
-    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">🏠 الأصلي</a>
-    <a class="gold" href="https://mashaallahtarbeyya-cpu.github.io/bank-almaaloma/">🌿 البنك</a>
-  </div>
-</div>
-
 <header class="no-print">
-  <h1>✨ موقع الأستاذ الحسن أيت لحسن ✨</h1>
-  <p>منبر العطاء التربوي، رحاب الأدب الرفيع، وفضاء اللغة العربية الأصيلة</p>
+  <h1>🎓 فضاء التلميذ</h1>
+  <p>دروسك ومراجعتك وشعرك واختباراتك في مكان واحد</p>
 </header>
 
-<nav class="no-print">
-  <a href="index.html">🏠 الرئيسية</a>
-  <a href="about-us.html">👤 نبذة عن الأستاذ</a>
-  <a href="hisn.html">🤲 حصن المسلم</a>
-  <a class="on" href="fadaa-tilmid.html">🎓 فضاء التلميذ</a>
-  <a href="adawatostad.html">🛠️ أدوات الأستاذ</a>
-</nav>
+<div id="site-nav" data-menu="student" class="no-print"></div>
+<script src="nav.js"></script>
 
 <div class="wrap">
 
-  <!-- زر فضاء القراءة -->
-  <p class="no-print" style="text-align:center;margin-bottom:14px"><a class="btn" href="qiraa.html">📚 بطاقة القراءة</a></p>
+  <!-- بوابات الفضاء -->
+  <div id="hub" class="card no-print">
+    <h2 style="border:0;text-align:center">📖 بوابات الفضاء</h2>
+    <div class="hub">
+      <a href="Alajromya.html"><b>📖 درس ما الكلام؟</b><span>الدرس الأول من الآجرومية</span></a>
+      <a href="attamtil.html"><b>🔁 خانة المراجعة</b><span>هكذا بدأت المسرح</span></a>
+      <a href="qiraa.html"><b>📚 بطاقة القراءة</b><span>سجّل ما قرأت</span></a>
+      <a href="bayt.html"><b>✒️ ملقن الشعر</b><span>بيتان كل يوم واختبر حفظك</span></a>
+      <a href="shi3r.html"><b>📜 أبيات الإلبيري</b><span>بيت جديد كل يوم مع الشرح</span></a>
+      <a href="chaira-alrad.html"><b>🎤 ألا تسمعين؟</b><span>قصيدة شاعر الغد</span></a>
+    </div>
+  </div>
+
+  <div id="fard" class="card no-print">
+    <h2 style="border:0;text-align:center">📝 نصوص الانطلاق للفرض الموحد</h2>
+    <div class="hub">
+      <a href="fard-mowahad.html"><b>الأولى إعدادي (1AC)</b><span>من رائحة الكتب إلى عوالم الكتابة</span></a>
+      <a href="fard-mowahad2.html"><b>الثانية إعدادي (2AC)</b><span>عاشق الكتب</span></a>
+    </div>
+  </div>
 
   <!-- مراجعة الدرس -->
   <div class="card review no-print">

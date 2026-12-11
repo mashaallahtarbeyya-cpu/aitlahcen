@@ -45,29 +45,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .brand img{width:84px;height:84px;border-radius:50%;border:3px solid var(--g);object-fit:cover}
 .brand h1{font:400 42px/1.5 "Aref Ruqaa",serif;color:var(--g)}
 .brand p{color:var(--muted2);font-size:15px}
-.navwrap{position:sticky;top:0;z-index:50}
-.navbar{background:var(--g);padding:10px 14px}
-.navbar button{background:transparent;color:var(--gold);border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:5px 16px;font:inherit;font-size:17px;cursor:pointer}
-#menu{display:none;background:var(--g2);max-height:75vh;overflow:auto;font-size:15px}
-#menu.open{display:block}
-#menu a,#menu summary{display:block;color:#fff;text-decoration:none;padding:7px 14px;line-height:1.6;border-top:1px solid rgba(255,255,255,.1);cursor:pointer}
-#menu summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
-#menu summary::-webkit-details-marker{display:none}
-#menu summary::after{content:"▾";font-size:13px;color:var(--gold2);transition:transform .2s}
-#menu details[open]>summary::after{transform:rotate(180deg)}
-#menu a:hover,#menu summary:hover,#menu details[open]>summary{background:var(--g)}
-#menu .dd{background:rgba(0,0,0,.18);padding-right:14px;font-size:14px}
-#menu .dd .dd{background:rgba(0,0,0,.2)}
-@media (min-width:900px){
-.navbar{display:none}
-#menu{display:flex;flex-wrap:wrap;justify-content:center;background:var(--g);max-height:none;overflow:visible}
-#menu a,#menu summary{border-top:0;padding:9px 16px}
-#menu>details{position:relative}
-#menu>details>summary{justify-content:flex-start}
-#menu>details>.dd{position:absolute;top:100%;right:0;min-width:240px;padding-right:0;background:var(--g2);box-shadow:0 8px 18px rgba(0,0,0,.25);border-radius:0 0 8px 8px;z-index:70}
-#menu>details>.dd a,#menu>details>.dd summary{border-top:1px solid rgba(255,255,255,.1)}
-#menu .dd .dd{padding-right:14px}
-}
 .page{max-width:1100px;margin:auto;padding:16px 12px 90px;display:grid;gap:16px;grid-template-columns:1fr}
 @media (min-width:900px){.page{grid-template-columns:2fr 1fr;align-items:start}.full{grid-column:1/-1}}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin-bottom:12px}
@@ -147,44 +124,8 @@ html,body{overflow-x:clip}
 <h1>موقع الأستاذ الحسن أيت لحسن</h1>
 <p>تربية · لغة عربية · أدب · فضاء المتعلم</p>
 </div>
-<div class="navwrap">
-<div class="navbar"><button id="mb" aria-expanded="false" aria-controls="menu">☰ القائمة</button></div>
-<nav id="menu" aria-label="القائمة الرئيسية">
-<a href="index.html">الرئيسية</a>
-<a href="rawda.html">نفحات إيمانية</a>
-<a href="khabar.html">مستجدات التربية</a>
-<a href="ssira-datya.html">نبذة عن الأستاذ</a>
-<details><summary>فضاء المتعلم</summary><div class="dd">
-<a href="fadaa-tilmid.html">الصفحة الرئيسية لفضاء المتعلم</a>
-<details><summary>الدعم والمراجعة</summary><div class="dd">
-<a href="attamtil.html">أنشطة دعم المتعلمين</a>
-<details><summary>الدروس</summary><div class="dd">
-<a href="attamtil.html">هكذا بدأت المسرح</a>
-</div></details>
-</div></details>
-</div></details>
-<details><summary>فضاء التربية</summary><div class="dd">
-<a href="Alajromya.html">الآجرومية</a>
-<a href="https://mashaallahtarbeyya-cpu.github.io/Maktab-lostad/">مكتب الأستاذ</a>
-<a href="mozzakira.html">المفكرة الآلية التقنية</a>
-<a href="all-amal.html">إلى المريض النفسي</a>
-</div></details>
-<details><summary>مختارات الأستاذ</summary><div class="dd">
-<a href="favorites-v2.html">مختارات الأستاذ</a>
-<a href="mojiza.html">حوارات تربوية</a>
-</div></details>
-<a href="mofajaa.html">مفاجأة</a>
-<a href="massrahya-alyatima.html">مسرحيات</a>
-<details><summary>الدروس والتخطيط</summary><div class="dd">
-<a href="arryada.html">الدروس</a>
-<a href="attawzi3-assanawi.html">التوزيع السنوي</a>
-<a href="almaana.html">اعمل بالمعنى</a>
-<a href="taqyim-riyada.html">مستجدات اللغة العربية ومعايير التنقيط</a>
-<a href="adawatostad.html">خريطة القسم</a>
-</div></details>
-<a href="Rawabit.html">اتصل بنا</a>
-</nav>
-</div>
+<div id="site-nav" data-menu="site"></div>
+<script src="nav.js"></script>
 <div class="ticker" role="region" aria-label="فكرة اليوم والمستجدات">
 <span class="tk-label">✨ اليوم</span>
 <div class="tk-view"><div class="tk-track" id="tk"></div></div>
@@ -216,23 +157,15 @@ html,body{overflow-x:clip}
 </section>
 
 <div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;max-width:640px;margin:0 auto 12px;font-family:'Segoe UI',Tahoma,Arial,sans-serif" dir="rtl">
-  <a href="fard-mowahad.html" style="flex:1;min-width:200px;display:block;background:var(--g);color:#fff;padding:12px 10px;border-radius:6px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
-    📝 الفرض الموحد - من رائحة الكتب إلى عوالم الكتابة
-    <br><span style="font-size:12px;font-weight:400;opacity:.9">1AC - الأولى إعدادي - اضغط هنا لقراءة نص الانطلاق</span>
-  </a>
-  <a href="fard-mowahad2.html" style="flex:1;min-width:200px;display:block;background:var(--g2);color:#fff;padding:12px 10px;border-radius:6px;text-decoration:none;text-align:center;font-weight:800;font-size:15px;line-height:1.6">
-    📚 الفرض الموحد - عاشق الكتب
-    <br><span style="font-size:12px;font-weight:400;opacity:.9">2AC - الثانية إعدادي - اضغط هنا لقراءة نص الانطلاق</span>
-  </a>
-</div>
-
 <section class="card">
-<h2>🪶 الأدب والشعر</h2>
+<h2>📋 للأساتذة والتربويين</h2>
 <div class="list">
-<a href="bayt.html">ملقن الشعر</a>
-<a href="shi3r.html">نفحات شعرية</a>
-<a href="shi3r.html">حكمة اليوم: بيت شعري جديد كل يوم</a>
+<a href="khabar.html">بلاغات وزارة التربية الوطنية</a>
+<a href="taqyim-riyada.html">مستجدات اللغة العربية ومعايير التنقيط</a>
+<a href="attawzi3-assanawi.html">التوزيع السنوي لحصص اللغة العربية</a>
+<a href="arryada.html">عدة اللغة العربية</a>
+<a href="almaana.html">بوابات المعنى للأساتذة</a>
+<a href="adawatostad.html">خريطة القسم</a>
 </div>
 </section>
 
@@ -244,6 +177,14 @@ html,body{overflow-x:clip}
 </div>
 
 <aside>
+<section class="card">
+<h2>🎓 فضاء التلميذ</h2>
+<div class="in">
+<p>دروس ومراجعة وبطاقة القراءة والشعر والفرض الموحد واختبار تفاعلي بشهادة تقدير</p>
+<a class="btn block" href="fadaa-tilmid.html">ادخل الفضاء</a>
+</div>
+</section>
+
 <section class="card">
 <h2>نفحات إيمانية</h2>
 <div class="in">
@@ -326,11 +267,6 @@ $('cm-text').value='';say('شكرا لك ✅ وصل تعليقك وسيظهر ب
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-/* القائمة */
-var m=$('menu'),b=$('mb');
-b.onclick=function(){b.setAttribute('aria-expanded',m.classList.toggle('open'))};
-m.addEventListener('toggle',function(e){var t=e.target;if(t.open&&t.parentNode===m){[].forEach.call(m.children,function(c){if(c!==t&&c.tagName==='DETAILS')c.open=false})}},true);
-document.addEventListener('click',function(e){if(window.innerWidth>=900&&!m.contains(e.target)){[].forEach.call(m.querySelectorAll('details'),function(d){d.open=false})}});
 /* التاريخ */
 try{
 var d=new Date();
