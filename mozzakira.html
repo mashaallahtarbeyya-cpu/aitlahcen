@@ -4,141 +4,273 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مذكرة الهموم والأغراض والأهداف - صدقة جارية</title>
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="theme.css">
 <style>
-:root{--bg:#f4f8f5;--card:#fff;--ink:#222;--mute:#6b6b6b;--acc:var(--g);--accink:#fff;--done:#e7f3ec;--warn:#b3402a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a19;--card:#1f2523;--ink:#ecece6;--mute:#9aa39f;--line:#333c39;--acc:#4fb79d;--accink:#0d1a16;--done:#1d3a31;--warn:#e47a63;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#161a19;--card:#1f2523;--ink:#ecece6;--mute:#9aa39f;--line:#333c39;--acc:#4fb79d;--accink:#0d1a16;--done:#1d3a31;--warn:#e47a63;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--g:#1a5c3a;--g2:#2a7a50;--soft:#e7f3ec;--gold:#e8a020;--bar:#065f46;--ink:#1f2a24;--mute:#5f6f66;--line:#cfe0d5;--warn:#b3402a;--bg:#f4f8f5}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-#net{margin:-8px 0 12px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
-main{max-width:860px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:8px 0 4px;color:var(--acc)}
-.sub{color:var(--mute);margin:0 0 16px;font-size:.95rem}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:14px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;line-height:1.75;padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* الشريط العلوي المنسدل */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.topbar .ttl{color:#fff;font-size:.95rem;font-weight:700}
+.dd{position:relative}
+.dd>button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 18px}
+.dd>button:hover,.dd.open>button{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.dd-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:220px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.22);padding:6px 0}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:9px 18px;color:var(--g);text-decoration:none;font-size:.95rem}
+.dd-menu a:hover{background:var(--soft)}
+.dd-menu hr{border:0;border-top:1px solid var(--line);margin:5px 0}
+.dd-menu small{display:block;padding:2px 18px;color:var(--mute);font-size:.75rem}
+
+/* الترويسة */
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;text-align:center;padding:22px 14px 18px;border-bottom:4px solid var(--gold)}
+header .orn{color:var(--gold);letter-spacing:10px;font-size:1.1rem}
+header h1{margin:4px 0 6px;font-size:1.5rem}
+header p{margin:0;font-size:.95rem;opacity:.92}
+
+main{max-width:900px;margin:0 auto;padding:16px}
+.notice{background:#fff8e8;border:1px solid var(--gold);border-radius:10px;padding:9px 12px;font-size:.88rem;color:#6b4a07;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--g);border-radius:12px;padding:14px;margin-bottom:16px;box-shadow:0 1px 4px rgba(26,92,58,.08)}
+.card h2{margin:0 0 10px;font-size:1.1rem;color:var(--g)}
+.card h2::before{content:"❖ ";color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:2px}
-select,input[type=text],textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
-button.p{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+select,input[type=text],input[type=search],input[type=date],textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fbfdfc;color:var(--ink);font:inherit}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0}
+button{font:inherit;cursor:pointer;border-radius:99px;border:1px solid var(--g);background:#fff;color:var(--g);padding:7px 16px}
+button:hover{background:var(--soft)}
+button.p{background:var(--g);color:#fff;font-weight:700}
+button.p:hover{background:var(--g2)}
+button.gold{background:var(--gold);border-color:var(--gold);color:#1a1a1a;font-weight:700}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .sp{flex:1}
 .stats{color:var(--mute);font-size:.9rem}
-.wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-th{font-size:.85rem;color:var(--mute);font-weight:600}
-tr.done td{background:var(--done)}
-tr.done .note{text-decoration:line-through;opacity:.7}
-.tag{display:inline-block;padding:1px 10px;border-radius:99px;border:1px solid var(--line);font-size:.85rem}
-.del{color:var(--warn);border-color:transparent;background:none}
-.empty{text-align:center;color:var(--mute);padding:20px}
 #other{display:none;margin-top:6px}
+
+/* الحصيلة */
+.prog{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g2),var(--gold));transition:width .4s}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:.88rem}
+.chip b{color:var(--g)}
+.chip.late{background:#fdecea;border-color:#e9b3aa}.chip.late b{color:var(--warn)}
+
+/* الجدول */
+.wrap{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{font-size:.85rem;color:#fff;background:var(--g2);font-weight:600}
+th:first-child{border-radius:0 8px 0 0}th:last-child{border-radius:8px 0 0 0}
+tr.done td{background:var(--soft)}
+tr.done .note,tr.done .itm{text-decoration:line-through;opacity:.65}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;border:1px solid var(--g2);color:var(--g);font-size:.85rem;background:#fff}
+.pri2{background:var(--gold);border-color:var(--gold);color:#1a1a1a;font-weight:700}
+.pri1{background:var(--soft)}
+.late{color:var(--warn);font-weight:700}
+.del{color:var(--warn);border-color:transparent;background:none;padding:4px 8px}
+.edt{border-color:transparent;background:none;padding:4px 8px}
+.empty{text-align:center;color:var(--mute);padding:22px}
 .ex td{color:var(--mute);font-style:italic;opacity:.75}
+.back{display:block;width:max-content;margin:6px auto 24px;color:#fff;background:var(--g);text-decoration:none;padding:8px 22px;border-radius:99px;font-weight:700}
+.back:hover{background:var(--gold);color:#1a1a1a}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 10px 20px}
 #pd:empty{display:none}
 @media screen{#pd{display:none}}
-@media print{:root:root:root{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#888;--done:#e8e8e8;color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}main{max-width:none;padding:0}section.card:first-of-type,.bar button,.bar select,.bar label,.noprint{display:none!important}.card{border:0;padding:0}.sub{color:#333}table{min-width:0}.wrap{overflow:visible}td button{border:0;background:none;color:#000;padding:0}tr{break-inside:avoid}}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff}
+.topbar,#add,#statcard,.bar button,.bar select,.bar label,.bar input,.noprint,.back,.notice,footer{display:none!important}
+header{background:#fff;color:#000;border-bottom:2px solid #000}
+.card{border:0;box-shadow:none;padding:0}
+table{min-width:0}.wrap{overflow:visible}
+th{background:#ddd;color:#000}
+tr{break-inside:avoid}
+#pd{display:block}
+}
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="dd" id="dd">
+    <button type="button" id="ddb" aria-haspopup="true" aria-expanded="false">☰ القائمة</button>
+    <div class="dd-menu" id="ddm" role="menu">
+      <a href="index.html" role="menuitem">← العودة</a>
+      <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/" role="menuitem">الأصلي</a>
+      <a href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/" role="menuitem">البنك</a>
+      <a href="khizana.html" role="menuitem">الخزانة</a>
+      <hr><small>في هذه الصفحة</small>
+      <a href="#statcard" role="menuitem">📊 الحصيلة</a>
+      <a href="#add" role="menuitem">➕ إضافة</a>
+      <a href="#list" role="menuitem">📋 القائمة</a>
+    </div>
+  </div>
+  <span class="ttl">❖ المذكرة</span>
+</div>
+
+<header>
+  <div class="orn">❖ ❖ ❖</div>
+  <h1>مذكرة الهموم والأغراض والأهداف</h1>
+  <p>صدقة جارية - سجّل ما يشغلك من خير، واربطه بما تحتاج إليه، ثم تتبّع إنجازه.</p>
+  <p id="pd"></p>
+</header>
+
+
+
 <main>
-<h1>مذكرة الهموم والأغراض والأهداف</h1>
-<p class="sub">صدقة جارية - سجّل ما يشغلك من خير، واربطه بما تحتاج إليه، ثم تتبّع إنجازه.</p>
-<p class="sub">هذه المذكرة لا تحفظ أسرارا، هي للمهام العامة النافعة فقط. لا تكتب فيها أرقاما بنكية ولا وثائق ولا أمورا خاصة.</p>
-<p class="sub" id="pd"></p>
-<p class="stats" id="net"></p>
+<p class="notice">هذه المذكرة لا تحفظ أسرارا، هي للمهام العامة النافعة فقط. لا تكتب فيها أرقاما بنكية ولا وثائق ولا أمورا خاصة.</p>
 
-<section class="card">
-<div class="grid">
-<div><label for="type">نوع الهم</label>
-<select id="type"><option>روحي</option><option>نفسي</option><option>اجتماعي</option><option>صحي</option><option>مادي</option><option>مهني</option><option>أسري</option><option>منزلي</option><option>إداري</option><option>شخصي</option><option>أخرى</option></select></div>
-<div><label for="item">ما هو الشيء؟</label>
-<select id="item"><option>مسجد</option><option>سفر</option><option>سوق</option><option>طبيب</option><option>زيارة قريب</option><option>صيدلية</option><option>بنك</option><option>إدارة</option><option>مكالمة هاتفية</option><option>صيانة</option><option>تجارة</option><option>طباعة</option><option value="__other">أخرى…</option></select>
-<input type="text" id="other" placeholder="اكتب الشيء"></div>
-<div><label for="status">الحالة</label>
-<select id="status"><option value="0">لم يتم</option><option value="1">تم</option></select></div>
-</div>
-<div style="margin-top:10px"><label for="note">تفاصيل (اختياري)</label>
-<textarea id="note" rows="2" placeholder="مثال: موعد الأسبوع القادم"></textarea></div>
-<div class="bar"><button class="p" id="save">حفظ</button><button id="clear">تفريغ الحقول</button></div>
+<section class="card" id="statcard">
+  <h2>الحصيلة</h2>
+  <div class="prog" aria-label="نسبة الإنجاز"><i id="pbar"></i></div>
+  <div class="chips">
+    <span class="chip">المنجز: <b id="sDone">0</b> من <b id="sAll">0</b></span>
+    <span class="chip">عاجل لم يتم: <b id="sUrg">0</b></span>
+    <span class="chip late">متأخر عن موعده: <b id="sLate">0</b></span>
+  </div>
+  <p class="stats" id="net" style="margin:10px 0 0"></p>
 </section>
 
-<section class="card">
-<div class="bar" style="margin-top:0">
-<label for="filter" style="margin:0">عرض:</label>
-<select id="filter" style="width:auto"><option value="all">الكل</option><option value="0">لم يتم</option><option value="1">تم</option></select>
-<span class="stats" id="stats"></span><span class="sp"></span>
-<button id="prt" title="طباعة">🖨️ طباعة</button><button id="exp">تصدير نسخة</button><button id="imp">استيراد نسخة</button><button id="wipe">مسح الكل</button>
-<input type="file" id="file" accept=".json" hidden>
-</div>
-<div class="wrap" style="margin-top:10px">
-<table><thead><tr><th>النوع</th><th>الشيء</th><th>التفاصيل</th><th>الحالة</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table>
-</div>
+<section class="card" id="add">
+  <h2 id="formTitle">إضافة هم أو غرض</h2>
+  <div class="grid">
+    <div><label for="type">نوع الهم</label>
+    <select id="type"><option>روحي</option><option>نفسي</option><option>اجتماعي</option><option>صحي</option><option>مادي</option><option>مهني</option><option>أسري</option><option>منزلي</option><option>إداري</option><option>شخصي</option><option>أخرى</option></select></div>
+    <div><label for="item">ما هو الشيء؟</label>
+    <select id="item"><option>مسجد</option><option>سفر</option><option>سوق</option><option>طبيب</option><option>زيارة قريب</option><option>صيدلية</option><option>بنك</option><option>إدارة</option><option>مكالمة هاتفية</option><option>صيانة</option><option>تجارة</option><option>طباعة</option><option value="__other">أخرى…</option></select>
+    <input type="text" id="other" placeholder="اكتب الشيء"></div>
+    <div><label for="pri">الأولوية</label>
+    <select id="pri"><option value="0">عادي</option><option value="1">مهم</option><option value="2">عاجل</option></select></div>
+    <div><label for="due">الموعد (اختياري)</label>
+    <input type="date" id="due"></div>
+    <div><label for="status">الحالة</label>
+    <select id="status"><option value="0">لم يتم</option><option value="1">تم</option></select></div>
+  </div>
+  <div style="margin-top:10px"><label for="note">تفاصيل (اختياري)</label>
+  <textarea id="note" rows="2" placeholder="مثال: موعد الأسبوع القادم"></textarea></div>
+  <div class="bar"><button class="p" id="save">حفظ</button><button id="clear">تفريغ الحقول</button><button id="cancel" hidden>إلغاء التعديل</button></div>
 </section>
+
+<section class="card" id="list">
+  <h2>القائمة</h2>
+  <div class="bar" style="margin-top:0">
+    <label for="filter" style="margin:0">عرض:</label>
+    <select id="filter" style="width:auto"><option value="all">الكل</option><option value="0">لم يتم</option><option value="1">تم</option></select>
+    <label for="sort" style="margin:0">ترتيب:</label>
+    <select id="sort" style="width:auto"><option value="new">الأحدث</option><option value="pri">الأولوية</option><option value="due">الموعد</option></select>
+    <input type="search" id="q" placeholder="🔍 بحث في القائمة" style="width:auto;flex:1;min-width:140px">
+  </div>
+  <div class="bar">
+    <span class="stats" id="stats"></span><span class="sp"></span>
+    <button id="prt" title="طباعة">🖨️ طباعة</button><button id="exp">تصدير نسخة</button><button id="imp">استيراد نسخة</button><button id="wipe">مسح الكل</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </div>
+  <div class="wrap">
+    <table><thead><tr><th>النوع</th><th>الشيء</th><th>التفاصيل</th><th>الأولوية</th><th>الموعد</th><th>الحالة</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</section>
+
+<a class="back" href="index.html">← العودة إلى الصفحة الرئيسية</a>
+<footer>❖ بياناتك محفوظة في جهازك فقط، فاحرص على «تصدير نسخة» بين حين وآخر ❖</footer>
 </main>
-  <a class="back" href="index.html">← العودة إلى الصفحة الرئيسية</a>
+
 <script>
 (function(){
-var KEY="mozakkira-sadaqa-v1",data=[];
+var KEY="mozakkira-sadaqa-v1",data=[],editId=null;
+var PRN=["عادي","مهم","عاجل"];
 function load(){try{var r=localStorage.getItem(KEY);data=r?JSON.parse(r):[]}catch(e){data=[]}if(!Array.isArray(data))data=[]}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
 var item=$("item"),other=$("other");
 item.addEventListener("change",function(){other.style.display=item.value==="__other"?"block":"none"});
-function reset(){$("note").value="";other.value="";$("status").value="0"}
-$("clear").onclick=reset;
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function reset(){$("note").value="";other.value="";other.style.display="none";item.selectedIndex=0;$("status").value="0";$("pri").value="0";$("due").value="";editId=null;$("formTitle").textContent="إضافة هم أو غرض";$("cancel").hidden=true}
+$("clear").onclick=reset;$("cancel").onclick=reset;
 $("save").onclick=function(){
-var it=item.value==="__other"?other.value.trim():item.value;
-if(!it){other.focus();return}
-data.unshift({id:Date.now(),type:$("type").value,item:it,note:$("note").value.trim(),done:$("status").value==="1"});
-store();reset();render();
+  var it=item.value==="__other"?other.value.trim():item.value;
+  if(!it){other.style.display="block";other.focus();return}
+  var rec={type:$("type").value,item:it,note:$("note").value.trim(),done:$("status").value==="1",pri:+$("pri").value,due:$("due").value};
+  if(editId){data.forEach(function(d){if(d.id===editId){d.type=rec.type;d.item=rec.item;d.note=rec.note;d.done=rec.done;d.pri=rec.pri;d.due=rec.due}})}
+  else{rec.id=Date.now();data.unshift(rec)}
+  store();reset();render();
 };
-$("filter").onchange=render;
+function startEdit(d){
+  editId=d.id;$("type").value=d.type;
+  var found=false;for(var i=0;i<item.options.length;i++){if(item.options[i].value===d.item){item.selectedIndex=i;found=true}}
+  if(!found){item.value="__other";other.style.display="block";other.value=d.item}else{other.style.display="none";other.value=""}
+  $("note").value=d.note||"";$("pri").value=String(d.pri||0);$("due").value=d.due||"";$("status").value=d.done?"1":"0";
+  $("formTitle").textContent="تعديل العنصر";$("cancel").hidden=false;
+  $("add").scrollIntoView();
+}
+$("filter").onchange=render;$("sort").onchange=render;$("q").oninput=render;
 function td(tr,txt){var c=document.createElement("td");if(txt!=null)c.textContent=txt;tr.appendChild(c);return c}
+function late(d){return !d.done&&d.due&&d.due<today()}
 function render(){
-var f=$("filter").value,body=$("rows");body.textContent="";
-var list=data.filter(function(d){return f==="all"||(f==="1")===d.done});
-var n=data.filter(function(d){return d.done}).length;
-$("stats").textContent="المنجز: "+n+" من "+data.length;
-if(!list.length){
-if(!data.length){
-var ex=document.createElement("tr");ex.className="ex";
-var ec=td(ex);var es=document.createElement("span");es.className="tag";es.textContent="روحي";ec.appendChild(es);
-td(ex,"مسجد");td(ex,"قراءة حزب من القرآن");td(ex,"لم يتم");td(ex,"مثال").className="noprint";
-body.appendChild(ex);return}
-var r=document.createElement("tr"),c=td(r,"لا توجد عناصر في هذا العرض");c.colSpan=5;c.className="empty";body.appendChild(r);return}
-list.forEach(function(d){
-var tr=document.createElement("tr");if(d.done)tr.className="done";
-var c=td(tr);var s=document.createElement("span");s.className="tag";s.textContent=d.type;c.appendChild(s);
-td(tr,d.item);var nc=td(tr,d.note);nc.className="note";
-var sc=td(tr),b=document.createElement("button");b.textContent=d.done?"✓ تم":"لم يتم";if(d.done)b.className="p";
-b.onclick=function(){d.done=!d.done;store();render()};sc.appendChild(b);
-var dc=td(tr);dc.className="noprint";var x=document.createElement("button");x.className="del";x.textContent="حذف";
-x.onclick=function(){if(confirm("حذف هذا العنصر؟")){data=data.filter(function(e){return e.id!==d.id});store();render()}};dc.appendChild(x);
-body.appendChild(tr);
-});
+  var f=$("filter").value,s=$("sort").value,q=$("q").value.trim(),body=$("rows");body.textContent="";
+  var list=data.filter(function(d){
+    if(!(f==="all"||(f==="1")===d.done))return false;
+    if(q&&(d.item+" "+(d.note||"")+" "+d.type).indexOf(q)<0)return false;
+    return true;
+  });
+  if(s==="pri")list.sort(function(a,b){return (b.pri||0)-(a.pri||0)});
+  if(s==="due")list.sort(function(a,b){if(!a.due&&!b.due)return 0;if(!a.due)return 1;if(!b.due)return -1;return a.due<b.due?-1:a.due>b.due?1:0});
+  var n=data.filter(function(d){return d.done}).length;
+  var urg=data.filter(function(d){return !d.done&&d.pri===2}).length;
+  var lt=data.filter(late).length;
+  $("stats").textContent="المنجز: "+n+" من "+data.length;
+  $("sDone").textContent=n;$("sAll").textContent=data.length;$("sUrg").textContent=urg;$("sLate").textContent=lt;
+  $("pbar").style.width=(data.length?Math.round(n*100/data.length):0)+"%";
+  if(!list.length){
+    if(!data.length){
+      var ex=document.createElement("tr");ex.className="ex";
+      var ec=td(ex);var es=document.createElement("span");es.className="tag";es.textContent="روحي";ec.appendChild(es);
+      td(ex,"مسجد");td(ex,"قراءة حزب من القرآن");td(ex,"مهم");td(ex,"—");td(ex,"لم يتم");td(ex,"مثال").className="noprint";
+      body.appendChild(ex);return}
+    var r=document.createElement("tr"),c=td(r,"لا توجد عناصر في هذا العرض");c.colSpan=7;c.className="empty";body.appendChild(r);return}
+  list.forEach(function(d){
+    var tr=document.createElement("tr");if(d.done)tr.className="done";
+    var c=td(tr);var t=document.createElement("span");t.className="tag";t.textContent=d.type;c.appendChild(t);
+    td(tr,d.item).className="itm";
+    td(tr,d.note).className="note";
+    var pc=td(tr),p=document.createElement("span"),pv=d.pri||0;p.className="tag pri"+pv;p.textContent=PRN[pv];pc.appendChild(p);
+    var dc2=td(tr,d.due?new Date(d.due+"T00:00:00").toLocaleDateString("ar-MA"):"—");if(late(d)){dc2.className="late";dc2.textContent+=" (متأخر)"}
+    var sc=td(tr),b=document.createElement("button");b.textContent=d.done?"✓ تم":"لم يتم";if(d.done)b.className="p";
+    b.onclick=function(){d.done=!d.done;store();render()};sc.appendChild(b);
+    var ac=td(tr);ac.className="noprint";
+    var e=document.createElement("button");e.className="edt";e.textContent="تعديل";e.onclick=function(){startEdit(d)};ac.appendChild(e);
+    var x=document.createElement("button");x.className="del";x.textContent="حذف";
+    x.onclick=function(){if(confirm("حذف هذا العنصر؟")){data=data.filter(function(z){return z.id!==d.id});store();render()}};ac.appendChild(x);
+    body.appendChild(tr);
+  });
 }
 $("prt").onclick=function(){$("pd").textContent=new Date().toLocaleDateString("ar-MA");try{window.print()}catch(e){}};
 $("exp").onclick=function(){
-var u=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
-var a=document.createElement("a");a.href=u;a.download="mozakkira.json";document.body.appendChild(a);a.click();a.remove();
+  var u=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));
+  var a=document.createElement("a");a.href=u;a.download="mozakkira.json";document.body.appendChild(a);a.click();a.remove();
 };
 $("imp").onclick=function(){$("file").click()};
 $("file").onchange=function(e){
-var fl=e.target.files[0];if(!fl)return;var rd=new FileReader();
-rd.onload=function(){try{var j=JSON.parse(rd.result);if(Array.isArray(j)){data=j;store();render()}}catch(x){alert("ملف غير صالح")}};
-rd.readAsText(fl);e.target.value="";
+  var fl=e.target.files[0];if(!fl)return;var rd=new FileReader();
+  rd.onload=function(){try{var j=JSON.parse(rd.result);if(Array.isArray(j)){data=j;store();render()}}catch(x){alert("ملف غير صالح")}};
+  rd.readAsText(fl);e.target.value="";
 };
 $("wipe").onclick=function(){
-if(data.length&&confirm("مسح كل العناصر من هذا الجهاز؟ يُنصح بتصدير نسخة قبل ذلك.")){data=[];store();render()}
+  if(data.length&&confirm("مسح كل العناصر من هذا الجهاز؟ يُنصح بتصدير نسخة قبل ذلك.")){data=[];store();render()}
 };
 function net(){$("net").textContent=navigator.onLine?"● متصل: الصفحة تعمل أيضًا دون إنترنت بعد تحميلها":"● بدون إنترنت: بياناتك محفوظة في جهازك"}
 window.addEventListener("online",net);window.addEventListener("offline",net);net();
 load();render();
+})();
+</script>
+<script>
+(function(){
+var dd=document.getElementById("dd"),btn=document.getElementById("ddb");
+function set(o){dd.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)}
+btn.onclick=function(e){e.stopPropagation();set(!dd.classList.contains("open"))};
+document.addEventListener("click",function(e){if(!dd.contains(e.target))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+document.getElementById("ddm").addEventListener("click",function(){set(false)});
 })();
 </script>
 </body>
