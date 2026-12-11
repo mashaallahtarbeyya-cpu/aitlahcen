@@ -77,10 +77,6 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700}
 html,body{overflow-x:clip}
 
 /* ===== مشغّل سورة البقرة ===== */
-.bq-ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
-.bq-ctl button{padding:4px 12px;border-radius:6px;border:1px solid #a7f3d0;background:#ecfdf5;color:var(--g2);font:700 14px/1.6 inherit;font-family:inherit;cursor:pointer}
-.bq-ctl button[aria-pressed="true"]{background:var(--g);color:#fff;border-color:var(--g)}
-#bq-msg{font-size:13px;min-height:20px;color:#b45309}
 </style>
 </head>
 <body>
@@ -103,36 +99,15 @@ html,body{overflow-x:clip}
 <main class="page">
 
 <div>
-<!-- ===== سورة البقرة: ضع ملف الصوت باسم albaqara.mp3 بجانب هذه الصفحة ===== -->
+<!-- ===== سورة البقرة من Google Drive ===== -->
 <section class="card" id="quran">
 <h2>📖 سورة البقرة بصوت الشيخ القزابري</h2>
 <div class="in">
-<p>استماع بلا فيديو: خفيف على الهاتف، مع حفظ مكان التوقف</p>
-<audio id="bq" controls preload="none" src="albaqara.mp3">متصفحك لا يدعم تشغيل الصوت.</audio>
-<div class="bq-ctl" role="group" aria-label="التحكم في السرعة">
-<button type="button" data-r="0.75" aria-pressed="false">0.75×</button>
-<button type="button" data-r="1" aria-pressed="true">1×</button>
-<button type="button" data-r="1.25" aria-pressed="false">1.25×</button>
-<button type="button" data-r="1.5" aria-pressed="false">1.5×</button>
-</div>
-<div class="bq-ctl">
-<button type="button" id="bq-back">⏪ 10 ثوان</button>
-<button type="button" id="bq-fwd">10 ثوان ⏩</button>
-<button type="button" id="bq-loop" aria-pressed="false">🔁 تكرار</button>
-</div>
-<div id="bq-msg" aria-live="polite"></div>
-<span class="badge">📖 تلاوة عطرة</span>
-</div>
-</section>
-
-<section class="card">
-<h2>🎧 تلاوة صوتية بصوت الشيخ القزابري حفظه الله</h2>
-<div class="in">
 <p>تلاوة مباركة بصوت الشيخ</p>
 <div style="position:relative;width:100%;max-width:380px;margin:0 auto;height:200px;background:#000;border-radius:6px;overflow:hidden">
-<iframe src="https://drive.google.com/file/d/1GaiAdOBVFe0xTgksQtgMPK-1_QYJPg-t/preview" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="تلاوة القزابري"></iframe>
+<iframe src="https://drive.google.com/file/d/1GaiAdOBVFe0xTgksQtgMPK-1_QYJPg-t/preview" sandbox="allow-scripts allow-same-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="تلاوة القزابري"></iframe>
 </div>
-<a class="btn light block" href="https://drive.google.com/file/d/1GaiAdOBVFe0xTgksQtgMPK-1_QYJPg-t/view" target="_blank" rel="noopener">فتح التلاوة في Drive</a>
+<span class="badge">📖 تلاوة عطرة</span>
 </div>
 </section>
 
@@ -285,21 +260,7 @@ a.addEventListener('ended',function(){localStorage.removeItem(key)});
 }
 resume($('resumeAudio'),'quran_audio_position');
 
-/* مشغّل سورة البقرة */
-var bq=$('bq'),bm=$('bq-msg');
-resume(bq,'baqara_position');
-bq.addEventListener('error',function(){bm.textContent='لم يُرفع ملف الصوت بعد (albaqara.mp3). ارفعه بجانب هذه الصفحة فيعمل المشغّل.'});
-bq.addEventListener('play',function(){bm.textContent=''});
-[].forEach.call(document.querySelectorAll('[data-r]'),function(b){
-b.onclick=function(){
-bq.playbackRate=parseFloat(b.getAttribute('data-r'));
-[].forEach.call(document.querySelectorAll('[data-r]'),function(x){x.setAttribute('aria-pressed',x===b)});
-};
-});
-$('bq-back').onclick=function(){bq.currentTime=Math.max(0,bq.currentTime-10)};
-$('bq-fwd').onclick=function(){bq.currentTime=Math.min(bq.duration||1e9,bq.currentTime+10)};
-$('bq-loop').onclick=function(){bq.loop=!bq.loop;this.setAttribute('aria-pressed',bq.loop)};
 })();
 </script>
 </body>
-  </html>
+</html>
