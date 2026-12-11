@@ -1,224 +1,139 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>دليل التقييم والمراقبة المستمرة بإعداديات الريادة - موقع الأستاذ الحسن أيت لحسن</title>
-  <link rel="icon" type="image/png" href="logo.png.jpg">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبذة عن الأستاذ | موقع الأستاذ الحسن أيت لحسن</title>
+<meta name="theme-color" content="#1a5c3a">
+<link rel="stylesheet" href="theme.css">
 <style>
-    html { font-size: 19px !important; }
-    body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; }
-  </style>
+:root{--g3:#e7f3ec;--gold:#e8a020;--bg:#f4f8f5}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:#222;line-height:1.9}
+.bar{background:var(--g);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.bar b{font-size:13px}
+.bar div{display:flex;gap:6px;flex-wrap:wrap}
+.bar a{background:#fff;color:var(--g);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.bar a.gold{background:#f59e0b;color:#111}
+header{background:linear-gradient(135deg,#fff 60%,var(--g3));padding:22px 15px;text-align:center;border-bottom:4px solid var(--g);position:relative}
+header::before,header::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--g);opacity:.25;font-size:40px}
+header::before{right:5%} header::after{left:5%}
+header h1{margin:0;color:var(--g);font-size:26px}
+nav{background:var(--g);padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+nav a{color:#fff;text-decoration:none;background:var(--g2);padding:7px 14px;border-radius:20px;font-size:14px}
+nav a:hover{background:var(--gold)}
+nav a.on{background:var(--gold);font-weight:bold}
+.wrap{max-width:1000px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:15px;box-shadow:0 2px 8px #0001;border-top:4px solid var(--g)}
+.card h2{color:var(--g);margin:0 0 10px;padding-bottom:8px;border-bottom:2px dashed #cfe3d6;font-size:21px}
+.card ul{padding-right:20px;margin:0}
+.card li{margin-bottom:8px}
+.center{text-align:center}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:5px 16px;border-radius:20px;font-weight:bold;font-size:14px}
+.intro{font-size:17px;text-align:justify;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:15px}
+.grid2 .card{margin-bottom:0}
+.gap{height:15px}
+.quote{background:var(--g3);border-right:5px solid var(--g);border-radius:12px;padding:20px;margin-bottom:15px;font-size:17px;line-height:2}
+.quote strong{color:var(--g)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--g3);color:var(--g);border:2px solid var(--g);text-decoration:none;padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold}
+.links a:hover{background:var(--g);color:#fff}
+@media(max-width:600px){header::before,header::after{display:none}header h1{font-size:21px}}
+</style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col justify-between">
-<!-- أزرار العودة - ضعه بعد <body> مباشرة -->
-<div style="position:fixed;top:0;right:0;left:0;z-index:100;background:var(--g);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.2)">
-  <b style="font-size:13px">🤲 حصن المسلم</b>
-  <div style="display:flex;gap:6px">
-    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/" style="background:#fff;color:var(--g);text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🏠 الأصلي</a>
-    <a href="https://mashaallahtarbeyya-cpu.github.io/bank-almaaloma/" style="background:#f59e0b;color:#111;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900">🌿 البنك</a>
+<body>
+
+<div class="bar">
+  <b>🤲 حصن المسلم</b>
+  <div>
+    <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">🏠 الأصلي</a>
+    <a class="gold" href="https://mashaallahtarbeyya-cpu.github.io/bank-almaaloma/">🌿 البنك</a>
   </div>
 </div>
-  <!-- زر العودة إلى الأعلى -->
-  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});"
-          class="fixed bottom-6 left-6 bg-emerald-700 hover:bg-emerald-800 text-white p-3 rounded-full shadow-lg transition-all duration-300 z-50 text-lg"
-          title="العودة إلى الأعلى">
-    ↑
-  </button>
 
-  <!-- ترويسة المقال -->
-  <header class="max-w-4xl mx-auto w-full px-4 pt-6">
-    <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-700 text-white rounded-2xl shadow-md p-6 md:p-8 text-center">
-      <span class="inline-block bg-amber-400/20 text-amber-200 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        📚 مستجدات تربوية وتقييمية
-      </span>
-      <h1 class="text-xl md:text-2xl font-extrabold leading-snug mb-2">
-        دليل التقييم والمراقبة المستمرة بإعداديات الريادة: مستجدات اللغة العربية ومعايير التنقيط
-      </h1>
-      <p class="text-xs md:text-sm text-emerald-100">
-        قراءة منظمة لمذكرة التقييم بإعداديات الريادة وفق خارطة الطريق 2022–2026
-      </p>
+<header>
+  <h1>موقع الأستاذ الحسن أيت لحسن (ابن ربيعة)</h1>
+</header>
+
+<nav>
+  <a href="index.html">🏠 الرئيسية</a>
+  <a class="on" href="about-us.html">👤 نبذة عن الأستاذ</a>
+  <a href="hisn.html">🤲 حصن المسلم</a>
+  <a href="fadaa-tilmid.html">🎓 فضاء التلميذ</a>
+  <a href="adawatostad.html">🛠️ أدوات الأستاذ</a>
+</nav>
+
+<div class="wrap">
+
+  <div class="card center">
+    <h2>السيرة الذاتية</h2>
+    <span class="badge">أستاذ اللغة العربية للتعليم الثانوي | كاتب وشاعر ومدون</span>
+    <p class="intro" style="margin-top:14px">
+      أستاذ اللغة العربية للتعليم الثانوي، وُلد بقلب الأطلس الكبير (دوار إِرْثْمْ) عام 1992. مربٍّ لُقب بين طلابه بـ <strong>«أستاذ ما شاء الله»</strong>؛ جمع بين أصالة النشأة القروية ورصانة التكوين الأكاديمي، ليصنع من محنه منارات لطلابه.
+    </p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>🎓 المسار الدراسي والتميز</h2>
+      <ul>
+        <li><strong>البدايات:</strong> انطلقت رحلته من «إرثم»، ثم «ثكموث» حيث عاش طفولةً ملؤها النجابة والارتباط بالأرض، مع حضور لافت في الكتاتيب القرآنية.</li>
+        <li><strong>البكالوريا:</strong> ثانوية سيدي وسيدي التأهيلية بتارودانت (2012).</li>
+        <li><strong>التعليم العالي:</strong> الإجازة في الدراسات العربية من جامعة ابن زهر بأكادير (2016).</li>
+        <li><strong>التكوين المهني:</strong> تخرج أستاذاً للتعليم الثانوي بشقيه سنة 2017 بعد تدريب بمدرسة الترجي الخصوصية.</li>
+      </ul>
     </div>
-  </header>
 
-  <!-- متن المقال -->
-  <main class="max-w-4xl mx-auto w-full px-4 py-8">
-    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-8 leading-relaxed">
-
-      <!-- مقدمة -->
-      <section class="space-y-3 text-slate-700 text-base">
-        <p>
-          في سياق تنزيل مشاريع <strong>خارطة الطريق 2022–2026</strong> من أجل مدرسة عمومية ذات جودة، ولاسيما البرنامج المندمج الثالث المتعلق بـ <strong>«إعداديات الريادة»</strong>، أصدرت وزارة التربية الوطنية والتعليم الأولي والرياضة مذكرة تأطيرية شاملة ترسي هندسة جديدة للتقييم التربوي بالسلك الإعدادي.
-        </p>
-        <p>
-          تهدف هذه الرؤية إلى تجاوز منطق الاقتصار على النقطة العددية الصماء نحو تتبع دقيق وشامل لمدى تحقق أهداف التعلم الأساس، وتنمية الكفايات والمهارات العرضانية والنفسية الاجتماعية لدى المتعلمات والمتعلمين.
-        </p>
-      </section>
-
-      <!-- أولاً -->
-      <section class="space-y-4">
-        <h2 class="text-lg md:text-xl font-extrabold text-emerald-900 border-r-4 border-emerald-600 pr-3">
-          أولاً: فلسفة التقييم بإعداديات الريادة (النظام مزدوج الأبعاد)
-        </h2>
-        <p class="text-slate-700 text-base">
-          يقوم التقييم التربوي بإعداديات الريادة في المواد المعنية بالتدريس الصريح على الدمج بين بعدين متكاملين:
-        </p>
-
-        <div class="space-y-4">
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
-            <h3 class="font-bold text-slate-800 text-base">1. البعد النوعي (مستويات التحكم):</h3>
-            <ul class="list-disc pr-5 space-y-1.5 text-sm md:text-base text-slate-700">
-              <li>تُحدَّد أهداف التعلم لكل مستوى ولكل مادة دراسية داخل <strong>«دفتر التعلمات»</strong> مع ترميز كل هدف تعلمي.</li>
-              <li>يُقاس مستوى تحكم كل متعلم في كل هدف مستهدف عبر ثلاث عتبات واضحة: <strong>(متحكم – في طور التحكم – غير متحكم)</strong>، وذلك خلال <strong>خمس (5) محطات تقييمية</strong> على مدار السنة الدراسية.</li>
-              <li>تُعتبر حصص تصحيح الفروض محطات أساسية للمعالجة والدعم الفوري، ويمكن خلالها إشراك المتعلمين (في ثنائيات) في تعبئة دفتر التعلمات الورقي تحت إشراف الأستاذ.</li>
-            </ul>
-          </div>
-
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
-            <h3 class="font-bold text-slate-800 text-base">2. البعد العددي (النقطة العددية على 20):</h3>
-            <ul class="list-disc pr-5 space-y-1.5 text-sm md:text-base text-slate-700">
-              <li>تُمنح نقطة عددية من أصل 20 تُعتمد في حساب المعدل العام لكل أسدوس بناءً على فروض المراقبة المستمرة، والأنشطة المندمجة، والامتحانات الموحدة.</li>
-              <li><strong>تثمين الأنشطة الموازية:</strong> يُعتمد تتبع المهارات العرضانية عبر ثلاث محطات سنوية، وتُترجم مستويات التحكم فيها آلياً في منظومة «مسار» إلى <strong>نقطة تثمين تتراوح بين 0 و 1 نقطة</strong> تُضاف مباشرة إلى المعدل العام للمراقبة المستمرة.</li>
-            </ul>
-          </div>
-        </div>
-
-        <blockquote class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-xl text-sm md:text-base text-slate-800">
-          <strong>ملاحظة بيداغوجية هامة:</strong> رغم الاختلاف في منهجية التقييم والجدولة الزمنية للمواد المعنية بالتدريس الصريح، فإن إعداديات الريادة وإعداديات غير الريادة تقدم نفس المحتويات البيداغوجية وتتوخى تحقيق نفس ملامح التخرج عند نهاية السلك الإعدادي.
-        </blockquote>
-      </section>
-
-      <!-- ثانياً -->
-      <section class="space-y-5">
-        <h2 class="text-lg md:text-xl font-extrabold text-emerald-900 border-r-4 border-emerald-600 pr-3">
-          ثانياً: مستجدات تقييم مادة اللغة العربية بالسلك الإعدادي
-        </h2>
-        <p class="text-slate-700 text-base">
-          تخضع مادة اللغة العربية في إعداديات الريادة (المستويات الثلاثة: الأولى، الثانية، والثالثة إعدادي) لهندسة تقييمية تجمع بين التقييم الكتابي والشفهي والتفاعلي وفق توزيع دقيق للأوزان:
-        </p>
-
-        <div class="space-y-2">
-          <h3 class="font-bold text-slate-800 text-base">1. الفروض المحروسة (65% من النقطة النهائية)</h3>
-          <ul class="list-disc pr-5 space-y-1.5 text-sm md:text-base text-slate-700">
-            <li><strong>العدد والمدة:</strong> فرضان محروسان في كل أسدوس، مدة إنجاز كل فرض <strong>ساعة واحدة</strong>.</li>
-            <li><strong>مكونات الفرض:</strong> نص مرفوق بأسئلة <strong>فهم المقروء الصريح والضمني</strong>، و<strong>الوظائف اللغوية</strong>، و<strong>وضعية للتعبير الكتابي</strong>.</li>
-            <li><strong>المرونة الديداكتيكية:</strong> يمكن للأستاذ اعتماد النماذج المقترحة مركزياً أو تكييفها شريطة احترام توصيف الفرض وعرض النموذج المعدل على المفتش المواكب للمصادقة عليه قبل التمرير.</li>
-          </ul>
-        </div>
-
-        <div class="space-y-3">
-          <h3 class="font-bold text-slate-800 text-base">2. الأنشطة المندمجة (35% من النقطة النهائية)</h3>
-          <p class="text-sm md:text-base text-slate-700">
-            تُوزع نقطة الأنشطة المندمجة بالتساوي <strong>(25% لكل مكون)</strong> على أربعة مكونات رئيسة، يُقيَّم كل مكون منها <strong>مرتين في كل أسدوس</strong> ويحتفظ الأستاذ بالنقطتين لحساب النقطة الإجمالية (على 20):
-          </p>
-
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-right text-sm border-collapse">
-              <thead class="bg-emerald-800 text-white">
-                <tr>
-                  <th class="p-3 font-bold">مكون النشاط المندمج</th>
-                  <th class="p-3 font-bold text-center">عدد التقييمات في الأسدوس</th>
-                  <th class="p-3 font-bold">طريقة وزمن الإنجاز</th>
-                  <th class="p-3 font-bold text-center">الوزن داخل الأنشطة المندمجة</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 text-slate-700">
-                <tr class="hover:bg-slate-50">
-                  <td class="p-3 font-bold">القراءة بطلاقة</td>
-                  <td class="p-3 text-center">2</td>
-                  <td class="p-3">بتدبير من الأستاذ طيلة الأسدوس وفق شبكة تقييم القراءة التلفظية</td>
-                  <td class="p-3 text-center font-bold text-emerald-800">25%</td>
-                </tr>
-                <tr class="hover:bg-slate-50">
-                  <td class="p-3 font-bold">التحدث بطلاقة</td>
-                  <td class="p-3 text-center">2</td>
-                  <td class="p-3">بتدبير من الأستاذ طيلة الأسدوس وفق شبكة تقييم التواصل الشفهي</td>
-                  <td class="p-3 text-center font-bold text-emerald-800">25%</td>
-                </tr>
-                <tr class="hover:bg-slate-50">
-                  <td class="p-3 font-bold">فهم المسموع</td>
-                  <td class="p-3 text-center">2</td>
-                  <td class="p-3">من 20 إلى 30 دقيقة (إسماع السند ثم إنجاز الأسئلة كتابياً)</td>
-                  <td class="p-3 text-center font-bold text-emerald-800">25%</td>
-                </tr>
-                <tr class="hover:bg-slate-50">
-                  <td class="p-3 font-bold">المشاركة التفاعلية</td>
-                  <td class="p-3 text-center">2</td>
-                  <td class="p-3">تتبع مستمر طيلة الأسدوس وفق 4 معايير محددة</td>
-                  <td class="p-3 text-center font-bold text-emerald-800">25%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ثالثاً -->
-      <section class="space-y-3">
-        <h2 class="text-lg md:text-xl font-extrabold text-emerald-900 border-r-4 border-emerald-600 pr-3">
-          ثالثاً: شبكة معايير تنقيط المشاركة التفاعلية في اللغة العربية
-        </h2>
-        <p class="text-sm md:text-base text-slate-700">
-          تُحتسب نقطة المشاركة التفاعلية في مادتي اللغة العربية والفرنسية من أصل <strong>5 نقاط</strong> (تُمثل 25% من الأنشطة المندمجة)، موزعة بالتساوي على أربعة معايير سلوكية وبيداغوجية:
-        </p>
-        <ol class="list-decimal pr-5 space-y-1.5 text-sm md:text-base text-slate-700">
-          <li><strong>احترام ميثاق القسم:</strong> من 0 إلى <strong>1,25 نقطة</strong>.</li>
-          <li><strong>المشاركة خلال الممارسة الموجهة:</strong> من 0 إلى <strong>1,25 نقطة</strong>.</li>
-          <li><strong>اعتناء المتعلم بدفتره واستثمار الأدوات الديداكتيكية</strong> (حصيلة الدرس، البطائق المتنوعة...): من 0 إلى <strong>1,25 نقطة</strong>.</li>
-          <li><strong>إنجاز تمارين الممارسة المستقلة والتمارين المنزلية:</strong> من 0 إلى <strong>1,25 نقطة</strong>.</li>
-        </ol>
-      </section>
-
-      <!-- رابعاً -->
-      <section class="space-y-3">
-        <h2 class="text-lg md:text-xl font-extrabold text-emerald-900 border-r-4 border-emerald-600 pr-3">
-          رابعاً: الامتحان الموحد المحلي للسنة الثالثة إعدادي
-        </h2>
-        <p class="text-sm md:text-base text-slate-700">
-          يُجرى الامتحان الموحد المحلي في جميع المواد لتلاميذ السنة الثالثة إعدادي بإعداديات الريادة مع <strong>تكييف امتحاني مادتي اللغة العربية واللغة الفرنسية</strong> ليتلاءما مع خصوصيات التدريس الصريح، وذلك استناداً إلى إطار مرجعي ونماذج استئناسية تُوجَّه للأكاديميات الجهوية لإنتاج امتحانات محلية متجانسة تضمن تكافؤ الفرص.
-        </p>
-      </section>
-
-      <!-- خاتمة -->
-      <section class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
-        <h3 class="font-bold text-emerald-900 text-base">خاتمة وتوصية للممارسة الصفية</h3>
-        <p class="text-sm md:text-base text-slate-700">
-          إن نجاح هذا النموذج التقييمي رهين باستثمار نتائجه في <strong>التشخيص والمعالجة الفورية</strong> داخل القسم؛ فكل رمز في «دفتر التعلمات» هو مؤشر يوجه الأستاذ نحو الفئة التي تحتاج إلى دعم وتثبيت قبل الانتقال إلى تعلمات لاحقة، مما يجعل التقييم جسراً حقيقياً لتجويد التعلمات لا مجرد إجراء إداري.
-        </p>
-      </section>
-
-      <!-- أزرار التنقل -->
-      <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 justify-between items-center">
-        <a href="index.html" class="inline-block bg-slate-700 hover:bg-slate-800 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition">
-          ← العودة إلى الصفحة الرئيسية
-        </a>
-        <a href="https://drive.google.com/file/d/1emiqixzRIW-d3JV7gTdMIPujeX8metby/view?usp=sharing" target="_blank" rel="noopener noreferrer"
-           class="inline-block bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition">
-          📄 الاطلاع على المذكرة الأصلية (PDF)
-        </a>
-      </div>
-
-    </article>
-  </main>
-
-  <!-- تذييل الصفحة -->
-  <footer class="bg-slate-900 text-slate-300 py-6 mt-8 text-center text-xs w-full">
-    <div class="max-w-4xl mx-auto px-4 space-y-3">
-      <div class="flex justify-center flex-wrap gap-5 text-sm font-semibold text-emerald-400">
-        <a href="index.html" class="hover:text-white transition">الرئيسية</a>
-        <a href="about-us.html" class="hover:text-white transition">من نحن</a>
-        <a href="Privacy-Policy.html" class="hover:text-white transition">سياسة الخصوصية</a>
-        <a href="Terms-of-Use.html" class="hover:text-white transition">شروط الاستخدام</a>
-      </div>
-      <p class="text-slate-400">موقع الأستاذ الحسن أيت لحسن &copy; 2026 - جميع الحقوق محفوظة</p>
+    <div class="card">
+      <h2>🏫 المحطات المهنية</h2>
+      <ul>
+        <li><strong>ثانوية إسكاون:</strong> (2017 - 2019).</li>
+        <li><strong>ثانوية أوزيوة:</strong> (2019 - 2020).</li>
+        <li><strong>ثانوية العرفان التأهيلية:</strong> (2020 - 2021).</li>
+        <li><strong>ثانوية تازمورت:</strong> (منذ 2021 إلى الآن)، عائداً بجذوره ليغرس العلم في محيطه الأول.</li>
+      </ul>
     </div>
-  </footer>
-<!-- زر العودة العائم - ضعه قبل </body> مباشرة -->
-<div style="position:fixed;bottom:12px;right:12px;left:12px;z-index:100;text-align:center">
-  <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/" style="display:inline-block;background:#111827;color:#fff;text-decoration:none;padding:11px 22px;border-radius:25px;font-weight:900;font-size:14px">🏠 العودة إلى الموقع الأصلي</a>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="quote">
+    <strong>ملامح الشخصية (بين اللين والشدة):</strong><br>
+    «تعامله مع الخلق يفيضُ رقةً وعطفاً، سيما مع البراعمِ والناشئة، يرى فيهم أمانة الغدِ وبشائر المستقبل. وتكتسي شخصيتُه صبغةً روحانيةً واجفة، تجدُ أنسها في ذكر الله ومكاشفة النفس، ورغم هذا اللين، فهو أستاذٌ ذو حزمٍ ومهابة، لا يرضى في حرف الضادِ عوجاً، ولا في مقامِ العلمِ لغواً، يوازنُ بين دقةِ "قنّاص الأغلاط" ورحمةِ المربي المشفق.»
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>🌱 الجانب الروحي والتربوي</h2>
+      <ul>
+        <li><strong>الابتلاء والانتصار:</strong> مرَّ بمحطةٍ من الاختبار النفسي الشديد، لكنه بفضل الله ثم بقوة الإيمان والصبر، جعل من تلك المعاناة جسراً للعبور نحو نضجٍ روحيٍ أعمق.</li>
+        <li><strong>لقب «ما شاء الله»:</strong> عُرف بأسلوبه التحفيزي الذي يرتكز على كلمة «ما شاء الله»، حتى صار البراعم ينادونه بها.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>📚 المنهج العلمي والمشرب العقدي</h2>
+      <p style="margin:0">سنيٌّ أثري، ينهلُ من معينِ الكتاب والسنة بفهمِ سلفِ الأمة. عكف على القرآن الكريم، والأصول الثلاثة، والعقيدة الواسطية، ولامية ابن تيمية، وكتب الإمام ابن القيم (كـ «المدارج» و«الداء والدواء»)، وفاعل في تنظيم مسابقات التجويد.</p>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="card">
+    <h2>🔗 مواضيع ذات صلة</h2>
+    <div class="links">
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%A8%D8%AF%D8%B9%20%D8%A7%D9%84%D8%B5%D8%BA%D9%8A%D8%B1" target="_blank">المبدع الصغير</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AC%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%88%D9%8A" target="_blank">المستجد التربوي</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%85%D8%A9?m=1" target="_blank">بيت الحكمة</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D8%A7%D9%84%D8%AF%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1" target="_blank">الداء والدواء</a>
+      <a href="https://modawanaelhassan.blogspot.com/search/label/%D9%81%D9%86-%D8%A7%D9%84%D9%88%D9%85%D8%B6%D8%A9?m=1" target="_blank">فن الومضة</a>
+      <a href="https://www.youtube.com/channel/UCt2aH3vbqHHzrLDXCJklo1A" target="_blank">يوتيوب</a>
+      <a href="https://blog.aldiwan.net/" target="_blank">موقع الديوان للشعر</a>
+      <a href="https://www.aldiwan.net/lexicon" target="_blank">معجم الشعر التقني</a>
+    </div>
+  </div>
+
 </div>
 </body>
 </html>
