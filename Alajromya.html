@@ -16,8 +16,8 @@ if(!localStorage.getItem('i_am_admin')){
 }catch(e){}
 </script>
 <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
-<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/brython@3.12.0/brython.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/brython@3.12.0/brython_stdlib.js"></script>
 <style>
 :root{--g3:#ecfdf5;}
 *{box-sizing:border-box}
@@ -101,29 +101,34 @@ nav a:hover{background:var(--g2)}
       <p id="answerText" class="hidden">لا، لأنه ليس مركباً ولا مفيداً، فلا يتحقق الكلام إلا باجتماع الشروط الأربعة كاملة.</p>
     </div>
 <div class="card">
+  <div class="card">
   <h2>🧪 جرب مع بايثون</h2>
   <div class="in" style="text-align:center">
     <p>كتب جملة، وبايثون غادي يقول ليك واش هي كلام ولا لا</p>
     <input id="jomla" type="text" placeholder="مثال: العلم نور" style="padding:8px;width:80%;border:1px solid #ccc;border-radius:6px">
     <br>
     <button id="checkBtn" class="btn">جرب ببايثون</button>
-    <p id="natija" style="font-weight:800;color:var(--g);margin-top:10px"></p>
-
-    <script type="py">
-      from pyscript import document
-
-      def check(e):
-          jomla = document.querySelector("#jomla").value.strip()
-          natija = document.querySelector("#natija")
-          kalimat = jomla.split()
-          if len(kalimat) >= 2:
-              natija.innerText = "✅ هذا كلام! حيت فيه " + str(len(kalimat)) + " كلمات (مركب)"
-          else:
-              natija.innerText = "❌ ماشي كلام كامل، حيت فيه غير كلمة وحدة، خاصو يكون مركب"
-
-      document.querySelector("#checkBtn").addEventListener("click", check)
-    </script>
+    <p id="natija" style="font-weight:800;color:#0a6444;margin-top:10px"></p>
   </div>
+</div>
+
+<script type="text/python">
+from browser import document
+
+def check(event):
+    jomla = document["jomla"].value.strip()
+    natija = document["natija"]
+    if jomla == "":
+        natija.text = "كتب شي جملة بعدا"
+        return
+    kalimat = jomla.split()
+    if len(kalimat) >= 2:
+        natija.text = "هذا كلام! حيت فيه " + str(len(kalimat)) + " كلمات (مركب)"
+    else:
+        natija.text = "ماشي كلام كامل، حيت فيه غير كلمة وحدة، خاصو يكون مركب"
+
+document["checkBtn"].bind("click", check)
+</script>
 </div>
     <a href="fadaa-tilmid.html" class="btn go">تابع التحدي في فضاء التلميذ</a>
     </div>
