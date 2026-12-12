@@ -1,72 +1,60 @@
-const CACHE_STATIC = "alba9yat-static-v3";
-const CACHE_DYNAMIC = "alba9yat-dynamic-v3";
+const CACHE = "alba9yat-v4";
+const HOME = "/aitlahcen/alba9yat.html";
 
 const CORE_FILES = [
-  "/aitlahcen/alba9yat.html",
+  HOME,
   "/aitlahcen/manifest.json",
   "/aitlahcen/"
+  // أضف هنا ملف المفكرة، مع فاصلة في السطر الذي قبله:
+  // "/aitlahcen/اسم-ملف-المفكرة.html"
 ];
 
-// 1. التثبيت: كيخبي الملفات الأساسية
+// التثبيت: كل ملف وحده، فإذا غاب ملف لا يفشل الباقي
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE_STATIC).then(c => c.addAll(CORE_FILES))
+    caches.open(CACHE).then(c => Promise.allSettled(CORE_FILES.map(f => c.add(f))))
   );
 });
 
-// 2. التفعيل: كيمسح الكاش القديم باش ما يبقاش معمر التليفون
+// التفعيل: يمسح النسخ القديمة الخاصة بهذا الملف فقط
 self.addEventListener("activate", e => {
   e.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(k => k !== CACHE_STATIC && k !== CACHE_DYNAMIC)
-          .map(k => caches.delete(k))
-    )).then(() => self.clients.claim())
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(k => k.startsWith("alba9yat-") && k !== CACHE).map(k => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-// 3. كل طلب كيدوز من هنا
-self.addEventListener("fetch", e => {
-  const url = new URL(e.request.url);
-
-  // ما كنخبيوش طلبات POST ولا طلبات ديال Google Analytics
-  if (e.request.method !== "GET") return;
-
-  // أ) الصفحة HTML: جرب الانترنيت أولا، إلا ما كاينش رجع للكاش
-  if (e.request.mode === "navigate") {
-    e.respondWith(
-      fetch(e.request)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_DYNAMIC).then(c => c.put(e.request, copy));
-          return res;
-        })
-        .catch(() => caches.match(e.request)
-          .then(cached => cached || caches.match("/aitlahcen/alba9yat.html")))
-    );
-    return;
+function save(req, res) {
+  // opaque = ملفات المواقع الأخرى (خطوط، مكتبات)
+  if (res.ok || res.type === "opaque") {
+    const copy = res.clone();
+    caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
   }
+  return res;
+}
 
-  // ب) التصاور والخطوط و CSS و JS: من الكاش أولا، إلا ما كاينش جيب من الانترنيت وخبيها
-  e.respondWith(
-    caches.match(e.request).then(cached => {
-      if (cached) {
-        // في الخلفية كيحدث النسخة الجديدة
-        fetch(e.request).then(res => {
-          if (res.ok) caches.open(CACHE_DYNAMIC).then(c => c.put(e.request, res));
-        }).catch(()=>{});
-        return cached;
-      }
-      return fetch(e.request).then(res => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_DYNAMIC).then(c => c.put(e.request, copy));
-        }
-        return res;
-      }).catch(() => {
-        // إلا كانت تصويرة وما كايناش انترنيت، رجع والو باش ما تبلوكيش الصفحة
-        if (e.request.destination === "image") return new Response("", {status: 404});
-      });
-    })
-  );
+// الصفحات: الإنترنت أولاً، وإذا انقطع أو تأخر 4 ثوان فالنسخة المحفوظة
+async function page(req) {
+  const cached = await caches.match(req, { ignoreSearch: true });
+  const net = fetch(req).then(res => save(req, res));
+  if (!cached) return net.catch(async () => (await caches.match(HOME)) || Response.error());
+  const slow = new Promise(ok => setTimeout(() => ok(cached), 4000));
+  return Promise.race([net.then(r => r.ok ? r : cached).catch(() => cached), slow]);
+}
+
+// باقي الملفات: المحفوظ أولاً، مع تحديثه في الخلفية
+async function asset(req) {
+  const cached = await caches.match(req);
+  const net = fetch(req).then(res => save(req, res));
+  if (cached) { net.catch(() => {}); return cached; }
+  return net.catch(() => Response.error());
+}
+
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET" || !e.request.url.startsWith("http")) return;
+  e.respondWith(e.request.mode === "navigate" ? page(e.request) : asset(e.request));
 });
