@@ -69,7 +69,7 @@ function result(box,p,snippet){
 // يقرأ الصفحة الرئيسية ثم كل صفحة مرتبطة بها داخل المجلد نفسه
 async function build(){
   var base=new URL('./',location.href).href;
-  var queue=[base+'index.html', base+'site-menu.js'], seen={};
+  var queue=[base+'index.html', base+'nav.js', base+'site-menu.js'], seen={};
   for(var i=0;i<queue.length && i<200;i++){
     var url=queue[i]; if(seen[url])continue; seen[url]=1;
     try{
