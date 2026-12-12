@@ -4,11 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>درس ما الكلام؟ - موقع الأستاذ الحسن أيت لحسن</title>
-<meta name="theme-color" content="#0a6444">
+<meta name="theme-color" content="#065f46">
 <link rel="icon" type="image/png" href="logo.png.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <script>
-/* وضع المشرف: نفس مفتاح الصفحة الرئيسية، فلا تُحتسب زياراتك */
+/* وضع المشرف: لا تُحتسب زياراتك */
 try{
 if(!localStorage.getItem('i_am_admin')){
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HHNH72P');
@@ -17,42 +16,48 @@ if(!localStorage.getItem('i_am_admin')){
 </script>
 <link rel="stylesheet" href="theme.css">
 <script src="https://cdn.jsdelivr.net/npm/brython@3.12.0/brython.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/brython@3.12.0/brython_stdlib.js"></script>
 <style>
-:root{--g3:#ecfdf5;}
+:root{--g:#1a5c3a;--g2:#2a7a50;--pale:#e7f3ec;--dark:#065f46;--gold:#e8a020;--bg:#f5f8f6;--card:#fff;--text:#1c2420;--line:#d5e5db;--head:#1a5c3a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101a15;--card:#17241d;--pale:#1f3328;--text:#e8f0eb;--line:#2e4a3b;--head:#8fd4ae;color-scheme:dark}}
 *{box-sizing:border-box}
-body{font:400 17px/1.9 Cairo,Tahoma,Arial,sans-serif;background:#f7f8f7;margin:0;color:#1c2420}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-header{background:#fff;border-bottom:1px solid var(--line);padding:18px 14px 12px;text-align:center}
-header h1{font:400 34px/1.5 "Aref Ruqaa",serif;color:var(--g);margin:0}
-header p{color:#4d6358;margin:0;font-size:15px}
-nav{background:var(--g);display:flex;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:10}
-nav a{color:#fff;text-decoration:none;padding:9px 14px;font-size:15px}
-nav a:hover{background:var(--g2)}
-.wrap{max-width:820px;margin:auto;padding:15px 12px 40px}
-.card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;margin-bottom:15px}
-.card>h2{background:var(--g);color:#fff;margin:0;text-align:center;font-size:22px;line-height:1.5;padding:8px 10px}
-.in{padding:16px}
-.lead{text-align:center;color:#4b5563;margin:0 0 16px;font-size:15px}
-.formula{background:var(--g);color:#fff;border:2px solid var(--gold);border-radius:8px;padding:14px;text-align:center;font-size:20px;font-weight:800;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.cond{background:var(--g3);border:1px solid #a7f3d0;border-radius:8px;padding:12px 14px}
-.cond .t{font-size:22px;font-weight:800;color:var(--g)}
-.ok{color:#047857;font-weight:700}
-.no{color:#be123c}
-.test{background:#fffbeb;border:1px solid var(--gold);border-radius:8px;padding:14px;margin-top:16px;text-align:center;font-weight:700}
-.btn{display:inline-block;background:var(--g);color:#fff;border:0;padding:8px 24px;border-radius:6px;font:700 15px Cairo,Tahoma,Arial,sans-serif;cursor:pointer;text-decoration:none;margin-top:8px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.9 Tahoma,Arial,sans-serif}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.topbar{background:var(--dark);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
+.topbar a,.topbar button{color:#fff;background:transparent;border:1px solid var(--gold);border-radius:20px;padding:3px 16px;font:bold 14px Tahoma,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.topbar a:hover,.topbar button:hover{background:var(--gold);color:#1c2420}
+header{background:var(--card);text-align:center;padding:18px 12px;border-bottom:3px solid var(--gold)}
+header .orn{color:var(--gold);font-size:22px}
+header h1{margin:2px 0;color:var(--head);font-size:clamp(23px,6vw,32px);line-height:1.6}
+header p{margin:0;opacity:.8;font-size:15px}
+#site-nav a{border-radius:20px}
+main{max-width:800px;margin:auto;padding:16px 12px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;color:var(--head);text-align:center;font-size:22px}
+.formula{background:var(--g);color:#fff;border:2px solid var(--gold);border-radius:10px;padding:14px;text-align:center;font-size:19px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cond{background:var(--pale);border-radius:10px;padding:12px 14px}
+.cond h3{margin:0;color:var(--head);font-size:21px}
+.cond p{margin:0}
+.center{text-align:center}
+input{width:100%;max-width:460px;padding:10px;font:17px Tahoma,Arial,sans-serif;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+.btn{display:inline-block;background:var(--g);color:#fff;border:0;border-radius:22px;padding:8px 28px;margin-top:10px;font:bold 16px Tahoma,Arial,sans-serif;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--g2)}
-.hidden{display:none}
-#answerText{margin:10px 0 0;color:var(--g)}
-.go{display:block;text-align:center;margin-top:16px;padding:10px}
-@media(max-width:600px){header h1{font-size:28px}.formula{font-size:17px}}
+.answer{color:var(--head);font-weight:bold;margin:10px 0 0}
+[hidden]{display:none}
 </style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HHNH72P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+<div class="topbar">
+  <button type="button" onclick="history.back()">العودة</button>
+  <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الأصلي</a>
+  <a href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/">البنك</a>
+  <a href="khizana.html">الخزانة</a>
+</div>
+
 <header>
+  <div class="orn" aria-hidden="true">❖</div>
   <h1>موقع الأستاذ الحسن أيت لحسن</h1>
   <p>الآجرومية بأسلوب عصري - درس: ما الكلام؟</p>
 </header>
@@ -60,85 +65,89 @@ nav a:hover{background:var(--g2)}
 <div id="site-nav" data-menu="student"></div>
 <script src="nav.js"></script>
 
-<div class="wrap">
-  <div class="card">
+<main>
+  <section class="card">
     <h2>ما الكلام؟ 🤔</h2>
-    <div class="in">
-    <p class="lead">الآجرومية بأسلوب عصري، بلا تعقيد</p>
-
     <div class="formula">الكلام 👄 = اللفظ 🗣️ + المركب 🧩 + المفيد 💡 + بالوضع 📖</div>
+  </section>
 
+  <section class="card">
+    <h2>الشروط الأربعة</h2>
     <div class="grid">
       <div class="cond">
-        <div class="t">🗣️ اللفظ</div>
-        <b>ما هو؟</b> الصوت الذي يخرج من الفم<br>
-        <span class="ok">✅ مثال: محمد</span><br>
-        <span class="no">❌ ليس لفظاً: الكتابة والإشارة</span>
+        <h3>🗣️ اللفظ</h3>
+        <p><b>ما هو؟</b> الصوت الذي يخرج من الفم</p>
+        <p>✅ مثال: محمد</p>
+        <p>❌ ليس لفظًا: الكتابة والإشارة</p>
       </div>
       <div class="cond">
-        <div class="t">🧩 المركب</div>
-        <b>ما هو؟</b> ما تألف من كلمتين أو أكثر<br>
-        <span class="ok">✅ مثال: محمد مجتهد</span><br>
-        <span class="no">❌ ليس مركباً: محمد (كلمة واحدة)</span>
+        <h3>🧩 المركب</h3>
+        <p><b>ما هو؟</b> ما تألف من كلمتين أو أكثر</p>
+        <p>✅ مثال: محمد مجتهد</p>
+        <p>❌ ليس مركبًا: محمد (كلمة واحدة)</p>
       </div>
       <div class="cond">
-        <div class="t">💡 المفيد</div>
-        <b>ما هو؟</b> ما يفهم السامع منه معنى تاماً فيسكت<br>
-        <span class="ok">✅ مثال: العلم نور</span><br>
-        <span class="no">❌ ليس مفيداً: إن قام زيدٌ ... (ينتظر السامع الجواب)</span>
+        <h3>💡 المفيد</h3>
+        <p><b>ما هو؟</b> ما أفاد معنى تامًا يحسن السكوت عليه</p>
+        <p>✅ مثال: العلم نور</p>
+        <p>❌ ليس مفيدًا: إن قام زيدٌ (ينتظر السامع الجواب)</p>
       </div>
       <div class="cond">
-        <div class="t">📖 بالوضع</div>
-        <b>ما هو؟</b> أن يكون بلغة العرب التي وضعوها<br>
-        <span class="ok">✅ مثال: جاء زيدٌ</span><br>
-        <span class="no">❌ ليس بالوضع العربي: كلام بالفرنسية</span>
+        <h3>📖 بالوضع</h3>
+        <p><b>ما هو؟</b> أن يكون بالوضع العربي</p>
+        <p>✅ مثال: جاء زيدٌ</p>
+        <p>❌ ليس بالوضع العربي: كلام بالفرنسية</p>
       </div>
     </div>
+  </section>
 
-    <div class="test">
-      🧪 اختبر نفسك: هل «محمد» كلام؟<br>
-      <button id="answerBtn" class="btn">أجب</button>
-      <p id="answerText" class="hidden">لا، لأنه ليس مركباً ولا مفيداً، فلا يتحقق الكلام إلا باجتماع الشروط الأربعة كاملة.</p>
-    </div>
-<div class="card">
-  <div class="card">
-  <h2>🧪 جرب مع بايثون</h2>
-  <div class="in" style="text-align:center">
-    <p>كتب جملة، وبايثون غادي يقول ليك واش هي كلام ولا لا</p>
-    <input id="jomla" type="text" placeholder="مثال: العلم نور" style="padding:8px;width:80%;border:1px solid #ccc;border-radius:6px">
+  <section class="card center">
+    <h2>🧪 اختبر نفسك</h2>
+    <p>هل «محمد» كلام؟</p>
+    <button type="button" class="btn" onclick="document.getElementById('answerText').hidden=false">أظهر الجواب</button>
+    <p id="answerText" class="answer" hidden>لا، لأنه ليس مركبًا ولا مفيدًا، ولا يتحقق الكلام إلا باجتماع الشروط الأربعة.</p>
+  </section>
+
+  <section class="card center">
+    <h2>🐍 جرب مع بايثون</h2>
+    <p><label for="jomla">كتب جملة، وبايثون يعاونك تعرف واش هي كلام</label></p>
+    <input id="jomla" type="text" placeholder="مثال: العلم نور" autocomplete="off">
     <br>
-    <button id="checkBtn" class="btn">جرب ببايثون</button>
-    <p id="natija" style="font-weight:800;color:#0a6444;margin-top:10px"></p>
-  </div>
-</div>
+    <button type="button" id="checkBtn" class="btn">جرب</button>
+    <p id="natija" class="answer" aria-live="polite"></p>
+  </section>
+
+  <p class="center"><a class="btn" href="fadaa-tilmid.html">تابع التحدي في فضاء التلميذ</a></p>
+</main>
 
 <script type="text/python">
 from browser import document
 
+SHART = ["إن", "إذا", "اذا", "لو", "متى", "مهما", "أينما", "لما"]
+
 def check(event):
     jomla = document["jomla"].value.strip()
     natija = document["natija"]
-    if jomla == "":
-        natija.text = "كتب شي جملة بعدا"
-        return
     kalimat = jomla.split()
-    if len(kalimat) >= 2:
-        natija.text = "هذا كلام! حيت فيه " + str(len(kalimat)) + " كلمات (مركب)"
+    horouf = [c for c in jomla if c.isalpha()]
+
+    if not horouf:
+        natija.text = "كتب شي جملة بعدا"
+    elif not all("\u0621" <= c <= "\u064a" for c in horouf):
+        natija.text = "ماشي كلام عند النحاة: خاصو يكون بالوضع العربي"
+    elif len(kalimat) < 2:
+        natija.text = "ماشي كلام: فيه غير كلمة وحدة، ماشي مركب"
+    elif "".join(c for c in kalimat[0] if c.isalpha()) in SHART:
+        natija.text = "انتبه! بدات بأداة يمكن تكون للشرط: واش تم المعنى؟"
     else:
-        natija.text = "ماشي كلام كامل، حيت فيه غير كلمة وحدة، خاصو يكون مركب"
+        natija.text = "مركب وبالعربية. دابا سول راسك: واش مفيد، يسكت عليه السامع؟"
+
+def enter(event):
+    if event.key == "Enter":
+        check(event)
 
 document["checkBtn"].bind("click", check)
-</script>
-</div>
-    <a href="fadaa-tilmid.html" class="btn go">تابع التحدي في فضاء التلميذ</a>
-    </div>
-  </div>
-</div>
-
-<script>
-document.getElementById('answerBtn').addEventListener('click', function() {
-  document.getElementById('answerText').classList.remove('hidden');
-});
+document["jomla"].bind("keydown", enter)
 </script>
 </body>
 </html>
