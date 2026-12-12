@@ -273,5 +273,14 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})
 document.getElementById("ddm").addEventListener("click",function(){set(false)});
 })();
 </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => caches.open('alba9yat-v4'))
+    .then(c => c.add(location.href.split('#')[0]))
+    .catch(() => {});
+}
+  </script>
 </body>
 </html>
