@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ما شاء الله Ai - مرشد الموقع</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7f3ec;color:#14261d;font-family:Tahoma,sans-serif;line-height:1.8}
+.top{background:#065f46;padding:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.top a,.chips button{border:0;border-radius:30px;padding:6px 16px;font:inherit;text-decoration:none;cursor:pointer}
+.top a{background:#fff;color:#065f46}
+header{background:linear-gradient(135deg,#1a5c3a,#2a7a50);color:#fff;text-align:center;padding:18px;border-bottom:4px solid #e8a020}
+header h1{margin:0;font-size:1.7rem}
+main{max-width:760px;margin:auto;padding:14px}
+.msg{background:#fff;border-radius:14px;border-top:4px solid #2a7a50;padding:10px 16px;margin:12px 0}
+.me{background:#1a5c3a;color:#fff;border-color:#e8a020;margin-inline-start:20%}
+.msg a{color:#1a5c3a;font-weight:bold}
+.msg p{margin:4px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:#fff;color:#1a5c3a;border:1px solid #2a7a50}
+form{position:sticky;bottom:0;background:#e7f3ec;padding:10px 0;display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;padding:10px 16px;border:2px solid #2a7a50;border-radius:30px}
+form button{font:inherit;font-weight:bold;background:#e8a020;border:0;border-radius:30px;padding:0 22px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav class="top">
+  <a href="index.html" onclick="if(history.length>1){history.back();return false}">العودة</a>
+  <a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الأصلي</a>
+  <a href="https://aitlahcenelhassan983-stack.github.io/bank.mashallah/">البنك</a>
+  <a href="khizana.html">الخزانة</a>
+</nav>
+<header><h1>❖ ما شاء الله Ai ❖</h1>مرشد موقعي</header>
+<main>
+  <div id="chat" aria-live="polite"></div>
+  <div class="chips">
+    <button>كل الصفحات</button><button>الدروس</button><button>المراجعة</button><button>الخزانة</button>
+  </div>
+  <form id="f">
+    <input id="q" placeholder="اكتب سؤالك…" aria-label="سؤالك" autocomplete="off">
+    <button>اسأل</button>
+  </form>
+</main>
+<script>
+var pages=[], chat=document.getElementById('chat'), input=document.getElementById('q');
+var stop='في من على الى عن مع ما ماذا هل اين كيف هذا هذه التي الذي اريد ابحث صفحه موقع لي هو هي او و يا'.split(' ');
+
+function norm(s){
+  return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+}
+function words(s){
+  return norm(s).split(/[^a-z0-9\u0621-\u064A]+/)
+    .filter(function(w){return w.length>1 && stop.indexOf(w)<0})
+    .map(function(w){return w.replace(/^(وال|بال|لل|ال)(?=..)/,'')});
+}
+function add(text,cls){
+  var d=document.createElement('div');d.className='msg '+(cls||'');
+  if(text)d.textContent=text;
+  chat.appendChild(d);d.scrollIntoView({block:'nearest'});return d;
+}
+function result(box,p,snippet){
+  var a=document.createElement('a');a.href=p.url;a.textContent=p.title;
+  var t=document.createElement('p');t.textContent=snippet||'';
+  box.appendChild(a);box.appendChild(t);
+}
+
+// يقرأ الصفحة الرئيسية ثم كل صفحة مرتبطة بها داخل المجلد نفسه
+async function build(){
+  var base=new URL('./',location.href).href;
+  var queue=[base+'index.html', base+'site-menu.js'], seen={};
+  for(var i=0;i<queue.length && i<200;i++){
+    var url=queue[i]; if(seen[url])continue; seen[url]=1;
+    try{
+      var r=await fetch(url); if(!r.ok)continue;
+      var src=await r.text();
+      (src.match(/[^"'\s=()<>]+\.html/g)||[]).forEach(function(link){
+        var u=new URL(link,url).href;
+        if(u.indexOf(base)===0 && !seen[u] && !/murshid\.html$/.test(u))queue.push(u);
+      });
+      if(/\.js$/.test(url))continue;
+      var doc=new DOMParser().parseFromString(src,'text/html');
+      doc.querySelectorAll('script,style,nav').forEach(function(e){e.remove()});
+      var h=doc.querySelector('title')||doc.querySelector('h1');
+      var title=(h&&h.textContent.trim())||decodeURIComponent(url.split('/').pop());
+      var parts=[].map.call(doc.body.querySelectorAll('h1,h2,h3,h4,p,li,td,a,button,div'),function(e){
+        return e.children.length?'':e.textContent.replace(/\s+/g,' ').trim();
+      }).filter(Boolean);
+      pages.push({url:url,title:title,parts:parts,t:norm(title),all:norm(parts.join(' '))});
+    }catch(e){}
+  }
+}
+var ready=build().then(function(){
+  add(pages.length
+    ? 'السلام عليكم. قرأت '+pages.length+' صفحة من الموقع. عمّ تبحث؟'
+    : 'لم أستطع قراءة الموقع. ضع murshid.html بجانب index.html وافتحه من رابط الموقع، لا من ملف على الحاسوب.');
+});
+
+async function ask(q){
+  add(q,'me');
+  await ready;
+  if(!pages.length){add('لا توجد صفحات مقروءة بعد.');return}
+  var box=add('');
+  if(norm(q)==norm('كل الصفحات')){pages.forEach(function(p){result(box,p)});return}
+  var w=words(q);
+  var found=pages.map(function(p){
+    var score=0;
+    w.forEach(function(x){
+      if(p.t.indexOf(x)>=0)score+=10;
+      score+=Math.min(p.all.split(x).length-1,5);
+    });
+    return {p:p,score:score};
+  }).filter(function(x){return x.score}).sort(function(a,b){return b.score-a.score}).slice(0,5);
+  if(!found.length){box.textContent='لم أجد هذا في صفحات الموقع. جرّب كلمة أخرى.';return}
+  found.forEach(function(x){
+    var line=x.p.parts.find(function(s){var n=norm(s);return s.length>20&&w.some(function(k){return n.indexOf(k)>=0})});
+    result(box,x.p,line?line.slice(0,220):'');
+  });
+}
+document.getElementById('f').onsubmit=function(e){
+  e.preventDefault();var q=input.value.trim();if(q){input.value='';ask(q)}
+};
+document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){ask(b.textContent)}});
+</script>
+</body>
+</html>
