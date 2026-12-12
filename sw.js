@@ -1,19 +1,40 @@
 const CACHE = "alba9yat-v4";
 const HOME = "/aitlahcen/alba9yat.html";
 
+// قائمة الملفات تُقرأ تلقائياً من المستودع
+const REPO_API = "https://api.github.com/repos/mashaallahtarbeyya-cpu/aitlahcen/contents/";
+
+// قائمة احتياطية إذا تعذرت القراءة من GitHub
 const CORE_FILES = [
   HOME,
+  "/aitlahcen/",
+  "/aitlahcen/index.html",
+  "/aitlahcen/mozzakira.html",
   "/aitlahcen/manifest.json",
-  "/aitlahcen/"
-  // أضف هنا ملف المفكرة، مع فاصلة في السطر الذي قبله:
-  // "/aitlahcen/اسم-ملف-المفكرة.html"
+  "/aitlahcen/theme.css",
+  "/aitlahcen/nav.js",
+  "/aitlahcen/istighfar.js"
 ];
+
+async function allFiles() {
+  try {
+    const items = await (await fetch(REPO_API)).json();
+    const found = items
+      // الصوت والفيديو لا يُحفظان مسبقاً لكبر حجمهما
+      .filter(f => f.type === "file" && /\.(html|js|css|json|png|jpg)$/i.test(f.name) && f.name !== "sw.js")
+      .map(f => "/aitlahcen/" + encodeURIComponent(f.name));
+    return [...new Set([...CORE_FILES, ...found])];
+  } catch (err) {
+    return CORE_FILES;
+  }
+}
 
 // التثبيت: كل ملف وحده، فإذا غاب ملف لا يفشل الباقي
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE).then(c => Promise.allSettled(CORE_FILES.map(f => c.add(f))))
+    Promise.all([caches.open(CACHE), allFiles()])
+      .then(([c, files]) => Promise.allSettled(files.map(f => c.add(f))))
   );
 });
 
