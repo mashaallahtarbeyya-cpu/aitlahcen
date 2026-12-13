@@ -265,6 +265,7 @@ $('cm-text').value='';say('شكرا لك ✅ وصل تعليقك وسيظهر ب
 
 <button class="top" aria-label="العودة إلى الأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+<script src="news.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -301,14 +302,10 @@ var todayW=W[new Date().getDate()%W.length];
 $('daily-content').textContent=todayW;
 $('daily-date').textContent='📅 '+new Intl.DateTimeFormat('ar-MA-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
 /* ===== مستجدات الموقع =====
-   لإضافة جديد: انسخ سطرا من الأسفل وعدّله، فيظهر في الشريط وفي بطاقات «جديد الموقع» معا.
+   لإضافة جديد: افتح news.js وانسخ سطرا وعدّله، فيظهر في الشريط وفي بطاقات «جديد الموقع» معا.
    t = نص الشريط   u = الرابط   h = عنوان البطاقة   d = وصف قصير   until = آخر يوم للظهور (اختياري) مثل '2027-01-31'
    الجديد الأحدث يوضع أولا. */
-var NEWS=[
-{t:'جديد: «نفحات إيمانية» صفحة خاصة بالقرآن والأذكار وأوقات الصلاة والمكتبة الدينية', u:'rawda.html', h:'نفحات إيمانية', d:'القرآن والتلاوات والأذكار وأوقات الصلاة في صفحة واحدة.'},
-{t:'📖 رواية جديدة: «علي .. الذي أراد أن تكون الأشياء سهلة» — اقرأ فصولها الخمسة', u:'ali-novel-complete.html', h:'رواية علي', d:'حكاية معلمٍ وشاعرٍ من مراكش، في خمسة فصول.'},
-{t:'💬 حوار تربوي جديد: «معنى المعجزة الخفية»', u:'mojiza.html', h:'معنى المعجزة الخفية', d:'حوار بين الأستاذ علي وملاك.'},
-{t:'✨ ومضة: ادعى الحداثة، أصبح في المؤخرة', u:'wamada-alhadatha.html', h:'ومضة', d:'ادعى الحداثة، أصبح في المؤخرة.'}];
+/* قائمة NEWS في الملف news.js */
 function live(n){return !(n.until&&new Date()>new Date(n.until+'T23:59:59'))}
 /* الشريط المتحرك: فكرة اليوم + مستجدات */
 var tk=$('tk');
