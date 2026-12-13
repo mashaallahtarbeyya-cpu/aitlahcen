@@ -47,7 +47,7 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:28px}
 </style>
 </head>
 <body>
-<header><h1>🌿 انطلاقتي</h1><p>الأهم أولاً: أدواتي، يوتيوب، Claude، Gemini، درايف وما يفيد</p></header>
+<header><h1>🌿 انطلاقتي</h1><p>الأهم أولاً: يوتيوب، Claude، Gemini، درايف وما يفيد</p></header>
 <div class="wrap">
 <div class="bar">
   <div class="srch"><input id="q" type="search" placeholder="ابحث في كل الروابط… (اضغط / للوصول السريع)" aria-label="بحث"><button class="add" id="add" type="button">➕ رابط</button></div>
@@ -59,14 +59,6 @@ footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:28px}
 <script>
 /* كل سطر: رمز|العنوان|الرابط|علامات (t = ضمن الانطلاق السريع، l = ملف من موقعي) */
 const D=[
-{id:"my",n:"🧰 أدواتي (من موقعي)",r:`🏠|الصفحة الرئيسية لموقعي|index.html|tl
-🗺️|خريطة القسم وتصحيح الفروض|adawatostad_v2.html|tl
-🏅|شهادات التقدير|shahadat-taqdir-namadhij.html|tl
-📘|مسك كفايات مسار|kafayat.html|l
-🤖|المصحح الذكي (المساعد التقني)|almossahih-attiqni.html|l
-🗄️|الخزانة|khizana.html|l
-📚|مكتبة بنك جديد|library.html|l
-🎯|مخطط درس «موهبة تنتصر»|mawhiba.html|l`},
 {id:"ai",n:"🧠 الذكاء الاصطناعي",r:`🟠|Claude|https://claude.ai/|t
 ✨|Gemini|https://gemini.google.com/|t
 💬|ChatGPT|https://chatgpt.com/
@@ -96,7 +88,8 @@ const D=[
 🌐|الترجمة|https://translate.google.com/
 📖|كتب Google|https://books.google.com/
 🧩|سوق Chrome|https://chromewebstore.google.com/`},
-{id:"dev",n:"💻 البرمجة ومواقعي",r:`🐙|GitHub|https://github.com/|t
+{id:"dev",n:"💻 البرمجة ومواقعي",r:`🏠|الصفحة الرئيسية لموقعي|index.html|tl
+🐙|GitHub|https://github.com/|t
 🏡|موقعي على GitHub Pages|https://mashaallahtarbeyya-cpu.github.io/aitlahcen/
 ☁️|Netlify (لوحة التحكم)|https://app.netlify.com/
 🌐|موقعي الشخصي (Netlify)|https://elhassanaitlahcen.netlify.app/
