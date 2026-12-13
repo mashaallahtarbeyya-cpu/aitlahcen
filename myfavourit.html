@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انطلاقتي – روابطي السريعة</title>
+<style>
+:root{--g:#1f6b45;--g2:#144d31;--soft:#e8f3ec;--gold:#b8913a;--bg:#f3f7f4;--card:#fff;--ink:#1b2a22;--mute:#5a6d63;--line:#cfe0d5}
+@media (prefers-color-scheme:dark){:root{--g:#5fc08c;--g2:#0f3a26;--soft:#1c3126;--gold:#e0b85a;--bg:#101814;--card:#17231d;--ink:#e6f0ea;--mute:#9db3a7;--line:#2b3d33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.7}
+.wrap{max-width:1040px;margin:auto;padding:0 14px 40px}
+header{background:linear-gradient(135deg,#144d31,#1f6b45);color:#fff;text-align:center;padding:26px 14px 22px;border-bottom:4px solid var(--gold);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 6l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z' fill='none' stroke='%23ffffff' stroke-opacity='.09'/%3E%3C/svg%3E"),linear-gradient(135deg,#144d31,#1f6b45)}
+h1{margin:0;font-size:1.9rem}
+header p{margin:.2rem 0 0;opacity:.9}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px;border-bottom:1px solid var(--line)}
+.srch{display:flex;gap:8px}
+#q{flex:1;padding:.7rem 1rem;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#q:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.add{border:0;background:var(--g);color:#fff;font:inherit;font-weight:700;border-radius:10px;padding:0 16px;cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.3rem .9rem;border-radius:999px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+h2.sec{display:flex;align-items:center;gap:10px;color:var(--g);font-size:1.25rem;margin:22px 0 10px}
+h2.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--g);border-radius:12px;padding:14px 8px;text-align:center;font-weight:700}
+.tile span{font-size:2rem;line-height:1.2}
+.tile small{color:var(--mute);font-weight:400;font-size:.76rem}
+.tile:hover{background:var(--soft);transform:translateY(-2px)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel h3{margin:0;background:var(--g);color:#fff;font-size:1.05rem;padding:8px 14px}
+.row{display:flex;align-items:center;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 12px;color:var(--ink);text-decoration:none}
+.row a:hover{background:var(--soft)}
+.ic{font-size:1.3rem;flex:none}
+.tx{min-width:0}
+.tx b{display:block;font-weight:600;font-size:.97rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx small{display:block;color:var(--mute);font-size:.75rem;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{flex:none;border:0;background:none;font-size:1.2rem;cursor:pointer;color:var(--mute);padding:6px 8px}
+.mini[aria-pressed=true]{color:var(--gold)}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:28px}
+</style>
+</head>
+<body>
+<header><h1>🌿 انطلاقتي</h1><p>الأهم أولاً: أدواتي، يوتيوب، Claude، Gemini، درايف وما يفيد</p></header>
+<div class="wrap">
+<div class="bar">
+  <div class="srch"><input id="q" type="search" placeholder="ابحث في كل الروابط… (اضغط / للوصول السريع)" aria-label="بحث"><button class="add" id="add" type="button">➕ رابط</button></div>
+  <div class="chips" id="chips" role="group" aria-label="المجالات"></div>
+</div>
+<main id="root"></main>
+<footer>النجوم والروابط المضافة تُحفظ في متصفحك أنت فقط. الروابط الخارجية تُفتح في تبويب جديد.</footer>
+</div>
+<script>
+/* كل سطر: رمز|العنوان|الرابط|علامات (t = ضمن الانطلاق السريع، l = ملف من موقعي) */
+const D=[
+{id:"my",n:"🧰 أدواتي (من موقعي)",r:`🏠|الصفحة الرئيسية لموقعي|index.html|tl
+🗺️|خريطة القسم وتصحيح الفروض|adawatostad_v2.html|tl
+🏅|شهادات التقدير|shahadat-taqdir-namadhij.html|tl
+📘|مسك كفايات مسار|kafayat.html|l
+🤖|المصحح الذكي (المساعد التقني)|almossahih-attiqni.html|l
+🗄️|الخزانة|khizana.html|l
+📚|مكتبة بنك جديد|library.html|l
+🎯|مخطط درس «موهبة تنتصر»|mawhiba.html|l`},
+{id:"ai",n:"🧠 الذكاء الاصطناعي",r:`🟠|Claude|https://claude.ai/|t
+✨|Gemini|https://gemini.google.com/|t
+💬|ChatGPT|https://chatgpt.com/
+📓|NotebookLM|https://notebooklm.google.com/
+🧪|Google AI Studio|https://aistudio.google.com/
+🔎|Perplexity|https://www.perplexity.ai/`},
+{id:"yt",n:"▶️ يوتيوب",r:`▶️|يوتيوب|https://www.youtube.com/|t
+🎬|استوديو يوتيوب|https://studio.youtube.com/
+📺|الاشتراكات|https://www.youtube.com/feed/subscriptions
+⏳|المشاهدة لاحقاً|https://www.youtube.com/playlist?list=WL
+🗂️|قوائم التشغيل|https://www.youtube.com/feed/playlists
+🕘|سجل المشاهدة|https://www.youtube.com/feed/history
+🎵|YouTube Music|https://music.youtube.com/
+💡|فيديو محفوظ: تعلم البرمجة بالذكاء|https://www.youtube.com/watch?v=_lGUxrz9I7I
+💰|فيديو محفوظ: منصات التسويق بالعمولة|https://www.youtube.com/watch?v=lxOnR4JOqa8`},
+{id:"gg",n:"📁 جوجل ودرايف",r:`📁|Google Drive|https://drive.google.com/|t
+✉️|Gmail|https://mail.google.com/|t
+📝|Google Docs|https://docs.google.com/document/u/0/
+📊|Google Sheets|https://docs.google.com/spreadsheets/u/0/
+🖥️|Google Slides|https://docs.google.com/presentation/u/0/
+✅|Google Forms|https://forms.google.com/
+📅|التقويم|https://calendar.google.com/
+🖼️|الصور|https://photos.google.com/
+🗒️|Keep|https://keep.google.com/
+🎓|Classroom|https://classroom.google.com/
+🗺️|خرائط Google|https://www.google.com/maps
+🌐|الترجمة|https://translate.google.com/
+📖|كتب Google|https://books.google.com/
+🧩|سوق Chrome|https://chromewebstore.google.com/`},
+{id:"dev",n:"💻 البرمجة ومواقعي",r:`🐙|GitHub|https://github.com/|t
+🏡|موقعي على GitHub Pages|https://mashaallahtarbeyya-cpu.github.io/aitlahcen/
+☁️|Netlify (لوحة التحكم)|https://app.netlify.com/
+🌐|موقعي الشخصي (Netlify)|https://elhassanaitlahcen.netlify.app/
+✍️|مدونة الأستاذ الأدبية|https://modawanaelhassan.blogspot.com/
+📰|Blogger|https://www.blogger.com/
+📚|اقرأ تعلو|https://aitlahcen.mystrikingly.com/
+🖋️|اكتب|https://oktob.io/Aitlahcen
+🧠|MyAutoAssistant (صفّي ذهنك)|https://mashaallahtarbeyya-cpu.github.io/Modakira/
+🔧|MDN (مرجع الويب)|https://developer.mozilla.org/ar/`},
+{id:"des",n:"🎨 تصميم وملفات",r:`🎨|Canva|https://www.canva.com/
+🪄|Microsoft Designer|https://designer.microsoft.com/image-creator
+📄|iLovePDF|https://www.ilovepdf.com/ar
+✂️|تقسيم PDF|https://www.ilovepdf.com/ar/split_pdf
+🗜️|TinyPNG (ضغط الصور)|https://tinypng.com/
+🖌️|Photopea|https://www.photopea.com/
+🧼|إزالة الخلفية|https://www.remove.bg/
+🖼️|Lexica|https://lexica.art/
+📱|توليد APK|https://appsgeyser.com/apk-maker/`},
+{id:"edu",n:"🏫 التعليم والمغرب",r:`🏫|مسار|https://massar.men.gov.ma/|t
+🏛️|وزارة التربية الوطنية|https://www.men.gov.ma/
+📰|تعليم.ما|https://www.taalim.ma/
+🎒|AlloSchool|https://alloschool.com/
+👨‍🏫|موقع د. الحسن أيت بلعيد|https://hassanaitbelaid.blogspot.com/
+🏘️|الجماعة القروية تزمورت|https://www.communesmaroc.com/ar/commune/tazemmourt
+🕌|نقل صلاة الجمعة|https://snrtnews.com/fr/live/live-la-priere-du-vendredi-en-direct-de-la-mosquee-hassan-161326`},
+{id:"ilm",n:"📖 علم ومعرفة",r:`🌿|موقع الشيخ رسلان|https://www.rslan.com/
+📡|البث المباشر|https://www.rslan.com/pages/albth-almbashr
+🎧|الصوتيات والمرئيات|https://www.rslan.com/vad
+📕|المكتبة المقروءة|https://www.rslan.com/books
+📜|الموسوعة الشنقيطية|https://chinguitipedia.com/
+🪶|الديوان (موسوعة الشعر)|https://www.aldiwan.net/
+📚|معجم المعاني|https://www.almaany.com/
+🌍|ويكيبيديا العربية|https://ar.wikipedia.org/
+📗|القرآن الكريم|https://quran.com/`}
+];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let stars=new Set(get('en-stars',[])),custom=get('en-custom',[]),cur='all';
+const cats=[...D.map(c=>({id:c.id,n:c.n})),{id:"mine",n:"⭐ روابطي المضافة"}];
+const items=()=>[].concat(...D.map(c=>c.r.split('\n').map(l=>{const p=l.split('|');return{e:p[0],t:p[1],u:p[2],f:p[3]||'',c:c.id}})),custom.map((x,i)=>({...x,f:'',i})));
+const host=x=>x.f.includes('l')?'ملف من موقعي':(()=>{try{return new URL(x.u).hostname.replace(/^www\./,'')}catch(e){return x.u}})();
+const $=s=>document.querySelector(s),q=$('#q'),root=$('#root'),chips=$('#chips');
+function chip(l,k){const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>{cur=k;q.value='';draw()};chips.append(b)}
+chip('الكل','all');chip('★ نجومي','stars');cats.forEach(c=>chip(c.n,c.id));
+function link(x,cls){const a=document.createElement('a');a.href=x.u;if(!x.f.includes('l')){a.target='_blank';a.rel='noopener noreferrer'}a.className=cls;return a}
+function row(x){
+  const d=document.createElement('div');d.className='row';
+  const a=link(x,'');a.innerHTML=`<span class="ic"></span><span class="tx"><b></b><small></small></span>`;
+  a.querySelector('.ic').textContent=x.e||'🔗';a.querySelector('b').textContent=x.t;a.querySelector('small').textContent=host(x);a.title=x.t;d.append(a);
+  const s=document.createElement('button');s.type='button';s.className='mini';const on=stars.has(x.u);s.textContent=on?'★':'☆';s.setAttribute('aria-pressed',on);s.setAttribute('aria-label','نجمة');
+  s.onclick=()=>{stars.has(x.u)?stars.delete(x.u):stars.add(x.u);put('en-stars',[...stars]);draw()};d.append(s);
+  if(x.i!==undefined){const r=document.createElement('button');r.type='button';r.className='mini';r.textContent='✕';r.setAttribute('aria-label','حذف');r.onclick=()=>{if(confirm('حذف هذا الرابط؟')){custom.splice(x.i,1);put('en-custom',custom);draw()}};d.append(r)}
+  return d;
+}
+function panel(title,list){const p=document.createElement('section');p.className='panel';p.innerHTML='<h3></h3>';p.firstChild.textContent=title;list.forEach(x=>p.append(row(x)));return p}
+function sec(t){const h=document.createElement('h2');h.className='sec';h.textContent=t;root.append(h)}
+function draw(){
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===cur&&!q.value.trim()));
+  root.replaceChildren();const all=items(),t=q.value.trim().toLowerCase();
+  if(t||cur==='stars'){
+    const r=t?all.filter(x=>(x.t+' '+x.u+' '+x.e).toLowerCase().includes(t)):all.filter(x=>stars.has(x.u));
+    if(!r.length){root.innerHTML='<p class="empty">'+(t?'لا توجد نتائج مطابقة.':'لم تضف نجوماً بعد. اضغط ☆ بجانب أي رابط ليظهر هنا.')+'</p>';return}
+    const g=document.createElement('div');g.className='panels';g.append(panel(t?'نتائج البحث':'★ نجومي',r));root.append(g);return;
+  }
+  if(cur==='all'){
+    sec('🚀 الانطلاق السريع');
+    const g=document.createElement('div');g.className='tiles';
+    const seen=new Set();all.filter(x=>x.f.includes('t')).forEach(x=>{if(seen.has(x.u))return;seen.add(x.u);const a=link(x,'tile');a.innerHTML='<span></span>'+'<div></div><small></small>';a.querySelector('span').textContent=x.e;a.querySelector('div').textContent=x.t;a.querySelector('small').textContent=host(x);g.append(a)});
+    root.append(g);
+    if(stars.size){sec('★ نجومي');const p=document.createElement('div');p.className='panels';p.append(panel('المفضلة عندي',all.filter(x=>stars.has(x.u))));root.append(p)}
+    sec('كل المجالات');
+  }
+  const p=document.createElement('div');p.className='panels';
+  cats.filter(c=>cur==='all'||c.id===cur).forEach(c=>{const l=all.filter(x=>x.c===c.id);if(l.length)p.append(panel(c.n,l))});
+  if(!p.children.length)root.innerHTML='<p class="empty">لا روابط هنا بعد. أضف رابطاً بزر ➕.</p>';else root.append(p);
+}
+$('#add').onclick=()=>{
+  const t=prompt('عنوان الرابط:');if(!t)return;let u=prompt('الرابط (https://...):');if(!u)return;
+  if(!/^(https?:|[\w-]+\.html)/i.test(u))u='https://'+u;
+  const c=cats.some(x=>x.id===cur)?cur:'mine';custom.push({e:'🔗',t:t.trim(),u:u.trim(),c});put('en-custom',custom);draw();
+};
+q.addEventListener('input',draw);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+draw();
+</script>
+</body>
+</html>
