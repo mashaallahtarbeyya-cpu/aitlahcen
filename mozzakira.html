@@ -64,6 +64,8 @@ th{font-size:.85rem;color:#fff;background:var(--g2);font-weight:600}
 th:first-child{border-radius:0 8px 0 0}th:last-child{border-radius:8px 0 0 0}
 tr.done td{background:var(--soft)}
 tr.done .note,tr.done .itm{text-decoration:line-through;opacity:.65}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.cal{border-color:transparent;background:none;padding:4px 8px}
 .tag{display:inline-block;padding:1px 10px;border-radius:99px;border:1px solid var(--g2);color:var(--g);font-size:.85rem;background:#fff}
 .pri2{background:var(--gold);border-color:var(--gold);color:#1a1a1a;font-weight:700}
 .pri1{background:var(--soft)}
@@ -75,6 +77,19 @@ tr.done .note,tr.done .itm{text-decoration:line-through;opacity:.65}
 .back{display:block;width:max-content;margin:6px auto 24px;color:#fff;background:var(--g);text-decoration:none;padding:8px 22px;border-radius:99px;font-weight:700}
 .back:hover{background:var(--gold);color:#1a1a1a}
 footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 10px 20px}
+@media screen and (max-width:700px){
+.wrap{overflow:visible}
+table{min-width:0}
+thead{display:none}
+table,tbody,tr,td{display:block;width:100%}
+tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 2px}
+tr.done{background:var(--soft)}
+td{border:0;padding:3px 12px;display:flex;gap:10px;align-items:baseline}
+td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:.82rem;min-width:62px}
+td:empty{display:none}
+td.noprint{justify-content:flex-start;border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+td.empty{display:block}
+}
 #pd:empty{display:none}
 @media screen{#pd{display:none}}
 @media print{
@@ -148,7 +163,7 @@ tr{break-inside:avoid}
     <select id="status"><option value="0">لم يتم</option><option value="1">تم</option></select></div>
   </div>
   <div style="margin-top:10px"><label for="note">تفاصيل (اختياري)</label>
-  <textarea id="note" rows="2" placeholder="مثال: موعد الأسبوع القادم"></textarea></div>
+  <textarea id="note" rows="3" placeholder="مثال: موعد الأسبوع القادم"></textarea></div>
   <div class="bar"><button class="p" id="save">حفظ</button><button id="clear">تفريغ الحقول</button><button id="cancel" hidden>إلغاء التعديل</button></div>
 </section>
 
@@ -204,7 +219,7 @@ function startEdit(d){
   $("add").scrollIntoView();
 }
 $("filter").onchange=render;$("sort").onchange=render;$("q").oninput=render;
-function td(tr,txt){var c=document.createElement("td");if(txt!=null)c.textContent=txt;tr.appendChild(c);return c}
+function td(tr,txt,l){var c=document.createElement("td");if(txt!=null)c.textContent=txt;if(l)c.setAttribute("data-l",l);tr.appendChild(c);return c}
 function late(d){return !d.done&&d.due&&d.due<today()}
 function render(){
   var f=$("filter").value,s=$("sort").value,q=$("q").value.trim(),body=$("rows");body.textContent="";
@@ -230,19 +245,32 @@ function render(){
     var r=document.createElement("tr"),c=td(r,"لا توجد عناصر في هذا العرض");c.colSpan=7;c.className="empty";body.appendChild(r);return}
   list.forEach(function(d){
     var tr=document.createElement("tr");if(d.done)tr.className="done";
-    var c=td(tr);var t=document.createElement("span");t.className="tag";t.textContent=d.type;c.appendChild(t);
-    td(tr,d.item).className="itm";
-    td(tr,d.note).className="note";
-    var pc=td(tr),p=document.createElement("span"),pv=d.pri||0;p.className="tag pri"+pv;p.textContent=PRN[pv];pc.appendChild(p);
-    var dc2=td(tr,d.due?new Date(d.due+"T00:00:00").toLocaleDateString("ar-MA"):"—");if(late(d)){dc2.className="late";dc2.textContent+=" (متأخر)"}
-    var sc=td(tr),b=document.createElement("button");b.textContent=d.done?"✓ تم":"لم يتم";if(d.done)b.className="p";
+    var c=td(tr,null,"النوع");var t=document.createElement("span");t.className="tag";t.textContent=d.type;c.appendChild(t);
+    td(tr,d.item,"الشيء").className="itm";
+    td(tr,d.note,"التفاصيل").className="note";
+    var pc=td(tr,null,"الأولوية"),p=document.createElement("span"),pv=d.pri||0;p.className="tag pri"+pv;p.textContent=PRN[pv];pc.appendChild(p);
+    var dc2=td(tr,d.due?new Date(d.due+"T00:00:00").toLocaleDateString("ar-MA"):"—","الموعد");if(late(d)){dc2.className="late";dc2.textContent+=" (متأخر)"}
+    var sc=td(tr,null,"الحالة"),b=document.createElement("button");b.textContent=d.done?"✓ تم":"لم يتم";if(d.done)b.className="p";
     b.onclick=function(){d.done=!d.done;store();render()};sc.appendChild(b);
     var ac=td(tr);ac.className="noprint";
     var e=document.createElement("button");e.className="edt";e.textContent="تعديل";e.onclick=function(){startEdit(d)};ac.appendChild(e);
+    if(d.due&&!d.done){var cb=document.createElement("button");cb.className="cal";cb.textContent="📅 تذكير";cb.title="أضف الموعد إلى تقويم الهاتف";cb.onclick=function(){toCal(d)};ac.appendChild(cb)}
     var x=document.createElement("button");x.className="del";x.textContent="حذف";
     x.onclick=function(){if(confirm("حذف هذا العنصر؟")){data=data.filter(function(z){return z.id!==d.id});store();render()}};ac.appendChild(x);
     body.appendChild(tr);
   });
+}
+function toCal(d){
+  function e(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+  var p=d.due.replace(/-/g,""),now=new Date();
+  function z(n){return(n<10?"0":"")+n}
+  var st=now.getFullYear()+z(now.getMonth()+1)+z(now.getDate())+"T"+z(now.getHours())+z(now.getMinutes())+"00";
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//aitlahcen//mozakkira//AR","BEGIN:VEVENT","UID:"+d.id+"@aitlahcen","DTSTAMP:"+st,
+  "DTSTART:"+p+"T080000","DTEND:"+p+"T083000","SUMMARY:"+e(d.item+" ("+d.type+")"),"DESCRIPTION:"+e(d.note||""),
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e("غدا: "+d.item),"TRIGGER:-PT12H","END:VALARM",
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e(d.item),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"];
+  var u=URL.createObjectURL(new Blob([L.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}));
+  var a=document.createElement("a");a.href=u;a.download="mawid.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);
 }
 $("prt").onclick=function(){$("pd").textContent=new Date().toLocaleDateString("ar-MA");try{window.print()}catch(e){}};
 $("exp").onclick=function(){
