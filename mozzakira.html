@@ -78,10 +78,17 @@ tr.done .note,tr.done .itm{text-decoration:line-through;opacity:.65}
 .back:hover{background:var(--gold);color:#1a1a1a}
 footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 10px 20px}
 @media screen and (max-width:700px){
-table{min-width:600px;font-size:.82rem}
-th,td{padding:7px 5px}
-.tag{padding:0 7px;font-size:.78rem}
-button.edt,button.del,button.cal{padding:3px 5px;font-size:.8rem}
+.wrap{overflow:visible}
+table{min-width:0}
+thead{display:none}
+table,tbody,tr,td{display:block;width:100%}
+tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 2px}
+tr.done{background:var(--soft)}
+td{border:0;padding:3px 12px;display:flex;gap:10px;align-items:baseline}
+td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:.82rem;min-width:62px}
+td:empty{display:none}
+td.noprint{justify-content:flex-start;border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+td.empty{display:block}
 }
 #pd:empty{display:none}
 @media screen{#pd{display:none}}
