@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواعيد الحصص</title>
+<meta name="theme-color" content="#0a6444">
+<style>
+:root{--g:#0a6444;--g2:#084d34;--line:#d8e0db;--gold:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 18px/1.8 Cairo,Tahoma,Arial,sans-serif;background:#f7f8f7;color:#1c2420;padding:14px}
+.w{max-width:560px;margin:auto}
+h1{background:var(--g);color:#fff;text-align:center;font-size:22px;padding:10px;border-radius:10px 10px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:14px;margin-bottom:14px}
+#next{background:#fde68a;border-radius:8px;padding:8px 12px;font-weight:700;text-align:center;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;margin-bottom:8px}
+.row input[type=text]{grid-column:1/3}
+select,input{font:inherit;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+.del{border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;font-size:20px;cursor:pointer;grid-row:1/3;grid-column:3}
+.opt{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.opt label{font-weight:700;min-width:130px}
+.opt select,.opt input{flex:1;min-width:120px}
+button.b{display:block;width:100%;border:none;border-radius:8px;padding:10px;font:700 18px inherit;font-family:inherit;cursor:pointer;margin-top:8px}
+.add{background:#ecfdf5;color:var(--g2);border:1px solid #a7f3d0!important}
+.go{background:var(--g);color:#fff}
+.go:active{background:var(--g2)}
+ol{padding-inline-start:22px;font-size:16px;color:#374151}
+small{color:#6b7f74;font-size:14px;display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>⏰ مواعيد الحصص</h1>
+<div class="card">
+<p style="font-size:16px;color:#374151;margin-bottom:10px">أدخل أيام حصصك وساعاتها، وحمّل الملف، فتُضاف إلى تقويم هاتفك ويرنّ لك التنبيه كل أسبوع. جدولك يبقى في هاتفك وحده.</p>
+<div id="next" aria-live="polite"></div>
+<div id="rows"></div>
+<button class="b add" id="add" type="button">+ إضافة حصة</button>
+
+<div class="opt"><label for="min">نبّهني</label>
+<select id="min"><option value="0" selected>في الوقت نفسه</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option></select></div>
+<div class="opt"><label for="dur">مدة الحصة</label>
+<select id="dur"><option value="35" selected>35 دقيقة</option><option value="55">55 دقيقة</option><option value="60">ساعة</option><option value="120">ساعتان</option><option value="240">4 ساعات</option></select></div>
+<div class="opt"><label for="until">آخر يوم (اختياري)</label><input type="date" id="until"></div>
+
+<button class="b go" id="dl" type="button">📥 حمّل ملف التقويم</button>
+<small>يُحفظ جدولك في هاتفك تلقائياً.</small>
+<a href="index.html" style="display:block;text-align:center;margin-top:10px;color:#0a6444;font-weight:700;text-decoration:none">← العودة إلى الموقع</a>
+</div>
+<div class="card" style="border-radius:10px">
+<b>بعد التحميل:</b>
+<ol>
+<li>افتح الملف من إشعار التنزيل.</li>
+<li>اختر <b>تقويم Google</b>، واضغط <b>حفظ</b> أو <b>إضافة</b>.</li>
+<li>ستظهر الحصص كل أسبوع، ويرنّ التنبيه في وقته.</li>
+</ol>
+<small>إن عدّلت الجدول وحمّلته ثانية، فاحذف الحصص القديمة من التقويم أولاً حتى لا تتكرر.</small>
+</div>
+</div>
+<script>
+(function(){
+var DAYS=[['SU','الأحد'],['MO','الاثنين'],['TU','الثلاثاء'],['WE','الأربعاء'],['TH','الخميس'],['FR','الجمعة'],['SA','السبت']];
+var DEF=[{d:'MO',t:''},{d:'TU',t:''},{d:'WE',t:''}];
+var KEY='mawaid_v3',$=function(i){return document.getElementById(i)};
+var data={rows:DEF.map(function(r){return{d:r.d,t:r.t,n:''}}),min:'0',dur:'35',until:''};
+try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.rows)data=s}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function draw(){
+var box=$('rows');box.textContent='';
+data.rows.forEach(function(r,i){
+var row=document.createElement('div');row.className='row';
+var sel=document.createElement('select');sel.setAttribute('aria-label','اليوم');
+DAYS.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];if(x[0]===r.d)o.selected=true;sel.appendChild(o)});
+sel.onchange=function(){r.d=sel.value;save();nextInfo()};
+var t=document.createElement('input');t.type='time';t.value=r.t;t.setAttribute('aria-label','الساعة');
+t.onchange=function(){r.t=t.value;save();nextInfo()};
+var n=document.createElement('input');n.type='text';n.placeholder='القسم أو الملاحظة (اختياري)';n.value=r.n||'';
+n.oninput=function(){r.n=n.value;save()};
+var x=document.createElement('button');x.className='del';x.type='button';x.textContent='✕';x.setAttribute('aria-label','حذف');
+x.onclick=function(){data.rows.splice(i,1);save();draw();nextInfo()};
+row.appendChild(sel);row.appendChild(t);row.appendChild(x);row.appendChild(n);
+box.appendChild(row)})}
+$('add').onclick=function(){data.rows.push({d:'MO',t:'08:00',n:''});save();draw()};
+['min','dur','until'].forEach(function(k){$(k).value=data[k]||'';$(k).onchange=function(){data[k]=$(k).value;save()}});
+function pad(n){return(n<10?'0':'')+n}
+function nextOcc(r,from){
+var di=DAYS.map(function(x){return x[0]}).indexOf(r.d),p=(r.t||'00:00').split(':');
+var d=new Date(from.getFullYear(),from.getMonth(),from.getDate(),+p[0],+p[1],0);
+var add=(di-d.getDay()+7)%7;d.setDate(d.getDate()+add);
+if(d<=from)d.setDate(d.getDate()+7);return d}
+function nextInfo(){
+var now=new Date(),best=null;
+data.rows.forEach(function(r){if(!r.t)return;var d=nextOcc(r,now);if(!best||d<best)best=d});
+if(!best){$('next').textContent='لا حصص في الجدول';return}
+var m=Math.round((best-now)/60000),h=Math.floor(m/60),dn=Math.floor(h/24);
+var dayName=DAYS[best.getDay()][1];
+$('next').textContent='الحصة القادمة: '+dayName+' '+pad(best.getHours())+':'+pad(best.getMinutes())+' (بعد '+(dn>0?dn+' يوم و '+(h%24)+' س':h+' س و '+(m%60)+' د')+')'}
+function fmt(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+function esc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+$('dl').onclick=function(){
+var now=new Date(),mins=+$('min').value,dur=+$('dur').value,L=[];
+if(!data.rows.some(function(r){return r.t})){alert('أدخل ساعة حصة واحدة على الأقل');return}
+L.push('BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//aitlahcen//mawaid//AR','CALSCALE:GREGORIAN');
+data.rows.forEach(function(r,i){
+if(!r.t)return;
+var st=nextOcc(r,new Date(now.getFullYear(),now.getMonth(),now.getDate()-1,23,59)),en=new Date(st.getTime()+dur*60000);
+var rule='FREQ=WEEKLY;BYDAY='+r.d;
+if(data.until){var u=data.until.replace(/-/g,'');rule+=';UNTIL='+u+'T235959'}
+L.push('BEGIN:VEVENT','UID:'+r.d+'-'+r.t.replace(':','')+'-'+i+'@aitlahcen',
+'DTSTAMP:'+fmt(now)+'Z','DTSTART:'+fmt(st),'DTEND:'+fmt(en),'RRULE:'+rule,
+'SUMMARY:'+esc('حصة'+(r.n?' - '+r.n:'')),
+'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(mins?'حصة بعد '+mins+' دقيقة':'حان الموعد'),'TRIGGER:-PT'+mins+'M','END:VALARM','END:VEVENT')});
+L.push('END:VCALENDAR');
+var blob=new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mawaid-alhisas.ics';
+document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+draw();nextInfo();setInterval(nextInfo,30000);
+})();
+</script>
+</body>
+</html>
