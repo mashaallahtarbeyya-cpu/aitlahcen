@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اليوم العالمي للغة العربية</title>
+<style>
+:root{--g1:#1a5c3a;--g2:#2a7a50;--g3:#e7f3ec;--gold:#e8a020;--bar:#065f46}
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--g3);color:#16301f;margin:0;line-height:1.9}
+.top{background:var(--bar);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
+.top a,.top button{background:#fff;color:var(--bar);border:0;border-radius:20px;padding:8px 18px;font:bold 16px Tahoma;text-decoration:none;cursor:pointer}
+header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;text-align:center;padding:30px 15px 22px;border-bottom:5px solid var(--gold)}
+header .orn{color:var(--gold);font-size:26px;letter-spacing:10px}
+header h1{margin:6px 0;font-size:clamp(28px,6vw,42px)}
+header p{margin:0;font-size:19px;opacity:.95}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:16px 10px;position:sticky;top:0;background:var(--g3);z-index:5}
+nav a,nav button{background:var(--g1);color:#fff;border:0;border-radius:30px;padding:12px 22px;font:bold 18px Tahoma;text-decoration:none;cursor:pointer}
+nav button.gold{background:var(--gold);color:#3a2600}
+nav button:focus-visible,.speak:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:10px 15px 50px}
+.card{background:#fff;border-top:6px solid var(--g1);border-radius:14px;padding:22px 24px;margin:18px 0;box-shadow:0 2px 8px #0001;scroll-margin-top:80px}
+.card h2{margin:0 0 8px;color:var(--g1);font-size:26px}
+.card p{margin:0 0 14px;font-size:22px}
+.speak{background:var(--gold);color:#3a2600;border:0;border-radius:30px;padding:12px 26px;font:bold 20px Tahoma;cursor:pointer}
+.speak.on{background:var(--g1);color:#fff}
+#q{font-size:28px;font-weight:bold;color:var(--g1);min-height:90px;background:var(--g3);border-radius:12px;padding:18px;margin-bottom:14px}
+.opt{display:block;width:100%;margin:10px 0;padding:16px;font:bold 22px Tahoma;border:2px solid var(--g1);background:#fff;color:var(--g1);border-radius:14px;cursor:pointer}
+.opt:hover{background:var(--g3)}
+.opt.bad{border-color:#b3261e;color:#b3261e}
+#msg{font-size:22px;font-weight:bold;min-height:36px;color:var(--g2)}
+#warn{display:none;background:#fff3d6;border-right:6px solid var(--gold);padding:12px 16px;margin:14px 0;border-radius:10px;font-size:18px}
+footer{text-align:center;color:var(--g1);padding:20px;font-weight:bold}
+@media(max-width:600px){.card p{font-size:20px}.opt{font-size:20px}}
+</style>
+</head>
+<body>
+
+<div class="top">
+<button onclick="history.back()">العودة</button>
+<a href="index.html">الأصلي</a>
+<a href="bank-almaaloma.html">البنك</a>
+<a href="khizana.html">الخزانة</a>
+</div>
+
+<header>
+<div class="orn">❖ ❖ ❖</div>
+<h1>اليوم العالمي للغة العربية</h1>
+<p>18 دجنبر من كل سنة · اضغط على أي زر 🔊 لتسمع الصوت</p>
+</header>
+
+<nav>
+<button class="gold" onclick="playAll()">▶ اسمع الصفحة كاملة</button>
+<button onclick="stopAll()">⏹ إيقاف</button>
+<a href="#story">حوار اللغة</a>
+<a href="#facts">نبذة</a>
+</nav>
+
+<main>
+<div id="warn">⚠ لم أجد صوتًا عربيًا في هذا الجهاز. ثبّت صوت العربية من إعدادات الهاتف (تحويل النص إلى كلام) ثم أعد فتح الصفحة.</div>
+
+<section class="card" id="story">
+<h2>💚 اليتيمة تتكلم معكم</h2>
+<div id="q">اضغط «ابدأ» لتسمع صوتها</div>
+<div id="answers"><button class="speak" onclick="start()">▶ ابدأ</button></div>
+<div id="msg"></div>
+</section>
+
+<section class="card" id="facts">
+<h2>متى نحتفل بها؟</h2>
+<p data-s>في 18 دجنبر من كل سنة، وهو اليوم الذي اعتمدت فيه الأمم المتحدة اللغة العربية لغة رسمية.</p>
+<button class="speak" onclick="say(this)">🔊 اسمع</button>
+</section>
+
+<section class="card">
+<h2>لماذا هي عظيمة؟</h2>
+<p data-s>هي لغة القرآن الكريم، ولغة الشعر والأدب، ويتكلم بها أكثر من 400 مليون إنسان.</p>
+<button class="speak" onclick="say(this)">🔊 اسمع</button>
+</section>
+
+<section class="card">
+<h2>ما سرها؟</h2>
+<p data-s>حرف الضاد لا يوجد في لغة أخرى، لذلك تسمى لغة الضاد. وبجذر واحد تصنع عشرات الكلمات: كتب، كاتب، مكتبة، كتاب.</p>
+<button class="speak" onclick="say(this)">🔊 اسمع</button>
+</section>
+
+<section class="card">
+<h2>رسالتنا اليوم</h2>
+<p data-s>أنا لست يتيمة ما دام أبنائي يتكلمون بي، ويقرؤون بي، ويفتخرون بي.</p>
+<button class="speak" onclick="say(this)">🔊 اسمع</button>
+</section>
+</main>
+
+<footer>❖ كل عام ولغتنا العربية بخير ❖</footer>
+
+<script>
+let voice=null,current=null;
+function pickVoice(){
+  const v=speechSynthesis.getVoices();
+  voice=v.find(x=>/^ar/i.test(x.lang))||null;
+  document.getElementById('warn').style.display=(v.length&&!voice)?'block':'none';
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+
+const CLIPS={start:'01.m4a'};
+let clip=null;
+function stopClip(){if(clip){clip.pause();clip=null}}
+function playClip(src,fallbackText,done){
+  stopClip();
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const a=new Audio(src);clip=a;
+  a.onended=()=>{clip=null;if(done)done()};
+  a.onerror=()=>{clip=null;speak(fallbackText,done)};
+  a.play().catch(()=>{clip=null;speak(fallbackText,done)});
+}
+function speak(text,done){
+  stopClip();
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const parts=text.split(/(?<=[.!؟?:])\s+/).filter(Boolean);
+  parts.forEach((p,k)=>{
+    const u=new SpeechSynthesisUtterance(p);
+    u.lang=voice?voice.lang:'ar-SA';
+    if(voice)u.voice=voice;
+    u.rate=0.85;
+    if(k===parts.length-1&&done)u.onend=done;
+    speechSynthesis.speak(u);
+  });
+}
+function reset(){document.querySelectorAll('.speak.on').forEach(b=>{b.classList.remove('on');b.textContent='🔊 اسمع'})}
+function say(btn){
+  if(btn.classList.contains('on')){stopAll();return}
+  reset();
+  btn.classList.add('on');btn.textContent='⏹ إيقاف';
+  const t=btn.parentElement.querySelector('h2').textContent+'. '+btn.parentElement.querySelector('p').textContent;
+  speak(t,reset);
+}
+function stopAll(){stopClip();speechSynthesis.cancel();reset()}
+function playAll(){
+  stopAll();
+  const t=[...document.querySelectorAll('#facts,#facts~section')].map(s=>s.querySelector('h2').textContent+'. '+s.querySelector('p').textContent).join(' ');
+  speak('اليوم العالمي للغة العربية. '+t);
+}
+
+const steps=[
+{q:"أنا هنا... وحيدة... هل تعرفونني؟ من أنا؟",a:["اللغة الفرنسية","اللغة العربية","اللغة الإنجليزية"],ok:1,reply:"نعم، أنا أمكم... أنا اللغة العربية"},
+{q:"لماذا تركتموني وتحدثتم بغيري؟ ماذا تقولون لي؟",a:["لن نعود","نعتذر وسنعود إليك","لا نعرفك"],ok:1,reply:"كنت أنتظر هذه الكلمة... قلبي فرح بكم"},
+{q:"تحدي: ما معنى كلمة Like بالعربية؟",a:["إعجاب","تعليق","مشاركة"],ok:0,reply:"أحسنتم! ما زلتم تعرفونني"},
+{q:"أنا لغة ماذا؟",a:["لغة القرآن والشعر","لغة الألعاب فقط","لغة قديمة انتهت"],ok:0,reply:"أنا حية ما دمتم تتكلمون بي"},
+{q:"هل تعدونني أن تعودوا إلي؟",a:["نعدك يا أمنا","ربما","لا"],ok:0,reply:"رجع أبنائي... لم أعد يتيمة 💚"}
+];
+let i=0;
+const $=id=>document.getElementById(id);
+
+function start(){
+  i=0;
+  $('q').textContent="السلام عليكم ورحمة الله وبركاته";
+  playClip(CLIPS.start,"السلام عليكم ورحمة الله وبركاته");
+  $('answers').innerHTML='<button class="speak" onclick="show()">التالي ▶</button>';
+}
+function show(){
+  $('msg').textContent='';
+  $('q').textContent=steps[i].q;
+  speak(steps[i].q);
+  const box=$('answers');box.innerHTML='';
+  steps[i].a.forEach((t,n)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=t;
+    b.onclick=()=>{
+      if(n===steps[i].ok){
+        $('msg').textContent=steps[i].reply;
+        speak(steps[i].reply);
+        box.innerHTML='';
+        const next=document.createElement('button');
+        next.className='speak';
+        const last=i===steps.length-1;
+        next.textContent=last?'🔁 أعد الحوار':'السؤال التالي ▶';
+        next.onclick=()=>{
+          if(!last){i++;show()}
+          else{start();document.getElementById('facts').scrollIntoView({behavior:'smooth'})}
+        };
+        box.appendChild(next);
+      }else{
+        b.classList.add('bad');
+        $('msg').textContent="لا، فكروا مرة أخرى يا أبنائي";
+        speak("لا، فكروا مرة أخرى يا أبنائي");
+      }
+    };
+    box.appendChild(b);
+  });
+}
+</script>
+</body>
+</html>
