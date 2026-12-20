@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--g1);padding:20px;font-weight:bold}
 </nav>
 
 <main>
-<div id="warn">⚠ لم أجد صوتًا عربيًا في هذا الجهاز. ثبّت صوت العربية من إعدادات الهاتف (تحويل النص إلى كلام) ثم أعد فتح الصفحة.</div>
+<div id="warn">⚠ لا يوجد صوت عربي في هذا الجهاز، لذلك أوقفتُ القراءة الصوتية حتى لا تُنطق العربية بلغة أخرى. جرّب متصفح Microsoft Edge، أو ثبّت صوت العربية من إعدادات النطق في النظام. (تسجيل 01.m4a يعمل دائمًا.)</div>
 
 <section class="card" id="story">
 <h2>💚 اليتيمة تتكلم معكم</h2>
@@ -96,8 +96,9 @@ footer{text-align:center;color:var(--g1);padding:20px;font-weight:bold}
 <script>
 let voice=null,current=null;
 function pickVoice(){
-  const v=speechSynthesis.getVoices();
-  voice=v.find(x=>/^ar/i.test(x.lang))||null;
+  var v=speechSynthesis.getVoices();
+  var ar=v.filter(function(x){return /^ar/i.test(x.lang)});
+  voice=ar.find(function(x){return /natural|online/i.test(x.name)})||ar[0]||null;
   document.getElementById('warn').style.display=(v.length&&!voice)?'block':'none';
 }
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
@@ -117,6 +118,8 @@ function speak(text,done){
   stopClip();
   if(!('speechSynthesis' in window))return;
   speechSynthesis.cancel();
+  pickVoice();
+  if(speechSynthesis.getVoices().length&&!voice){if(done)done();return}
   const parts=text.split(/(?<=[.!؟?:])\s+/).filter(Boolean);
   parts.forEach((p,k)=>{
     const u=new SpeechSynthesisUtterance(p);
