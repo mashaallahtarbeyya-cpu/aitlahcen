@@ -38,6 +38,8 @@ header{background:linear-gradient(#e7f3ec,#f4f7f5);text-align:center;padding:22p
 h1{color:var(--g);font-size:30px;line-height:1.6;margin:2px 0}
 .sub{color:var(--mut);font-size:14px}
 .dates{display:inline-block;margin-top:8px;font-size:13px;color:#8a5a00;background:#fff7e0;border:1px solid #f3e3b8;border-radius:20px;padding:0 14px}
+.cta{display:inline-block;margin-top:14px;background:var(--gold);color:#1c2420;font-weight:700;font-size:17px;line-height:1.8;padding:6px 24px;border-radius:30px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.cta:hover{background:var(--g2);color:#fff}
 nav.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:14px auto 0}
 nav.chips a{background:#fff;border:2px solid var(--g2);color:var(--g);text-decoration:none;font-weight:700;font-size:14px;padding:2px 16px;border-radius:30px}
 nav.chips a:hover{background:var(--g2);color:#fff}
@@ -63,7 +65,7 @@ footer{background:var(--bar);color:#d1e7dd;text-align:center;font-size:14px;padd
 footer a{color:#fcd34d;text-decoration:none;font-weight:700;margin:0 8px}
 .top{position:fixed;bottom:16px;left:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 @media(max-width:600px){h1{font-size:24px}body{font-size:16px}}
-@media print{.bar,nav.chips,.top,.btn{display:none}section{box-shadow:none;break-inside:avoid}}
+@media print{.bar,nav.chips,.top,.btn,.cta{display:none}section{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -80,6 +82,7 @@ footer a{color:#fcd34d;text-decoration:none;font-weight:700;margin:0 8px}
 <h1>اليوم العالمي للغة العربية</h1>
 <p class="sub">حقيبة الاحتفال: كلمة وإذاعة مدرسية وتقرير نشاط وأنشطة صفية</p>
 <span class="dates">نُشر في 20 دجنبر 2026 · آخر تحديث: 20 دجنبر 2026</span>
+<div><a class="cta" href="alaarabya.html">💚 اقرأ حوار اللغة العربية مع أبنائها</a></div>
 <nav class="chips" aria-label="أقسام الصفحة">
 <a href="#nabdha">نبذة</a>
 <a href="#kalima">كلمة الصباح</a>
