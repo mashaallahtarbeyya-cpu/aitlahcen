@@ -269,5 +269,44 @@ resume($('resumeAudio'),'quran_audio_position');
 
 })();
 </script>
+  <script>
+(function(){
+var btn=document.getElementById('rahmanBtn'),
+    box=document.getElementById('rahmanBox'),
+    rah=document.getElementById('rahmanAudio'),
+    baq=document.getElementById('baqaraAudio');
+if(!btn||!box||!rah)return;
+
+btn.addEventListener('click',function(){
+  var show=box.hidden;
+  box.hidden=!show;
+  btn.setAttribute('aria-expanded',show);
+  if(show){
+    if(baq)baq.pause();
+    var p=rah.play();
+    if(p&&p.catch)p.catch(function(){});
+  }else{
+    rah.pause();
+  }
+});
+
+/* حفظ مكان التوقف لكل سورة */
+function keep(a,key){
+  if(!a)return;
+  try{
+    a.addEventListener('loadedmetadata',function(){
+      var v=parseFloat(localStorage.getItem(key));
+      if(v>0&&v<a.duration)a.currentTime=v;
+    });
+    a.addEventListener('timeupdate',function(){
+      localStorage.setItem(key,a.currentTime);
+    });
+    a.addEventListener('ended',function(){localStorage.removeItem(key)});
+  }catch(e){}
+}
+keep(baq,'quran_baqara_position');
+keep(rah,'quran_rahman_position');
+})();
+</script>
 </body>
 </html>
