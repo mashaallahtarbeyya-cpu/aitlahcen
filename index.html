@@ -349,5 +349,27 @@ if(cnt)$('news-sec').hidden=false;
 <a href="myfavourit.html">خطة البحث</a>
    <!-- زر المرشد العائم -->
 <a href="murshid.html" style="position:fixed;bottom:16px;right:16px;z-index:60;background:var(--g);color:#fff;border:2px solid var(--gold);border-radius:30px;padding:8px 18px;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3)">❖ اسأل المرشد</a>
+<script>
+(function(){
+var B=[
+{a:'ومن اتخذ الغراب له دليلا',b:'يمرّ به على جيف الكلاب'}
+/* لإضافة بيت جديد: ضع فاصلة بعد السطر السابق، ثم انسخ السطر نفسه وعدّله */
+];
+var box=document.getElementById('byt-list');
+function show(){
+var x=B.slice().sort(function(){return Math.random()-.5}).slice(0,3);
+box.textContent='';
+x.forEach(function(v,i){
+if(i){var s=document.createElement('div');s.textContent='❖';s.style.cssText='color:#e8a020;margin:6px 0';box.appendChild(s)}
+var p=document.createElement('div');
+p.style.cssText='font-size:17px;line-height:2;color:#1a5c3a;font-weight:700';
+p.textContent=v.a+(v.b?' ... '+v.b:'');
+box.appendChild(p);
+});
+}
+document.getElementById('byt-more').onclick=show;
+show();
+})();
+</script>
 </body>
   </html>
