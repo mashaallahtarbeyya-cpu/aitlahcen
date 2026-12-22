@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من محفوظ الأستاذ: أبيات شعرية للحفظ والمراجعة</title>
+<meta name="description" content="أبيات شعرية من محفوظ الأستاذ الحسن أيت لحسن، يرددها في قاعة الدرس ويراجعها التلاميذ هنا، مع معنى كل بيت.">
+<link rel="canonical" href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/abyat.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:19px/2.1 Tahoma,Arial,sans-serif;background:#e7f3ec;color:#1c2420;padding-bottom:24px}
+.top{background:#065f46;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+.top a,.top button{font:bold 15px Tahoma;color:#fff;background:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:3px 16px;text-decoration:none;cursor:pointer}
+header{background:#1a5c3a;color:#fff;text-align:center;padding:22px 12px;border-bottom:4px solid #e8a020}
+header div{color:#e8a020}
+h1{font-size:27px}
+main{max-width:720px;width:calc(100% - 24px);margin:16px auto}
+#q{width:100%;padding:10px 14px;border:1px solid #cfe3d6;border-radius:8px;font:16px Tahoma;margin-bottom:14px}
+.card{background:#fff;border-top:5px solid #1a5c3a;border-radius:8px;padding:14px 20px;margin-bottom:14px}
+.v{font-size:20px;font-weight:700;color:#1a5c3a;line-height:2.1}
+.m{font-size:16px;color:#4b5563;margin-top:4px}
+.r{font-size:14px;color:#8a5a00}
+.n{text-align:center;color:#4b5563;font-size:16px}
+</style>
+</head>
+<body>
+<div class="top">
+<button onclick="history.back()">العودة</button>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/">الأصلي</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/bank-almaaloma/">البنك</a>
+<a href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/khizana.html">الخزانة</a>
+</div>
+<header><div>❖ ❖ ❖</div><h1>من محفوظ الأستاذ</h1>أبيات تُراجع وتُحفظ</header>
+<main>
+<input id="q" placeholder="🔍 ابحث في الأبيات…">
+<div id="all"></div>
+<p class="n" id="cnt"></p>
+</main>
+<script src="abyat.js?v=1"></script>
+<script>
+(function(){
+var B=(window.ABYAT||[]).slice().reverse(),box=document.getElementById('all');
+function draw(f){
+box.textContent='';
+var n=0;
+B.forEach(function(v){
+var t=v.a+' '+(v.b||'')+' '+(v.m||'')+' '+(v.r||'');
+if(f&&t.indexOf(f)<0)return;
+n++;
+var c=document.createElement('div');c.className='card';
+var p=document.createElement('div');p.className='v';p.textContent=v.a+(v.b?' ... '+v.b:'');
+c.appendChild(p);
+if(v.m){var m=document.createElement('div');m.className='m';m.textContent='المعنى: '+v.m;c.appendChild(m)}
+if(v.r){var r=document.createElement('div');r.className='r';r.textContent='— '+v.r;c.appendChild(r)}
+box.appendChild(c);
+});
+document.getElementById('cnt').textContent=n?'عدد الأبيات: '+n:'لا نتائج.';
+}
+document.getElementById('q').oninput=function(){draw(this.value.trim())};
+draw('');
+})();
+</script>
+</body>
+</html>
