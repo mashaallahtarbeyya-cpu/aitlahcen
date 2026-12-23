@@ -39,7 +39,7 @@ main{max-width:720px;width:calc(100% - 24px);margin:16px auto}
 <div id="all"></div>
 <p class="n" id="cnt"></p>
 </main>
-<script src="abyat.js?v=1"></script>
+<script src="abyat.js?v=2"></script>
 <script>
 (function(){
 var B=(window.ABYAT||[]).slice().reverse(),box=document.getElementById('all');
@@ -57,7 +57,7 @@ if(v.m){var m=document.createElement('div');m.className='m';m.textContent='ال�
 if(v.r){var r=document.createElement('div');r.className='r';r.textContent='— '+v.r;c.appendChild(r)}
 box.appendChild(c);
 });
-document.getElementById('cnt').textContent=n?'عدد الأبيات: '+n:'لا نتائج.';
+document.getElementById('cnt').textContent=n?'عدد الأبيات: '+n:(window.ABYAT?'لا نتائج.':'تعذّر تحميل الأبيات: تأكد أن ملف abyat.js موجود بجوار هذه الصفحة، وأن بين كل بيتين فاصلة (عدا الأخير).');
 }
 document.getElementById('q').oninput=function(){draw(this.value.trim())};
 draw('');
