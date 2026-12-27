@@ -224,8 +224,7 @@ function startQuiz() {
 
   // تنبيه فوري إلى هاتف الأستاذ عبر ntfy.sh
   fetch('https://ntfy.sh/5GQXx91WYtTcH6n2', {
-    method: 'POST',
-    body: `🎓 انضم تلميذ جديد للاختبار:\nالاسم: ${name}\nالمستوى: ${level}`,
+    method: 'POST',     body: `🎓 انضم تلميذ جديد للاختبار\nالمستوى: ${level}`,
     headers: { 'Title': 'Fadaa Tilmid Alert', 'Priority': 'high' }
   }).catch(err => console.log('Notification error:', err));
 
