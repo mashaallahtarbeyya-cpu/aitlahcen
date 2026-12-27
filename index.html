@@ -365,29 +365,85 @@ if(cnt)$('news-sec').hidden=false;
 <a href="murshid.html" style="position:fixed;bottom:16px;right:16px;z-index:60;background:var(--g);color:#fff;border:2px solid var(--gold);border-radius:30px;padding:8px 18px;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3)">❖ اسأل المرشد</a>
 <script src="abyat.js?v=1"></script>
 <script>
+/* ===== من محفوظ الأستاذ: الأبيات + الومضات ===== */
 (function(){
-var B=window.ABYAT||[],box=document.getElementById('byt-list');
+var B=window.ABYAT||[];
+var box=document.getElementById('byt-list'),more=document.getElementById('byt-more');
+if(!box||!more)return;
+var card=more.parentNode;
+
+function el(tag,cls,text,css){
+var e=document.createElement(tag);
+if(cls)e.className=cls;
+if(text)e.textContent=text;
+if(css)e.style.cssText=css;
+return e;
+}
+
+/* الأبيات: ثلاثة عشوائية */
 function show(){
+if(!B.length)return;
 var x=B.slice().sort(function(){return Math.random()-.5}).slice(0,3);
 box.textContent='';
 x.forEach(function(v,i){
-if(i){var s=document.createElement('div');s.textContent='❖';s.style.cssText='color:#e8a020;margin:6px 0';box.appendChild(s)}
-var p=document.createElement('div');
-p.style.cssText='font-size:17px;line-height:2;color:#1a5c3a;font-weight:700';
-p.textContent=v.a+(v.b?' ... '+v.b:'');
-box.appendChild(p);
+if(i)box.appendChild(el('div','','❖','color:#e8a020;margin:6px 0'));
+box.appendChild(el('div','',v.a+(v.b?' ... '+v.b:''),'font-size:17px;line-height:2;color:#1a5c3a;font-weight:700'));
 });
-if(B.length>=4&&!document.getElementById('byt-all')){
-var a=document.createElement('a');a.id='byt-all';a.className='btn light block';a.href='abyat.html';a.textContent='📜 كل الأبيات';
-document.getElementById('byt-more').parentNode.appendChild(a);
 }
-if(!document.getElementById('wamda-btn')){
-var w=document.createElement('a');w.id='wamda-btn';w.className='btn light block';w.href='qiraa-riyad-alwamid.html';w.textContent='✨ قراءات في فن الومضة';
-document.getElementById('byt-more').parentNode.appendChild(w);
+more.onclick=show;
+show();
+
+if(B.length>=4){
+var all=el('a','btn light block','📜 كل الأبيات');
+all.href='abyat.html';
+card.appendChild(all);
 }
+
+/* الومضات */
+var wrap=el('div','','','border-top:1px solid var(--line);margin-top:12px;padding-top:8px');
+wrap.appendChild(el('b','','✨ من فن الومضة','display:block;color:var(--g);font-size:17px;margin-bottom:4px'));
+
+function wamda(title,text){
+var d=el('details','','','border:1px solid var(--line);border-radius:8px;margin-top:6px;text-align:right');
+d.appendChild(el('summary','',title,'cursor:pointer;color:var(--g);font-weight:700;font-size:15px;padding:6px 10px'));
+var t=el('div','',text,'font:400 19px/2.1 Amiri,serif;color:var(--ink);white-space:pre-line;padding:0 12px 10px');
+d.appendChild(t);
+wrap.appendChild(d);
+return t;
 }
-document.getElementById('byt-more').onclick=show;
+
+wamda('ادَّعى الحداثة، أصبح في المؤخرة',
+'مقامُ مَن ظنَّ أنَّ الحداثةَ في التَّنَكُّرِ للأصل، فصارَ صدىً لغيرِهِ، والصدى لا يسبقُ الصوتَ أبداً. هنا ومضةٌ لكلِّ لاهثٍ خلفَ قشورِ العصرِ وهو خاوٍ من رُوحِهِ؛ فالحداثةُ الحقَّةُ هي أن تبتكرَ من عمقِ ذاتك، لا أن تكونَ آخِرَ مَن يركبُ موجةً لا يعرفُ مَصْدَرَها.');
+
+var sharwah=wamda('شروه بثمن بخس','');
+var link=el('a','','اقرأ الومضة في المدونة','color:var(--g)');
+link.href='https://modawanaelhassan.blogspot.com/2026/04/-_01065889833.html';
+sharwah.appendChild(link);
+
+wamda('قراءة في رياض الوميض','«أهداها كتاباً؛ وجده في القمامة.»');
+
+var full=el('a','btn light block','💬 كل الومضات والقراءة والتعليقات');
+full.href='wamadat.html';
+wrap.appendChild(full);
+card.appendChild(wrap);
+
+/* نص «شروه بثمن بخس» يُقرأ من المدونة */
+window.showWamdaHome=function(j){
+try{
+var doc=new DOMParser().parseFromString(j.entry.content.$t,'text/html');
+doc.querySelectorAll('script,style,iframe').forEach(function(e){e.remove()});
+doc.querySelectorAll('br,p,div,h1,h2,h3,h4,li,blockquote').forEach(function(e){e.appendChild(doc.createTextNode('\n'))});
+var text=doc.body.textContent.split('مواضيع ذات صلة')[0].split('\n').map(function(s){return s.trim()}).filter(Boolean).join('\n');
+if(text)sharwah.textContent=text;
+}catch(e){}
+};
+var s=document.createElement('script');
+s.src='https://modawanaelhassan.blogspot.com/feeds/posts/default/1507359066327084317?alt=json-in-script&callback=showWamdaHome';
+document.body.appendChild(s);
 })();
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
