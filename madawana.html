@@ -15,10 +15,12 @@ header h1{font-size:24px;line-height:1.5}
 header p{font-size:15px;opacity:.92}
 main{max-width:860px;margin:auto;padding:14px 12px 60px}
 .tools{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+html,body{overflow-x:hidden}
 #q{width:100%;padding:10px 12px;font:inherit;font-size:17px;border:1px solid var(--line);border-radius:10px;background:#fff}
 #q:focus{outline:2px solid var(--gold)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{font:inherit;font-size:14px;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:99px;padding:1px 12px;cursor:pointer}
+.chips.more{max-height:150px;overflow-y:auto;padding:2px}
+.chip{max-width:100%;overflow-wrap:anywhere;font:inherit;font-size:14px;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:99px;padding:1px 12px;cursor:pointer}
 .chip.on{background:var(--g);color:#fff}
 .bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin:8px 2px;gap:8px;flex-wrap:wrap}
 .bar select{font:inherit;font-size:14px;padding:2px 6px;border:1px solid var(--line);border-radius:6px}
@@ -44,8 +46,8 @@ main{max-width:860px;margin:auto;padding:14px 12px 60px}
 <div class="top"><a href="index.html">← العودة إلى الموقع</a></div>
 <div class="tools">
 <input type="search" id="q" placeholder="🔍 ابحث في عناوين المدونة" aria-label="بحث">
-<div class="chips" id="chips"></div>
 </div>
+<div class="chips" id="chips"></div>
 <div class="bar"><span id="cnt"></span>
 <label>الترتيب: <select id="sort"><option value="new">الأحدث</option><option value="old">الأقدم</option></select></label></div>
 <div id="list"></div>
@@ -59,6 +61,7 @@ var BLOG="https://modawanaelhassan.blogspot.com";
 var FALLBACK=[{"t": "قصيدة تسيل رقة وعذوبة .", "u": "https://modawanaelhassan.blogspot.com/2026/11/Adabattarbya.html"}, {"t": "أدوات الذكاء الاصطناعي الموجهة للمعلمين.", "u": "https://modawanaelhassan.blogspot.com/2026/11/ALMOSSTAJAD8ATTARBAWI.html"}, {"t": "العين حق ولو كان بالإعجاب.", "u": "https://modawanaelhassan.blogspot.com/2026/11/alaain-haq.html"}, {"t": "لماذا عليك قراءة كتاب نظرية الفستق؟ (مع رابط الشراء).", "u": "https://modawanaelhassan.blogspot.com/2026/11/fustok-theory-book-review.html"}, {"t": "ذكرى.", "u": "https://modawanaelhassan.blogspot.com/2026/11/blog-post.html"}, {"t": "\"عندما يكتب الأطفال آلامهم.. قصة تلميذة من حرقة التفكك إلى ملاذ القلم\"", "u": "https://modawanaelhassan.blogspot.com/2026/09/adabnafssi.html"}, {"t": "ما وراءَ الجمود: رحلةُ استعادةِ البصيرةِ المفقودة.", "u": "https://modawanaelhassan.blogspot.com/2026/07/%20al-basira-inner-vision.html"}, {"t": "الاستقلال عن الضجيج.", "u": "https://modawanaelhassan.blogspot.com/2026/06/-_01123744903.html"}, {"t": "في حضرة الجمال.. حين لا يُسمعُ إلا صوتُ النبل.", "u": "https://modawanaelhassan.blogspot.com/2026/06/-%20.html"}, {"t": "بذورٌ نغرسها اليوم.. لنقطف أماناً غداً.", "u": "https://modawanaelhassan.blogspot.com/2026/06/seeds-of-future-parenting-guide%20%20.html"}, {"t": "دعاءٌ من القلب لكل عابر.", "u": "https://modawanaelhassan.blogspot.com/2026/06/%20%20.html"}, {"t": "تجربة إنسانية.", "u": "https://modawanaelhassan.blogspot.com/2026/06/-.html"}, {"t": "حوار: مَعْنَى المَعْجِزَةِ الخَفِيَّة.", "u": "https://modawanaelhassan.blogspot.com/2026/06/--.html"}, {"t": "عيد الروح: تجليات التمكين ونصر الوعي على الوهم.", "u": "https://modawanaelhassan.blogspot.com/2026/05/ali-spirit-eid-victory-2026.html"}, {"t": "حسدوه على شسع النعل.", "u": "https://modawanaelhassan.blogspot.com/2026/05/Alhassad.html"}, {"t": "عناوين المدونة.", "u": "https://modawanaelhassan.blogspot.com/2026/05/blog-post.html"}, {"t": "لاَمِيةُ الشَّنْفَرَى.", "u": "https://modawanaelhassan.blogspot.com/2026/05/-_01647485063.html"}, {"t": "رثاء علامة سوس رحمه الله.", "u": "https://modawanaelhassan.blogspot.com/2026/05/-_02132362874.html"}, {"t": "من أعلام سوس الشاعر المغربي السوسي عبد الله العاطفي التتكي.", "u": "https://modawanaelhassan.blogspot.com/2026/05/-.html"}, {"t": "علمي بِأَنّي أَذوقُ المَوتَ نَغَّصَ لي طيبَ الحَياةِ فَما تَصفو الحَياةُ لِيا.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0886327978.html"}, {"t": "أنا الشمس في جو العلوم منيرةً ولكنّ عيبي أنّ مطلعِيَ الغرب.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01391365327.html"}, {"t": "العقبة المسكوت عنها في \"مدرسة المشروع\"", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0805320653.html"}, {"t": "تأملات في فلسفةِ المتاحِ وسقفِ التوقعات.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0949880309.html"}, {"t": "حينما أزور المقابر.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0281486721.html"}, {"t": "\"أبوهُ لا يملكُ دراجة.. طالَبَهُ بالسيارة!\"", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0780082628.html"}, {"t": "(مِن وحيِ الاستثناءِ النبويّ).", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01067031875.html"}, {"t": "البوح", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0569039686.html"}, {"t": "مستجد تربوي: زلزال \"الريادة\" يضرب إقليم تارودانت", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_03553435.html"}, {"t": "جهاد وانتصار.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01665026706.html"}, {"t": "المثل الامازيغي الخالد\"طج اغ تور يوفي\"", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0336981761.html"}, {"t": "خاتمة الفخر والإصلاح.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01401515890.html"}, {"t": "تصدير الإصلاح والشفقة .", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_087657436.html"}, {"t": "حين تنطق الـسـَّجـِيـَّة.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01900340728.html"}, {"t": "مَقامُ الـوَجَلِ وَمَلاذُ \"أَنـَس\"", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0285902813.html"}, {"t": "هكذا أبدعت أروى.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01596368780.html"}, {"t": "[حِوارُ الأَرواحِ.. فِي رِحابِ الـمُناجاة]", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_02034181967.html"}, {"t": "ولا ترج العَدالَةَ مِن جَبـانٍ ... فَإِنَّ العَدْلَ شيمَةُ الأقوياء", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01114170.html"}, {"t": "عداد الضجيج.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01593160513.html"}, {"t": "[ قراءة في رياض الوميض ]<< (أهداها كتاباً؛ وجده في القمامة). >>", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01728809085.html"}, {"t": "انتظر الخشوع، فاجأه الإلحاد.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0745931443.html"}, {"t": "انتظر الخشوع، فاجأه الإلحاد.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0732280087.html"}, {"t": "ادعى الحداثة، أصبح في المؤخرة.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01665935861.html"}, {"t": "نام كثيرا، قام على الاكتئاب.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01598738827.html"}, {"t": "يا مُدْرِكَ الثَارَاتِ أَدْرِكْ ثَارَنَا(تميم البرغوتي )", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_02078363933.html"}, {"t": "\"شروه بثمن بخس\"", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_01065889833.html"}, {"t": "أغرب من الخيال، ولله في خلقه شؤون.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0764284696.html"}, {"t": "بين ضفتي العزم والندم.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-_0532838833.html"}, {"t": "الحكمة ضالة كل مؤمن.", "u": "https://modawanaelhassan.blogspot.com/2026/04/-%20.html"}];
 var all=[],label="",$=function(i){return document.getElementById(i)},loaded=false,timer;
 function fmt(d){try{return new Intl.DateTimeFormat("ar-MA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(new Date(d))}catch(e){return ""}}
+function cats(a){var o=[];(a||[]).forEach(function(c){String(c.term||"").split(/[\u060C,;\u061B]+/).forEach(function(x){x=x.replace(/\s*-\s*/g," ").trim().replace(/[.\u2026\s]+$/,"").replace(/^[.\s]+/,"").trim();if(x&&x.length<=30&&o.indexOf(x)<0)o.push(x)})});return o}
 function norm(s){return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}
 function render(){
  var q=norm($("q").value.trim()),sort=$("sort").value,box=$("list");
@@ -74,12 +77,15 @@ function render(){
  $("cnt").textContent=rows.length+" من "+all.length+" موضوعا";
  if(!rows.length&&loaded)$("st").textContent="لا نتائج مطابقة.";else if(loaded)$("st").textContent="";
 }
+var showAll=false;
 function chips(){
  var c={};all.forEach(function(p){p.l.forEach(function(x){c[x]=(c[x]||0)+1})});
- var box=$("chips");box.textContent="";
+ var box=$("chips");box.textContent="";box.className="chips"+(showAll?" more":"");
  function mk(t,v){var b=document.createElement("button");b.type="button";b.className="chip"+(label===v?" on":"");b.textContent=t;b.onclick=function(){label=v;chips();render()};box.appendChild(b)}
  mk("الكل","");
- Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(k){mk(k+" ("+c[k]+")",k)});
+ var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]});
+ ks.slice(0,showAll?ks.length:8).forEach(function(k){mk(k+" ("+c[k]+")",k)});
+ if(ks.length>8){var m=document.createElement("button");m.type="button";m.className="chip";m.style.borderStyle="dashed";m.textContent=showAll?"أقل ▲":"كل التصنيفات ("+ks.length+") ▼";m.onclick=function(){showAll=!showAll;chips()};box.appendChild(m)}
 }
 function done(){loaded=true;clearTimeout(timer);chips();render()}
 function useFallback(){
@@ -97,7 +103,7 @@ function load(start){
    if(!u)return;
    var s=e.summary?e.summary.$t.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim():"";
    if(s.length>140)s=s.slice(0,140)+"…";
-   all.push({t:e.title.$t||"(بلا عنوان)",u:u,d:Date.parse(e.published.$t)||0,s:s,l:(e.category||[]).map(function(c){return c.term})})});
+   all.push({t:e.title.$t||"(بلا عنوان)",u:u,d:Date.parse(e.published.$t)||0,s:s,l:cats(e.category)})});
   var total=+(f.openSearch$totalResults&&f.openSearch$totalResults.$t)||all.length;
   $("st").textContent="جاري التحميل… "+all.length+" من "+total;
   if(start+150<=total&&(f.entry||[]).length)load(start+150);else done();
