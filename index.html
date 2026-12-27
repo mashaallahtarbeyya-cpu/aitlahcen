@@ -381,9 +381,12 @@ if(B.length>=4&&!document.getElementById('byt-all')){
 var a=document.createElement('a');a.id='byt-all';a.className='btn light block';a.href='abyat.html';a.textContent='📜 كل الأبيات';
 document.getElementById('byt-more').parentNode.appendChild(a);
 }
+if(!document.getElementById('wamda-btn')){
+var w=document.createElement('a');w.id='wamda-btn';w.className='btn light block';w.href='qiraa-riyad-alwamid.html';w.textContent='✨ قراءات في فن الومضة';
+document.getElementById('byt-more').parentNode.appendChild(w);
+}
 }
 document.getElementById('byt-more').onclick=show;
-show();
 })();
 </script>
 </body>
