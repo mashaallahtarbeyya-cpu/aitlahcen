@@ -5,17 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفاجآت الأبيات – لا يعذر جاهلها</title>
 <meta name="description" content="لعبة أبيات للتلاميذ: اضغط رقمك فيظهر لك بيت شعري من عيون الشعر العربي مع المعنى، ووضع التكملة، وقراءة صوتية.">
-<link rel="canonical" href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/FILE.html">
+<link rel="canonical" href="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/mofajaat-abyat.html">
 <meta name="theme-color" content="#0a6444">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="مفاجآت الأبيات – لا يعذر جاهلها">
 <meta property="og:description" content="اضغط رقمك وانظر ما خبّأه لك الأستاذ من أبيات الشعر العربي.">
-<meta property="og:url" content="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/FILE.html">
+<meta property="og:url" content="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/mofajaat-abyat.html">
 <meta property="og:image" content="https://mashaallahtarbeyya-cpu.github.io/aitlahcen/logo.png.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="logo.png.jpg">
 <link rel="apple-touch-icon" href="logo.png.jpg">
+<link rel="manifest" href="manifest.json">
+<script>
+/* وضع المشرف: افتح الموقع بـ ?admin=1 مرة واحدة فلا تُحتسب زياراتك */
+try{
+if(location.search.indexOf('admin=1')>-1){localStorage.setItem('i_am_admin','1');alert('صافي، زياراتك ما غاديش تتحسب ✅');}
+if(!localStorage.getItem('i_am_admin')){
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HHNH72P');
+}
+}catch(e){}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--g:#0a6444;--g2:#084d34;--gold:#f0b429;--bg:#f3f7f4;--ink:#1c2420;--line:#d8e0db}
@@ -53,6 +63,7 @@ footer{text-align:center;color:#5a6d63;font-size:13px;padding:10px 0 30px}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HHNH72P" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="index.html" style="display:block;text-align:center;padding:8px;color:#0a6444;font-weight:700;text-decoration:none;font-size:15px">← العودة إلى الموقع</a>
 <header><h1>🪶 مفاجآت الأبيات</h1><p>أبيات لا يُعذَر جاهلُها — اضغط رقمك وانظر ما خبّأه لك الأستاذ</p></header>
 <div class="box">
@@ -67,7 +78,7 @@ footer{text-align:center;color:#5a6d63;font-size:13px;padding:10px 0 30px}
 <div class="grid" id="grid"></div>
 <div id="w" aria-live="polite"></div>
 </div>
-<footer>في وضع التكملة يُعرض الشطر الأول، ويُكمل التلميذ البيت قبل أن يُكشف الشطر الثاني.</footer>
+<footer>في وضع التكملة يُعرض الشطر الأول، ويُكمل التلميذ البيت قبل أن يُكشف الشطر الثاني.<br><a href="index.html" style="color:#0a6444;font-weight:700;text-decoration:none">← العودة إلى موقع الأستاذ الحسن أيت لحسن</a></footer>
 <script>
 /* [الشاعر، الشطر الأول، الشطر الثاني، المعنى] */
 var ITEMS=[
@@ -104,7 +115,23 @@ var ITEMS=[
 ["البوصيري","محمدٌ سيّدُ الكونينِ والثقلينِ","والفريقينِ من عُربٍ ومن عَجَمِ","مدحُ النبي ﷺ من قصيدة البردة."],
 ["من الشعر المأثور","لا تحسبنَّ المجدَ تمراً أنتَ آكلُهُ","لن تبلغَ المجدَ حتى تلعقَ الصَّبرا","المجدُ لا يُنال إلا بالصبر."],
 ["من الشعر المأثور","تعلّمْ فليس المرءُ يُولَدُ عالماً","وليس أخو علمٍ كمَن هو جاهلُ","العلمُ يُكتسب بالتعلّم ولا يُولد به أحد."],
-["من الشعر المأثور","العلمُ يرفعُ بيتاً لا عمادَ له","والجهلُ يهدمُ بيتَ العزِّ والكرمِ","العلمُ يرفع صاحبَه، والجهلُ يُسقط الشرف."]
+["من الشعر المأثور","العلمُ يرفعُ بيتاً لا عمادَ له","والجهلُ يهدمُ بيتَ العزِّ والكرمِ","العلمُ يرفع صاحبَه، والجهلُ يُسقط الشرف."],
+["المتنبي","إذا رأيتَ نيوبَ الليثِ بارزةً","فلا تظنَّنَّ أنَّ الليثَ يبتسمُ","لا تغترَّ بظاهر البشاشة، فقد يخفي صاحبُها الشرّ."],
+["المتنبي","وإذا كانتِ النفوسُ كباراً","تعبتْ في مرادِها الأجسامُ","صاحبُ الهمّة العالية يتعب جسدُه في بلوغ مراده."],
+["المتنبي","ذو العقلِ يشقى في النعيمِ بعقلِهِ","وأخو الجهالةِ في الشقاوةِ ينعمُ","العاقل يتألّم لما يرى، والجاهل يهنأ بجهله."],
+["المتنبي","أنامُ ملءَ جفوني عن شواردِها","ويسهرُ الخلقُ جرّاها ويختصمُ","فخرُ الشاعر بأن شعره يشغل الناس وهو مطمئنّ."],
+["المتنبي","وما انتفاعُ أخي الدنيا بناظرِهِ","إذا استوتْ عندَهُ الأنوارُ والظُّلَمُ","لا نفع للبصر إذا لم يُميِّز صاحبُه الحقَّ من الباطل."],
+["المتنبي","إذا ترحّلتَ عن قومٍ وقد قدروا","أن لا تفارقَهمْ فالراحلونَ همُ","من لم يُقدِّرك وأنت بينهم، فكأنهم هم الراحلون."],
+["المتنبي","ومَن يَكُ ذا فمٍ مرٍّ مريضٍ","يجدْ مرّاً بهِ الماءَ الزلالا","من فسد ذوقُه رأى الحسنَ قبيحاً."],
+["أحمد شوقي","إذا أصيبَ القومُ في أخلاقِهمْ","فأقمْ عليهم مأتماً وعويلا","فسادُ الأخلاق مصيبةٌ تستحقّ العزاء."],
+["أحمد شوقي","وللأوطانِ في دمِ كلِّ حرٍّ","يدٌ سلفتْ ودَينٌ مستحَقُّ","للوطن حقٌّ على كل حرٍّ يجب أداؤه."],
+["أحمد شوقي","وما استعصى على قومٍ منالٌ","إذا الإقدامُ كانَ لهمْ رِكابا","بالإقدام يُنال كلُّ ما يُطلب."],
+["حافظ إبراهيم","من لي بتربيةِ النساءِ فإنها","في الشرقِ علةُ ذلك الإخفاقِ","صلاحُ تربية المرأة أساسٌ لنهضة المجتمع."],
+["الإمام الشافعي","تغرَّبْ عن الأوطانِ في طلبِ العلا","وسافرْ ففي الأسفارِ خمسُ فوائدِ","من فوائد السفر: زوال الهمّ، وطلب الرزق، والعلم، والأدب، وصحبة الكرام."],
+["أبو فراس الحمداني","سيذكرُني قومي إذا جدَّ جدُّهمْ","وفي الليلةِ الظلماءِ يُفتقدُ البدرُ","يُعرف قدرُ الرجال عند الشدائد."],
+["طرفة بن العبد","وظلمُ ذوي القربى أشدُّ مضاضةً","على المرءِ من وقعِ الحسامِ المهنَّدِ","ظلمُ الأقارب أشدّ ألماً من ضربة السيف."],
+["زهير بن أبي سلمى","ومهما تكنْ عندَ امرئٍ من خليقةٍ","وإنْ خالَها تخفى على الناسِ تُعلَمِ","طبعُ الإنسان لا يخفى مهما حاول إخفاءه."],
+["أبو القاسم الشابي","سأعيشُ رغمَ الداءِ والأعداءِ","كالنسرِ فوقَ القمةِ الشمّاءِ","عزيمةُ الصامد لا تنكسر أمام المصاعب."]
 ];
 var KEY="abyat_game_count";
 var $=function(i){return document.getElementById(i)};
@@ -135,13 +162,13 @@ who.appendChild(mk("span","poet",it[0]));
 var v=mk("div","v"),a=mk("i","",cmp.checked?it[1]+" ...":it[1]),c=mk("i","h2",it[2]);
 v.appendChild(a);w.appendChild(who);w.appendChild(v);
 var m=mk("div","mean","💡 المعنى: "+it[3]);m.style.display="none";
-var bar=mk("div");
-function full(){a.textContent=it[1];if(!c.parentNode)v.appendChild(c)}
+var bar=mk("div"),shown=!cmp.checked;
+function full(){shown=true;a.textContent=it[1];if(!c.parentNode)v.appendChild(c)}
 if(cmp.checked){
 bar.appendChild(btn("✅ أظهر الشطر الثاني",function(){full();this.remove()}))
 }else v.appendChild(c);
 bar.appendChild(btn("💡 المعنى",function(){m.style.display="block";this.remove()}));
-if("speechSynthesis" in window)bar.appendChild(btn("🔊 اقرأه بصوت مسموع",function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(it[1]+" . "+it[2]);u.lang="ar";speechSynthesis.speak(u)}catch(e){}}));
+if("speechSynthesis" in window)bar.appendChild(btn("🔊 اقرأه بصوت مسموع",function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(shown?it[1]+" . "+it[2]:it[1]);u.lang="ar";speechSynthesis.speak(u)}catch(e){}}));
 w.appendChild(m);w.appendChild(bar);
 w.style.display="block"}
 $("rnd").onclick=function(){
