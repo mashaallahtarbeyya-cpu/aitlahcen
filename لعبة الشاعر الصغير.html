@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفاجآت الأبيات – لا يعذر جاهلها</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0a6444;--g2:#084d34;--gold:#f0b429;--bg:#f3f7f4;--ink:#1c2420;--line:#d8e0db}
+*{box-sizing:border-box}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:var(--ink)}
+header{background:var(--g);color:#fff;text-align:center;padding:18px 14px 14px;border-bottom:4px solid var(--gold);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 6l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z' fill='none' stroke='%23fff' stroke-opacity='.09'/%3E%3C/svg%3E")}
+h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.box{max-width:900px;margin:16px auto;padding:0 14px;text-align:center}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.tools button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer}
+.tools button.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
+.tools label{font-size:14px;color:#4d6358;display:flex;align-items:center;gap:6px}
+.tools input[type=number]{width:64px;padding:6px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:center}
+.count{font-size:14px;color:#5a6d63;margin-bottom:10px}
+.grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.s{width:48px;height:48px;border-radius:50%;border:2px solid transparent;background:var(--g);color:#fff;font:800 16px Cairo,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.s:hover{background:var(--gold);color:#222;transform:scale(1.12)}
+.s.used{background:#a9c2b5}
+.s.active{background:var(--gold);color:#222;box-shadow:0 0 14px var(--gold);border-color:var(--g2)}
+.s:focus-visible,.tools button:focus-visible,#w button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#w{display:none;text-align:center;padding:18px 22px;background:#fff;border:1px solid var(--line);border-right:8px solid var(--g);border-radius:10px;box-shadow:0 4px 16px rgba(10,100,68,.12);animation:in .5s}
+#w .who{font-size:15px;color:var(--g2);font-weight:800;text-align:right}
+#w .poet{display:inline-block;background:var(--g);color:#fff;border-radius:20px;padding:0 14px;font-size:13px;margin-inline-start:8px}
+#w .v{font:700 27px/2.1 Amiri,serif;color:#2b3a33;margin:8px 0}
+#w .v i{display:block;font-style:normal}
+#w .v i.h2{color:var(--g)}
+#w .mean{background:#ecfdf5;border-right:4px solid var(--g);border-radius:6px;padding:6px 12px;font-size:16px;text-align:right;margin:8px 0}
+#w button{background:transparent;border:1px solid var(--g);color:var(--g2);border-radius:8px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;margin:2px}
+footer{text-align:center;color:#5a6d63;font-size:13px;padding:10px 0 30px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#w{animation:none}.s{transition:none}}
+@media (max-width:500px){#w .v{font-size:21px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><h1>🪶 مفاجآت الأبيات</h1><p>أبيات لا يُعذَر جاهلُها — اضغط رقمك وانظر ما خبّأه لك الأستاذ</p></header>
+<div class="box">
+<div class="tools">
+<label for="n">عدد التلاميذ</label>
+<input id="n" type="number" min="1" max="60" value="40">
+<label><input type="checkbox" id="cmp"> وضع التكملة (الشطر الأول فقط)</label>
+<button id="rnd" type="button">🎲 اختر تلميذاً عشوائياً</button>
+<button id="rst" type="button" class="alt">🔄 جولة جديدة</button>
+</div>
+<div class="count" id="cnt" aria-live="polite"></div>
+<div class="grid" id="grid"></div>
+<div id="w" aria-live="polite"></div>
+</div>
+<footer>في وضع التكملة يُعرض الشطر الأول، ويُكمل التلميذ البيت قبل أن يُكشف الشطر الثاني.</footer>
+<script>
+/* [الشاعر، الشطر الأول، الشطر الثاني، المعنى] */
+var ITEMS=[
+["أحمد شوقي","قُمْ للمعلّمِ وفِّهِ التبجيلا","كادَ المعلّمُ أن يكونَ رسولا","تكريمُ المعلّم لعِظَم رسالته."],
+["أحمد شوقي","وإنّما الأممُ الأخلاقُ ما بقيَتْ","فإنْ همُ ذهبتْ أخلاقُهمْ ذهبوا","الأمم تبقى ببقاء أخلاقها وتزول بزوالها."],
+["أحمد شوقي","وما نيلُ المطالبِ بالتمنّي","ولكنْ تُؤخذُ الدنيا غِلابا","المطالب تُنال بالجهد والمغالبة لا بالأماني."],
+["أحمد شوقي","صلاحُ أمرِكَ للأخلاقِ مرجعُهُ","فقوِّمِ النفسَ بالأخلاقِ تستقمِ","صلاحُ الإنسان بحسن أخلاقه."],
+["أحمد شوقي","وطني لو شُغلتُ بالخلدِ عنهُ","نازعتني إليهِ في الخلدِ نفسي","حبُّ الوطن لا ينتهي حتى في الجنة."],
+["أحمد شوقي","قِفْ دونَ رأيِكَ في الحياةِ مجاهِداً","إنَّ الحياةَ عقيدةٌ وجهادُ","الحياة موقفٌ ثابتٌ وجهاد."],
+["أحمد شوقي","وُلِدَ الهدى فالكائناتُ ضياءُ","وفمُ الزمانِ تبسُّمٌ وثناءُ","مولد النبي ﷺ نورٌ للكون كلّه."],
+["حافظ إبراهيم","الأمُّ مدرسةٌ إذا أعددتَها","أعددتَ شعباً طيّبَ الأعراقِ","فضلُ الأم في تربية جيلٍ صالح."],
+["حافظ إبراهيم","أنا البحرُ في أحشائهِ الدرُّ كامنٌ","فهل ساءلوا الغوّاصَ عن صَدَفاتي","اللغة العربية تتحدث عن نفسها: كنوزها مخبوءة."],
+["حافظ إبراهيم","وسِعتُ كتابَ اللهِ لفظاً وغايةً","وما ضِقتُ عن آيٍ به وعظاتِ","العربية اتّسعت لألفاظ القرآن ومعانيه."],
+["المتنبي","على قدرِ أهلِ العزمِ تأتي العزائمُ","وتأتي على قدرِ الكرامِ المكارمُ","الأعمال العظيمة بقدر عزم أصحابها."],
+["المتنبي","الخيلُ والليلُ والبيداءُ تعرفُني","والسيفُ والرمحُ والقرطاسُ والقلمُ","فخرُ الشاعر بالفروسية والعلم معاً."],
+["المتنبي","إذا غامرتَ في شرفٍ مرومِ","فلا تقنعْ بما دونَ النجومِ","اطلبِ المعالي ولا ترضَ بالقليل."],
+["المتنبي","أعزُّ مكانٍ في الدُّنى سَرجُ سابحٍ","وخيرُ جليسٍ في الزمانِ كتابُ","الكتابُ خيرُ جليسٍ."],
+["المتنبي","ما كلُّ ما يتمنّى المرءُ يُدركُه","تجري الرياحُ بما لا تشتهي السفنُ","قد تأتي الأمور على غير ما نشتهي."],
+["المتنبي","إذا أنتَ أكرمتَ الكريمَ ملكتَه","وإن أنتَ أكرمتَ اللئيمَ تمرَّدا","الإحسانُ يؤثّر في الكريم، ويُطغي اللئيم."],
+["المتنبي","وما الحُسنُ في وجهِ الفتى شرفاً له","إذا لم يكنْ في فعلهِ والخلائقِ","الشرفُ في الأفعال والأخلاق لا في جمال الوجه."],
+["المتنبي","وكلُّ امرئٍ يُولي الجميلَ مُحبَّبٌ","وكلُّ مكانٍ ينبتُ العزَّ طيِّبُ","من أحسن أحبّه الناس، وكلُّ مكانٍ يُنبت العزّة طيّب."],
+["أبو القاسم الشابي","إذا الشعبُ يوماً أرادَ الحياةَ","فلا بدَّ أن يستجيبَ القدرْ","إرادةُ الشعوب تصنع المصير."],
+["أبو القاسم الشابي","ومَن يتهيّبْ صعودَ الجبالِ","يَعِشْ أبدَ الدهرِ بينَ الحُفَرِ","من يخاف المصاعب يبقى في القاع."],
+["الإمام الشافعي","دَعِ الأيامَ تفعلُ ما تشاءُ","وطِبْ نفساً إذا حكمَ القضاءُ","ارضَ بالقضاء وطِبْ نفساً."],
+["الإمام الشافعي","نعيبُ زماننا والعيبُ فينا","وما لزماننا عيبٌ سوانا","لا تلُمِ الزمان، فالعيبُ فينا."],
+["إيليا أبو ماضي","أيُّها الشاكي وما بكَ داءٌ","كُنْ جميلاً تَرَ الوجودَ جميلا","تفاءلْ ترَ الحياة جميلة."],
+["إيليا أبو ماضي","قال: السماءُ كئيبةٌ! وتجهَّما","قلتُ: ابتسمْ يكفي التجهُّمُ في السما","ابتسمْ ولا تزِدِ الحزنَ حزناً."],
+["زهير بن أبي سلمى","لسانُ الفتى نصفٌ ونصفٌ فؤادُه","فلم يبقَ إلا صورةُ اللحمِ والدمِ","قيمةُ الإنسان بعقله ولسانه."],
+["طرفة بن العبد","ستُبدي لك الأيامُ ما كنتَ جاهلاً","ويأتيك بالأخبارِ مَن لم تزوِّدِ","الأيامُ تكشف الحقائق."],
+["لبيد بن ربيعة","ألا كلُّ شيءٍ ما خلا اللهَ باطلُ","وكلُّ نعيمٍ لا محالةَ زائلُ","كلُّ شيءٍ زائلٌ إلا الله."],
+["أبو تمام","السيفُ أصدقُ إنباءً من الكتبِ","في حدِّهِ الحدُّ بينَ الجدِّ واللعبِ","من قصيدة فتح عمّورية: القوة تحسم الأمور."],
+["امرؤ القيس","قِفا نبكِ من ذكرى حبيبٍ ومنزلِ","بسِقطِ اللِّوى بينَ الدَّخولِ فحَوْمَلِ","مطلعُ معلّقته، من أشهر مطالع الشعر العربي."],
+["لسان الدين ابن الخطيب","جادَكَ الغيثُ إذا الغيثُ هَمى","يا زمانَ الوصلِ بالأندلسِ","موشّحٌ مشهور في الحنين إلى الأندلس."],
+["البوصيري","محمدٌ سيّدُ الكونينِ والثقلينِ","والفريقينِ من عُربٍ ومن عَجَمِ","مدحُ النبي ﷺ من قصيدة البردة."],
+["من الشعر المأثور","لا تحسبنَّ المجدَ تمراً أنتَ آكلُهُ","لن تبلغَ المجدَ حتى تلعقَ الصَّبرا","المجدُ لا يُنال إلا بالصبر."],
+["من الشعر المأثور","تعلّمْ فليس المرءُ يُولَدُ عالماً","وليس أخو علمٍ كمَن هو جاهلُ","العلمُ يُكتسب بالتعلّم ولا يُولد به أحد."],
+["من الشعر المأثور","العلمُ يرفعُ بيتاً لا عمادَ له","والجهلُ يهدمُ بيتَ العزِّ والكرمِ","العلمُ يرفع صاحبَه، والجهلُ يُسقط الشرف."]
+];
+var KEY="abyat_game_count";
+var $=function(i){return document.getElementById(i)};
+var grid=$("grid"),w=$("w"),inp=$("n"),cnt=$("cnt"),cmp=$("cmp");
+var deck=[],used={};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function size(){return Math.max(1,Math.min(60,parseInt(inp.value,10)||40))}
+function build(){
+var n=size();inp.value=n;
+try{localStorage.setItem(KEY,n)}catch(e){}
+deck=[];while(deck.length<n){var idx=[];for(var k=0;k<ITEMS.length;k++)idx.push(k);deck=deck.concat(shuffle(idx))}
+deck=deck.slice(0,n);used={};w.style.display="none";grid.textContent="";
+for(var i=1;i<=n;i++)(function(i){
+var b=document.createElement("button");b.type="button";b.className="s";b.textContent=i;b.id="s"+i;
+b.setAttribute("aria-label","التلميذ رقم "+i);
+b.onclick=function(){pick(i)};grid.appendChild(b)})(i);
+upd()}
+function upd(){cnt.textContent="تمت مناداة "+Object.keys(used).length+" من "+deck.length}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function btn(txt,fn){var b=mk("button","",txt);b.type="button";b.onclick=fn;return b}
+function pick(i){
+[].forEach.call(document.querySelectorAll(".s.active"),function(b){b.classList.remove("active")});
+var b=$("s"+i);b.classList.add("active");b.classList.add("used");used[i]=true;upd();
+var it=ITEMS[deck[i-1]];
+w.textContent="";
+var who=mk("div","who","التلميذ رقم "+i);
+who.appendChild(mk("span","poet",it[0]));
+var v=mk("div","v"),a=mk("i","",cmp.checked?it[1]+" ...":it[1]),c=mk("i","h2",it[2]);
+v.appendChild(a);w.appendChild(who);w.appendChild(v);
+var m=mk("div","mean","💡 المعنى: "+it[3]);m.style.display="none";
+var bar=mk("div");
+function full(){a.textContent=it[1];if(!c.parentNode)v.appendChild(c)}
+if(cmp.checked){
+bar.appendChild(btn("✅ أظهر الشطر الثاني",function(){full();this.remove()}))
+}else v.appendChild(c);
+bar.appendChild(btn("💡 المعنى",function(){m.style.display="block";this.remove()}));
+if("speechSynthesis" in window)bar.appendChild(btn("🔊 اقرأه بصوت مسموع",function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(it[1]+" . "+it[2]);u.lang="ar";speechSynthesis.speak(u)}catch(e){}}));
+w.appendChild(m);w.appendChild(bar);
+w.style.display="block"}
+$("rnd").onclick=function(){
+var free=[];for(var i=1;i<=deck.length;i++)if(!used[i])free.push(i);
+if(!free.length){cnt.textContent="نودي الجميع! اضغط «جولة جديدة».";return}
+pick(free[Math.floor(Math.random()*free.length)])};
+$("rst").onclick=build;
+var tm;
+function maybe(){if(size()!==deck.length)build()}
+inp.oninput=function(){clearTimeout(tm);tm=setTimeout(maybe,400)};
+inp.onchange=function(){clearTimeout(tm);maybe()};
+try{var s=parseInt(localStorage.getItem(KEY),10);if(s>0)inp.value=s}catch(e){}
+build();
+</script>
+</body>
+</html>
